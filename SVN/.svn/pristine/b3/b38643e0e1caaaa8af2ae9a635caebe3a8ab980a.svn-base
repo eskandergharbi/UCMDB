@@ -1,0 +1,92 @@
+package com.nettom.ace.ucmdb.domain.model.history;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "NEP_CHANGE_LOG_ENTRY")
+public class ChangeLogEntry implements java.io.Serializable {
+
+	private static final long serialVersionUID = 8370748383617644059L;
+
+	// Fields
+
+	private Long recordid;
+	private ChangeLog nepChangeLog;
+	private String attribute;
+	private String oldvalue;
+	private String newvalue;
+
+	// Constructors
+
+	/** default constructor */
+	public ChangeLogEntry() {
+	}
+
+	/** minimal constructor */
+	public ChangeLogEntry(Long recordid) {
+		this.recordid = recordid;
+	}
+
+	/** full constructor */
+	public ChangeLogEntry(Long recordid, ChangeLog nepChangeLog, String attribute, String oldvalue, String newvalue) {
+		this.recordid = recordid;
+		this.nepChangeLog = nepChangeLog;
+		this.attribute = attribute;
+		this.oldvalue = oldvalue;
+		this.newvalue = newvalue;
+	}
+
+	// Property accessors
+	@Id
+	@Column(name = "RECORDID", unique = true, nullable = false, length = 100)
+	public Long getRecordid() {
+		return this.recordid;
+	}
+
+	public void setRecordid(Long recordid) {
+		this.recordid = recordid;
+	}
+
+	@ManyToOne
+	@JoinColumn(name = "CHANGEID")
+	public ChangeLog getNepChangeLog() {
+		return this.nepChangeLog;
+	}
+
+	public void setNepChangeLog(ChangeLog nepChangeLog) {
+		this.nepChangeLog = nepChangeLog;
+	}
+
+	@Column(name = "ATTRIBUTE", length = 100)
+	public String getAttribute() {
+		return this.attribute;
+	}
+
+	public void setAttribute(String attribute) {
+		this.attribute = attribute;
+	}
+
+	@Column(name = "OLDVALUE")
+	public String getOldvalue() {
+		return this.oldvalue;
+	}
+
+	public void setOldvalue(String oldvalue) {
+		this.oldvalue = oldvalue;
+	}
+
+	@Column(name = "NEWVALUE")
+	public String getNewvalue() {
+		return this.newvalue;
+	}
+
+	public void setNewvalue(String newvalue) {
+		this.newvalue = newvalue;
+	}
+
+}

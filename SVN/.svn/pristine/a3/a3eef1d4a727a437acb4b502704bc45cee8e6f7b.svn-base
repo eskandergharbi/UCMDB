@@ -1,0 +1,32 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededSpatialGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.SpatialGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.dwdm.OspPathway;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QOspPathway;
+import com.nettom.ace.ucmdb.domain.service.dwdm.OspPathwayService;
+
+
+@Service
+public class OspPathwayLayerService extends EmbededSpatialGeometryFeatureService<OspPathway> {
+
+	public static final String OspPathway_LAYERID = "OspPathway";
+	
+	public OspPathwayLayerService(OspPathwayService ospPathwayService, 
+			GeoLayerService featureLayerService) {
+		super(
+				OspPathway_LAYERID, 
+				new GeoEntityType(OspPathway.class),
+				QOspPathway.ospPathway.id,
+				QOspPathway.ospPathway.geometry,
+				ospPathwayService, 
+				featureLayerService,
+				QOspPathway.ospPathway.name,
+				QOspPathway.ospPathway.versionId);
+	}
+	
+}

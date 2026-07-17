@@ -1,0 +1,34 @@
+package com.nettom.ace.ucmdb.ui.views.container.coppercable;
+
+import com.nettom.ace.gis.ui.googlemap.vaadin.views.map.GMapOverlay;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvCopperCable;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.views.container.ContentContainer;
+import com.nettom.ace.ucmdb.ui.views.networkelement.CopperCableEditComponent;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.COPPER_CABLE_GENERAL, layout = CopperCableDetailsView.class)
+public class CopperCableEditContainer extends ContentContainer<InvCopperCable>{
+	
+	private static final long serialVersionUID = -1080012044642379047L;
+
+	protected GMapOverlay googleMapOverlay; 
+	
+	public CopperCableEditContainer(GMapOverlay googleMapOverlay) {
+		this.googleMapOverlay = googleMapOverlay;
+	}
+
+	@Override
+	public void beforeEnter(BeforeEnterEvent event) {
+		super.beforeEnter(event);
+ 	 	setContent(new CopperCableEditComponent(elementObjectId, googleMapOverlay));
+	}
+
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.EDIT_COPPER_CABLE);
+	}
+}

@@ -1,0 +1,149 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.domain.model.network.Odf;
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.odf.OdfPort;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
+ * Vue matricielle optimisée pour les châssis de distribution optique (ODF).
+ * Utilise un Grid pour le chargement paresseux (Lazy Loading) afin de supporter 
+ * un grand nombre de ports sans ralentissement.
+ */
+public class FiberDistributionFrameMatrixView extends VerticalLayout {
+
+    public FiberDistributionFrameMatrixView(String nodeObjectId) {
+        addClassName("odf-matrix-grid");
+        setSizeFull();
+        setPadding(true);
+        setSpacing(false);
+        // Aligner le contenu en haut de la page
+        setJustifyContentMode(JustifyContentMode.START);
+
+        if (nodeObjectId != null && !nodeObjectId.isEmpty()) {
+            initView(nodeObjectId);
+        }
+    }
+
+    private void initView(String nodeObjectId) {
+        try {
+            Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+            String versionId = (selectedVersion != null) ? selectedVersion.getIdVersion() : null;
+
+            Odf odf = UcmdbServiceProvider.getInstance().getOdfService()
+                    .findByObjectIdAndVersionId(nodeObjectId, versionId);
+
+            if (odf == null) {
+                add(new Span("ODF non trouvé en base de données."));
+                return;
+            }
+
+            List<OdfPort> ports = UcmdbServiceProvider.getInstance()
+                    .getOdfPortService().findByNodeId(odf.getId(), odf.getVersionId());
+
+            if (ports != null && !ports.isEmpty()) {
+                buildPerformanceGrid(ports);
+            } else {
+                add(new Span("Aucun port trouvé pour cet ODF."));
+            }
+        } catch (Exception e) {
+            add(new Span("Erreur lors de l'initialisation : " + e.getMessage()));
+        }
+    }
+
+    private void buildPerformanceGrid(List<OdfPort> ports) {
+        // 1. Groupement des ports par ligne pour un accès rapide
+        Map<Integer, List<OdfPort>> portsByRow = ports.stream()
+                .collect(Collectors.groupingBy(OdfPort::getRowIndex));
+
+        // 2. Détermination du nombre maximum de colonnes
+        int maxCols = ports.stream().mapToInt(OdfPort::getColumnIndex).max().orElse(0);
+
+        // 3. Création du Grid (chaque item du grid représente un index de ligne)
+        Grid<Integer> grid = new Grid<>();
+        grid.addClassName("odf-custom-grid");
+        grid.setItems(portsByRow.keySet().stream().sorted().collect(Collectors.toList()));
+        grid.setHeightFull();
+
+        // --- COLONNE D'INDICE DE LIGNE (Gauche) ---
+        grid.addComponentColumn(rowIndex -> {
+            Span rowLabel = new Span(String.valueOf(rowIndex));
+            rowLabel.addClassName("row-index-label");
+            return rowLabel;
+        }).setHeader("Row").setFlexGrow(0).setWidth("80px").setTextAlign(ColumnTextAlign.CENTER);
+
+        // --- COLONNES DYNAMIQUES (Numérotées 1 à N) ---
+        for (int colIdx = 1; colIdx <= maxCols; colIdx++) {
+            final int currentCol = colIdx;
+            grid.addComponentColumn(rowIndex -> {
+                List<OdfPort> rowPorts = portsByRow.get(rowIndex);
+                if (rowPorts == null) return new Div();
+
+                return rowPorts.stream()
+                        .filter(p -> p.getColumnIndex() == currentCol)
+                        .findFirst()
+                        .map(this::createPortComponent)
+                        .orElse(new Div());
+            })
+            .setHeader(String.valueOf(colIdx)) // Numéro de colonne simple en haut
+            .setTextAlign(ColumnTextAlign.CENTER)
+            .setAutoWidth(true);
+        }
+
+        add(grid);
+    }
+
+    /**
+     * Crée le composant visuel d'un port (Cercles B/F et Label).
+     * Utilise du CSS pour dessiner les cercles afin d'éviter les images répétées.
+     */
+    private Div createPortComponent(OdfPort port) {
+        Div slot = new Div();
+        slot.addClassName("odf-port-slot");
+
+        // Conteneur pour les cercles B (Back) et F (Front)
+        Div circles = new Div();
+        circles.addClassName("circles-container");
+
+        // Cercle Back (Arrière)
+        Span back = new Span("B");
+        back.addClassName("port-circle");
+        back.addClassName("circle-back");
+        if (port.getBackEndPortName() != null && !port.getBackEndPortName().isEmpty()) {
+            back.addClassName("connected-back");
+        }
+
+        // Cercle Front (Avant)
+        Span front = new Span("F");
+        front.addClassName("port-circle");
+        front.addClassName("circle-front");
+        if (port.getFrontEndPortName() != null && !port.getFrontEndPortName().isEmpty()) {
+            front.addClassName("connected-front");
+        }
+
+        circles.add(back, front);
+        
+        // Texte sous les cercles (ex: 1-1)
+        Span label = new Span(port.getKey());
+        label.addClassName("port-label");
+
+        slot.add(circles, label);
+        
+        // Infobulle au survol
+        slot.getElement().setAttribute("title", "Port " + port.getKey() 
+            + " | Back: " + (port.getBackEndPortName() != null ? port.getBackEndPortName() : "N/C")
+            + " | Front: " + (port.getFrontEndPortName() != null ? port.getFrontEndPortName() : "N/C"));
+            
+        return slot;
+    }
+}

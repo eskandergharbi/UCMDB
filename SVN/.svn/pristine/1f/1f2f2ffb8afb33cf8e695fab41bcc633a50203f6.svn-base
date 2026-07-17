@@ -1,0 +1,34 @@
+package com.nettom.ace.ucmdb.ui.views.container.lambda;
+
+import com.nettom.ace.gis.ui.googlemap.vaadin.views.map.GMapOverlay;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvLambdaRoute;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.views.container.ContentContainer;
+import com.nettom.ace.ucmdb.ui.views.networkelement.LambdaRouteEditComponent;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.LAMBDA_GENERAL, layout = LambdaRouteDetailsView.class)
+public class LambdaRouteEditContainer extends ContentContainer<InvLambdaRoute> {
+
+	private static final long serialVersionUID = 1L;
+
+	protected GMapOverlay googleMapOverlay;
+
+	public LambdaRouteEditContainer(GMapOverlay googleMapOverlay) {
+		this.googleMapOverlay = googleMapOverlay;
+	}
+
+	@Override
+	public void beforeEnter(BeforeEnterEvent event) {
+		super.beforeEnter(event);
+		setContent(new LambdaRouteEditComponent(elementObjectId, googleMapOverlay));
+	}
+
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.EDIT_LAMBDA);
+	}
+}

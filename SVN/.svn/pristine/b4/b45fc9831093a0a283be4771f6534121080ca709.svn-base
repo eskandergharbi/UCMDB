@@ -1,0 +1,33 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededSpatialGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.ucmdb.domain.model.network.zone.NpsZone;
+import com.nettom.ace.ucmdb.domain.model.network.zone.QNpsZone;
+import com.nettom.ace.ucmdb.domain.service.NpsZoneService;
+import com.nettom.ace.ucmdb.domain.service.ZonePointService;
+
+@Service
+public class ZoneLayerService extends EmbededSpatialGeometryFeatureService<NpsZone> {
+
+	public static final String Zone_LAYERID = "Zone";
+	
+	public ZoneLayerService(NpsZoneService zoneService, ZonePointService zonePointService, GeoLayerService featureLayerService) {
+		super(
+				Zone_LAYERID, 
+				new GeoEntityType(NpsZone.class),
+				QNpsZone.npsZone.id,
+				QNpsZone.npsZone.geometry,
+				zoneService, 
+				featureLayerService,
+				QNpsZone.npsZone.name,
+				null);
+		
+	}
+	
+	
+
+}

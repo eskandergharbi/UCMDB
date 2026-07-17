@@ -1,0 +1,212 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import javax.transaction.Transactional;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.model.network.Odf;
+import com.nettom.ace.ucmdb.domain.repository.network.OdfMagazineRepository;
+import com.nettom.ace.ucmdb.domain.repository.network.OdfPortRepository;
+import com.nettom.ace.ucmdb.domain.repository.network.OdfRepository;
+import com.nettom.ace.ucmdb.domain.repository.version.OdfCabinetRepository;
+import com.nettom.ace.ucmdb.model.domain.magazin.namingrules.CabinetsNamingRules;
+
+@Service
+@Transactional
+public class OdfStructureCopyService {
+
+    private final OdfRepository odfRepository;
+    private final OdfCabinetRepository cabinetRepository;
+    private final OdfMagazineRepository magazineRepository;
+    private final OdfPortRepository portRepository;
+
+    private final IdGenerator idGenerator;                  // your UUID / custom bean
+    private final CabinetsNamingRules namingRules;          // your existing class
+
+    public void copyOdfConfiguration(String sourceOdfId, List<String> targetOdfIds) {
+
+        Odf source = odfRepository.findByIdWithCabinetsAndMagazines(sourceOdfId)
+                .orElseThrow(() -> new UcmdbException("Source ODF not found: " + sourceOdfId));
+
+        if (source.getOdfCabinets().isEmpty()) {
+            throw new UcmdbException("Source ODF has no cabinets to copy");
+        }
+
+        for (String targetId : targetOdfIds) {
+
+            Odf target = odfRepository.findById(targetId)
+                    .orElseThrow(() -> new UcmdbException("Target ODF not found: " + targetId));
+
+            if (!target.getOdfCabinets().isEmpty()) {
+                throw new UcmdbException("Target ODF already configured: " + target.getName());
+            }
+
+            copyCabinets(source, target);
+
+            // Optional: update derived fields like maxPortCount
+            target.setMaxPortCount(calculateMaxPortCount(target));
+            odfRepository.save(target);  // cascade = ALL should save children too
+        }
+    }
+
+    private void copyCabinets(Odf source, Odf target) {
+        for (OdfCabinet srcCab : source.getOdfCabinets()) {
+
+            // Check name uniqueness (legacy behavior: fail instead of rename)
+            if (target.getOdfCabinets().stream()
+                    .anyMatch(c -> c.getName().equalsIgnoreCase(srcCab.getName()))) {
+                throw new UcmdbException(
+                        "Cabinet name conflict in target ODF " + target.getName() + ": " + srcCab.getName());
+            }
+
+            OdfCabinet newCab = new OdfCabinet();
+            newCab.setId(idGenerator.nextId());
+            copyCabinetFields(srcCab, newCab);
+            newCab.setOdf(target);           // back-reference
+            newCab.setOdfId(target.getId());
+
+            target.addOdfCabinet(newCab);    // assuming you have convenience method
+
+            copyMagazines(srcCab, newCab, target);
+        }
+    }
+
+    private void copyMagazines(OdfCabinet srcCab, OdfCabinet targetCab, Odf targetOdf) {
+        for (OdfMagazine srcMag : srcCab.getMagazines()) {
+
+            // Name uniqueness per cabinet (legacy is stricter: per cabinet)
+            if (targetCab.getMagazines().stream()
+                    .anyMatch(m -> m.getName().equals(srcMag.getName()))) {
+                throw new UcmdbException(
+                        "Magazine name conflict in cabinet " + targetCab.getName() + ": " + srcMag.getName());
+            }
+
+            validateMagazineFits(srcMag, targetCab);
+
+            OdfMagazine newMag = new OdfMagazine();
+            newMag.setId(idGenerator.nextId());
+            copyMagazineFields(srcMag, newMag);
+            newMag.setCabinet(targetCab);
+
+            targetCab.addMagazine(newMag);
+
+            createPorts(newMag, targetCab, targetOdf);
+        }
+    }
+
+    private void createPorts(OdfMagazine mag, OdfCabinet cab, Odf odf) {
+        List<OdfPort> ports = new ArrayList<>();
+
+        for (int r = mag.getStartRowIndex(); r < mag.getStartRowIndex() + mag.getRowSize(); r++) {
+            for (int c = mag.getStartColumnIndex(); c < mag.getStartColumnIndex() + mag.getColumnSize(); c++) {
+
+                OdfPort port = new OdfPort();
+                port.setId(idGenerator.nextId());
+                port.setRowIndex(r);
+                port.setColumnIndex(c);
+                port.setMagazine(mag);
+
+                // ────────────────────────────────
+                //   This is the most important part — exact legacy naming logic
+                // ────────────────────────────────
+                MagazinPortNamingRulesImput baseInput =
+                        MagazinPortNamingRulesImput.getMagazinPortNamingRulesImput(
+                                odf, cab, port, mag, "");
+
+                port.setPortName(namingRules.getGeneratedPortName(baseInput));
+
+                MagazinPortNamingRulesImput frontInput =
+                        MagazinPortNamingRulesImput.getMagazinPortNamingRulesImput(
+                                odf, cab, port, mag, MagazinPortNamingRulesImput.frontEndPrefix);
+
+                port.setFrontEndPortName(namingRules.getGeneratedPortName(frontInput));
+
+                MagazinPortNamingRulesImput backInput =
+                        MagazinPortNamingRulesImput.getMagazinPortNamingRulesImput(
+                                odf, cab, port, mag, MagazinPortNamingRulesImput.backEndPrefix);
+
+                port.setBackEndPortName(namingRules.getGeneratedPortName(backInput));
+
+                ports.add(port);
+            }
+        }
+
+        mag.setPorts(ports);
+    }
+
+    // Helpers ────────────────────────────────────────────────────────────────
+
+    private void copyCabinetFields(OdfCabinet src, OdfCabinet tgt) {
+        tgt.setName(src.getName());
+        tgt.setRowSize(src.getRowSize());
+        tgt.setColumnSize(src.getColumnSize());
+        tgt.setRowStartingIndex(src.getRowStartingIndex());
+        tgt.setColumnStartingIndex(src.getColumnStartingIndex());
+        tgt.setNamingRule(src.getNamingRule());
+        tgt.setNamingRulePattern(src.getNamingRulePattern());
+    }
+
+    private void copyMagazineFields(OdfMagazine src, OdfMagazine tgt) {
+        tgt.setName(src.getName());
+        tgt.setRowSize(src.getRowSize());
+        tgt.setColumnSize(src.getColumnSize());
+        tgt.setStartRowIndex(src.getStartRowIndex());
+        tgt.setStartColumnIndex(src.getStartColumnIndex());
+        tgt.setMagazineType(src.getMagazineType());
+        tgt.setPortType(src.getPortType());
+        tgt.setConnectorType(src.getConnectorType());
+    }
+
+    private void validateMagazineFits(OdfMagazine mag, OdfCabinet cab) {
+        if (mag.getStartRowIndex() < cab.getRowStartingIndex() ||
+            mag.getStartColumnIndex() < cab.getColumnStartingIndex()) {
+            throw new UcmdbException("Magazine start index below cabinet start index");
+        }
+
+        if ((mag.getStartRowIndex() + mag.getRowSize() - 1) > (cab.getRowStartingIndex() + cab.getRowSize() - 1) ||
+            (mag.getStartColumnIndex() + mag.getColumnSize() - 1) > (cab.getColumnStartingIndex() + cab.getColumnSize() - 1)) {
+            throw new UcmdbException("Magazine overflows cabinet boundaries");
+        }
+
+        // Overlap check (like legacy getFreePositionsOnOdfCabinet)
+        Set<String> free = getFreePositions(cab, null);
+        Set<String> needed = getNeededPositions(mag.getStartRowIndex(), mag.getStartColumnIndex(),
+                mag.getRowSize(), mag.getColumnSize());
+
+        if (!free.containsAll(needed)) {
+            throw new UcmdbException("Magazine position overlaps existing magazine");
+        }
+    }
+
+    private Set<String> getFreePositions(OdfCabinet cab, String excludeMagId) {
+        Set<String> free = new HashSet<>();
+        int rowStart = cab.getRowStartingIndex();
+        int colStart = cab.getColumnStartingIndex();
+        for (int r = rowStart; r < rowStart + cab.getRowSize(); r++)
+            for (int c = colStart; c < colStart + cab.getColumnSize(); c++)
+                free.add(r + "-" + c);
+
+        for (OdfMagazine m : cab.getMagazines()) {
+            if (excludeMagId != null && excludeMagId.equals(m.getId())) continue;
+            for (int r = m.getStartRowIndex(); r < m.getStartRowIndex() + m.getRowSize(); r++)
+                for (int c = m.getStartColumnIndex(); c < m.getStartColumnIndex() + m.getColumnSize(); c++)
+                    free.remove(r + "-" + c);
+        }
+        return free;
+    }
+
+    private Set<String> getNeededPositions(int startR, int startC, int rows, int cols) {
+        Set<String> needed = new HashSet<>();
+        for (int r = startR; r < startR + rows; r++)
+            for (int c = startC; c < startC + cols; c++)
+                needed.add(r + "-" + c);
+        return needed;
+    }
+
+    private long calculateMaxPortCount(Odf odf) {
+        return odf.getOdfCabinets().stream()
+                .flatMap(c -> c.getMagazines().stream())
+                .mapToLong(m -> (long) m.getRowSize() * m.getColumnSize())
+                .sum();
+    }
+}

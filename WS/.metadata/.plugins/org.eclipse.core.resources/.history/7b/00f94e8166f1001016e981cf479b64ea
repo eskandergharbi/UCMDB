@@ -1,0 +1,237 @@
+package com.nettom.ace.ucmdb.domain.service;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.nettom.ace.ucmdb.config.UcmdbI18nManager;
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.common.serviceaccount.QServiceAccountNeRelation;
+import com.nettom.ace.ucmdb.domain.model.common.serviceaccount.ServiceAccount;
+import com.nettom.ace.ucmdb.domain.model.common.serviceaccount.ServiceAccountNeRelation;
+import com.nettom.ace.ucmdb.domain.model.network.TelecomNodeBean;
+import com.nettom.ace.ucmdb.domain.model.serviceaccount.InvServiceAccount;
+import com.nettom.ace.ucmdb.domain.repository.view.ServiceAccountNeRelationRepository;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+
+@Service
+public class ServiceAccountNeRelationService
+		extends UcmdbGenericEntityService<ServiceAccountNeRelation, String, ServiceAccountNeRelationRepository> {
+
+	@Autowired
+	private ServiceAccountService serviceAccountService;
+
+	public Object getServiceAccountAccountNumber(ServiceAccountNeRelation ent) {
+		ServiceAccount serviceAccount = null;
+
+		if (ent != null) {
+			serviceAccount = UcmdbServiceProvider.getInstance().getServiceAccountService()
+					.loadById(ent.getServiceAccount());
+			return serviceAccount.getAccountNumber();
+		}
+
+		return null;
+	}
+
+	public Object getServiceAccountBandwidth(ServiceAccountNeRelation ent) {
+		ServiceAccount serviceAccount = null;
+
+		if (ent != null) {
+			serviceAccount = UcmdbServiceProvider.getInstance().getServiceAccountService()
+					.loadById(ent.getServiceAccount());
+			return serviceAccount.getBandwidth();
+		}
+
+		return null;
+	}
+
+	public List<ServiceAccountNeRelation> getServiceAccountNeRelationByServiceAccountId(String serviceAccountId,
+			String versionId) throws UcmdbException {
+		if (serviceAccountId == null || serviceAccountId.isEmpty())
+			throw new UcmdbException(
+					UcmdbI18nManager.getTextParam("general.exception.missing.input", "serviceAccountId"));
+
+		if (versionId == null || versionId.isEmpty())
+			throw new UcmdbException(UcmdbI18nManager.getTextParam("general.exception.missing.input", "versionId"));
+
+		try {
+			return findAnyMatching(QServiceAccountNeRelation.serviceAccountNeRelation.serviceAccount
+					.equalsIgnoreCase(serviceAccountId)
+					.and(QServiceAccountNeRelation.serviceAccountNeRelation.versionId.equalsIgnoreCase(versionId)));
+		} catch (Exception e) {
+			throw new UcmdbException(
+					UcmdbI18nManager.getTextParam("general.exception.error.loading", "ServiceAccountNeRelation")
+							+ e.getMessage());
+		}
+	}
+
+	@Transactional
+	public void saveServiceAccounts(String versionId, ServiceAccountNeRelation serviceAccountNeRelation)
+			throws UcmdbException {
+		if (versionId == null || versionId.isEmpty())
+			throw new UcmdbException(UcmdbI18nManager.getTextParam("general.exception.missing.input", "versionId"));
+
+		if (serviceAccountNeRelation == null)
+			throw new UcmdbException(
+					UcmdbI18nManager.getTextParam("general.exception.missing.input", "service Accounts"));
+
+		try {
+			List<ServiceAccountNeRelation> serviceAccountNeRelationByAcoountID = _getAllServiceAccountNeRelations(
+					versionId);
+
+			Set<String> existingAccountNumbers = new HashSet<>();
+
+			for (ServiceAccountNeRelation relation : serviceAccountNeRelationByAcoountID) {
+				ServiceAccount serviceAccount = null;
+				if (relation.getServiceAccount() != null) {
+					serviceAccount = serviceAccountService.loadById(relation.getServiceAccount());
+					if (serviceAccount.getAccountNumber() != null)
+						existingAccountNumbers.add(serviceAccount.getAccountNumber());
+				}
+			}
+
+			_validateServiceAccountNeRelationFields(serviceAccountNeRelation);
+
+//				relation.setFollowedAttributes(Appuser.getUserName(SecurityContextHolder.getContext()), new Date());
+
+			ServiceAccount sa = null;
+
+			if (serviceAccountNeRelation.getServiceAccount() != null) {
+				sa = serviceAccountService.loadById(serviceAccountNeRelation.getServiceAccount());
+
+				if (serviceAccountNeRelation.getRelationKey() != null
+						&& existingAccountNumbers.contains(sa.getAccountNumber()))
+				
+					for (ServiceAccountNeRelation existing : serviceAccountNeRelationByAcoountID) {
+						ServiceAccount saExisting = null;
+
+						if (existing.getServiceAccount() != null) {
+							saExisting = serviceAccountService.loadById(existing.getServiceAccount());
+
+							if (existing.getServiceAccount() != null
+									&& sa.getAccountNumber().equals(saExisting.getAccountNumber())
+									&& serviceAccountNeRelation.getNeId().equals(existing.getNeId()))
+								serviceAccountNeRelation.setId(existing.getId());
+							else
+								serviceAccountNeRelation.setId(getIdStatic());
+						}
+					}
+			}
+
+			save(serviceAccountNeRelation);
+		} catch (Exception e) {
+			throw new UcmdbException(UcmdbI18nManager.getTextParam("general.exception.error.saving", "SLA NE Relation")
+					+ e.getMessage());
+		}
+	}
+
+	private List<ServiceAccountNeRelation> _getAllServiceAccountNeRelations(String versionId) throws UcmdbException {
+		if (versionId == null || versionId.isEmpty())
+			throw new UcmdbException(UcmdbI18nManager.getTextParam("general.exception.missing.input", " VersionId"));
+		try {
+			return findAnyMatching(QServiceAccountNeRelation.serviceAccountNeRelation.versionId.eq(versionId));
+		} catch (Exception e) {
+			throw new UcmdbException(
+					UcmdbI18nManager.getTextParam("general.exception.error.loading", "Service Account NeRelation")
+							+ e.getMessage());
+		}
+	}
+
+	private void _validateServiceAccountNeRelationFields(ServiceAccountNeRelation serviceAccountNeRelation)
+			throws UcmdbException {
+		if (serviceAccountNeRelation == null)
+			throw new UcmdbException();
+
+		if (serviceAccountNeRelation.getVersionId() == null || serviceAccountNeRelation.getVersionId().isEmpty())
+			throw new UcmdbException(UcmdbI18nManager.getTextParam("general.exception.missing.input",
+					"Service Account Ne Relation VersionId"));
+
+		if (serviceAccountNeRelation.getServiceAccount() == null
+				|| serviceAccountNeRelation.getServiceAccount().isEmpty())
+			throw new UcmdbException(
+					UcmdbI18nManager.getTextParam("general.exception.missing.input", "Service Account Ne Relation ID"));
+
+		if (serviceAccountNeRelation.getNeId() == null || serviceAccountNeRelation.getNeId().isEmpty())
+			throw new UcmdbException(UcmdbI18nManager.getTextParam("general.exception.missing.input",
+					"Service Account Ne Relation NeId"));
+
+		if (serviceAccountNeRelation.getNeType() == null)
+			throw new UcmdbException(UcmdbI18nManager.getTextParam("general.exception.missing.input",
+					"Service Account Ne Relation NeType"));
+	}
+	
+	public void deleteByIds(Set<String> ids) throws UcmdbException {
+	    if (ids == null || ids.isEmpty()) {
+	        return;
+	    }
+	    try {
+	        getRepository().deleteAllById(ids);
+	    } catch (Exception e) {
+	        throw new UcmdbException(
+	            UcmdbI18nManager.getTextParam("general.exception.error.deleting", "ServiceAccountNeRelations") + e.getMessage()
+	        );
+	    }
+	}
+	@Transactional
+	public void saveOrUpdateForNode(TelecomNodeBean node, List<InvServiceAccount> serviceAccounts) throws UcmdbException {
+	    if (node == null) {
+	        throw new UcmdbException(UcmdbI18nManager.getTextParam("general.exception.missing.input", "Node"));
+	    }
+
+	    List<ServiceAccountNeRelation> existingList = findAnyMatching(
+	        QServiceAccountNeRelation.serviceAccountNeRelation.neId.eq(node.getID_NPT())
+	            .and(QServiceAccountNeRelation.serviceAccountNeRelation.versionId.eq(node.getVersionId()))
+	    );
+
+	    Map<String, ServiceAccountNeRelation> existingMap = new HashMap<>();
+	    Map<String, ServiceAccountNeRelation> toDeleteMap = new HashMap<>();
+
+	    if (existingList != null && !existingList.isEmpty()) {
+	        existingMap = existingList.stream()
+	            .collect(Collectors.toMap(ServiceAccountNeRelation::getServiceAccount, r -> r));
+	        toDeleteMap = new HashMap<>(existingMap);
+	    }
+
+	    if (serviceAccounts == null || serviceAccounts.isEmpty()) {
+	        if (!existingList.isEmpty()) {
+	            Set<String> ids = existingList.stream().map(ServiceAccountNeRelation::getId).collect(Collectors.toSet());
+	            deleteByIds(ids);
+	        }
+	        return;
+	    }
+
+	    for (InvServiceAccount account : serviceAccounts) {
+	        if (account.getId() == null) continue;
+
+	        String accountId = account.getId();
+	        ServiceAccountNeRelation matched = existingMap.get(accountId);
+
+	        if (matched == null) {
+	            matched = new ServiceAccountNeRelation();
+	            matched.setNeId(node.getID_NPT());
+	            matched.setNeType(node.getNeType());
+	            matched.setVersionId(node.getVersionId());
+	            matchedRelation.setId(UUID.randomUUID().toString());  // ← comme dans l’ancien code
+	        }
+
+	        matched.setServiceAccount(accountId);  // ou matched.setServiceAccount(account)
+
+	        save(matched);
+
+	        toDeleteMap.remove(accountId);
+	    }
+
+	    if (!toDeleteMap.isEmpty()) {
+	        Set<String> ids = toDeleteMap.values().stream().map(ServiceAccountNeRelation::getId).collect(Collectors.toSet());
+	        deleteByIds(ids);
+	    }
+	}
+}

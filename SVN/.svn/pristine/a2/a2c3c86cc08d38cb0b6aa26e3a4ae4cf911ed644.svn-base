@@ -1,0 +1,38 @@
+.vaadin-card {
+    padding: 1rem;
+    border-radius: 6px;
+    background: var(--lumo-base-color);
+    box-shadow: var(--lumo-box-shadow-s);
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+/* Typography */
+.card-title {
+    font-size: var(--lumo-font-size-s);
+    color: var(--lumo-secondary-text-color);
+}
+
+.card-value {
+    font-size: var(--lumo-font-size-xl);
+    font-weight: 600;
+}
+
+/* Color coding */
+.card-error .card-value {
+    color: var(--lumo-error-color);
+}
+
+.card-warning .card-value {
+    color: #f5a623; /* Lumo-compatible warning yellow */
+}
+
+.card-added .card-value {
+    color: var(--lumo-success-color);
+}
+
+.card-mismatching .card-value {
+    color: black;
+}

@@ -1,0 +1,37 @@
+package com.nettom.ace.ucmdb.ui.views.container.router;
+
+import com.nettom.ace.gis.ui.googlemap.vaadin.views.map.GMapOverlay;
+import com.nettom.ace.ucmdb.domain.model.mpls.vpn.Vpn;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.views.container.CellContentContainer;
+import com.nettom.ace.ucmdb.ui.views.container.vpn.VpnDetailsView;
+import com.nettom.ace.ucmdb.ui.views.networkelement.VpnEditComponent;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.QueryParameters;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.ROUTER_VPN + "/general", layout = VpnDetailsView.class)
+public class RouterVpnEditContainer extends CellContentContainer<Vpn> {
+
+	private static final long serialVersionUID = 1L;
+  
+	GMapOverlay googleMapOverlay;
+	
+	public RouterVpnEditContainer(GMapOverlay googleMapOverlay) {
+		this.googleMapOverlay=googleMapOverlay ; 
+	}
+	
+	@Override
+	public void beforeEnter(BeforeEnterEvent event) {
+		super.beforeEnter(event);
+		QueryParameters param = new QueryParameters(queryParameters);
+		setContent(new VpnEditComponent(elementObjectId, googleMapOverlay, param));
+	}
+	
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.EDIT_VPN);
+	}
+}

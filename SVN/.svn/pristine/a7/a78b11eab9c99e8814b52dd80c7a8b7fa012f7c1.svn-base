@@ -1,0 +1,223 @@
+package com.nettom.ace.ucmdb.domain.model.history;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+import com.nettom.ace.history.model.ChangeType;
+
+public class HistoryReferencePerVersionCache {
+	
+	private String versionId;
+	private Map<String, HistoryReference> mapElementId = new HashMap<String, HistoryReference>();
+	private Map<String, HistoryReference> mapSerial = new HashMap<String, HistoryReference>();
+	private Map<String, HistoryReference> mapRfid = new HashMap<String, HistoryReference>();
+	private Map<String, HistoryReference> mapTag = new HashMap<String, HistoryReference>();
+	private Set<HistoryReference> decomissionedReferences = new HashSet<HistoryReference>();
+	
+	public HistoryReferencePerVersionCache(String versionId) {
+		this.versionId = versionId;
+	}
+	
+	public String getVersionId() {
+		return versionId;
+	}
+	
+	
+	public HistoryReference getAliveBySerial(String serial) {
+		HistoryReference reference = mapSerial.get(serial);
+		if(reference!=null  && reference.getIsDecomissioned()==0){
+			return reference;
+		}
+		return null;
+	}
+	
+	public HistoryReference getAliveByRfId(String rfId) {
+		HistoryReference reference = mapRfid.get(rfId);
+		if(reference!=null  && reference.getIsDecomissioned()==0){
+			return reference;
+		}
+		return null;
+	}
+	
+	public HistoryReference getAliveByTag(String tag) {
+		HistoryReference reference = mapTag.get(tag);
+		if(reference!=null  && reference.getIsDecomissioned()==0){
+			return reference;
+		}
+		return null;
+	}
+
+	public HistoryReference getByElementId(String elementId) {
+		return mapElementId.get(elementId);
+	}
+	
+	public boolean isSerialExists(String serial) {
+		HistoryReference hr = mapSerial.get(serial);
+		if(hr == null)
+			return false;
+		if(hr.getIsDecomissioned() == 1) 
+			return false;
+		return true;
+	}
+	public boolean isRfidExists(String rfid) {
+		HistoryReference hr = mapRfid.get(rfid);
+		if(hr == null)
+			return false;
+		if(hr.getIsDecomissioned() == 1) 
+			return false;
+		return true;
+	}
+	public boolean isTagExists(String tag) {
+		HistoryReference hr = mapTag.get(tag);
+		if(hr == null)
+			return false;
+		if(hr.getIsDecomissioned() == 1) 
+			return false;
+		return true;
+	}
+	
+	public String getSerial(String elementId) {
+		HistoryReference hr = mapElementId.get(elementId);
+		if(hr == null)
+			return null;
+		String res = hr.getSerialNumber();
+		if(res == null)
+			return hr.getSerialNumberNotNull();
+		return res;
+	}
+	public String getRfid(String elementId) {
+		HistoryReference hr = mapElementId.get(elementId);
+		if(hr == null)
+			return null;
+		String res = hr.getRfid();
+		if(res == null)
+			return hr.getRfidNotNull();
+		return res;
+	}
+	public String getTag(String elementId) {
+		HistoryReference hr = mapElementId.get(elementId);
+		if(hr == null)
+			return null;
+		String res = hr.getTag();
+		if(res == null)
+			return hr.getTagNotNull();
+		return res;
+	}
+
+	public void considerLoad(HistoryReference historyReference) {
+		String elementId = historyReference.getElementid();
+		String serial = historyReference.getSerialNumber();
+		String rfid = historyReference.getRfid();
+		String tag = historyReference.getTag();
+		int decomissioned = historyReference.getIsDecomissioned();
+		mapElementId.put(elementId, historyReference);
+		if(serial != null && !"".equals(serial))
+			mapSerial.put(serial, historyReference);
+		if(rfid != null && !"".equals(rfid))
+			mapRfid.put(rfid, historyReference);
+		if(tag != null && !"".equals(tag))
+			mapTag.put(tag, historyReference);
+		if(decomissioned == 1)
+			decomissionedReferences.add(historyReference);
+	}
+
+	public HistoryReference considerUpdate(ChangeLog changeLog) {
+		
+		/* // The below check is commented out for performance reasons
+		/* // the version ids are too long strings and equals operations
+		 * // have a big cost.
+		 *
+		if(!versionId.equals(changeLog.getVersionid())) {
+			throw new IllegalArgumentException("version mismatch: " + changeLog.getVersionid() + " , expected: " + versionId);
+		}
+		*/
+		
+		String elementid = changeLog.getElementid();
+		HistoryReference hr = getByElementId(elementid);
+		if(hr == null)
+			return null;
+		
+		String elementtype = changeLog.getElementtype();
+		int isDecomissioned = ChangeType.Deletion.toString().equalsIgnoreCase(changeLog.getChangetype()) ? 1 : 0 ;
+		String serialNumber = null;
+		String rfid = null;
+		String tag = null;
+		if(changeLog instanceof AssetChangeLog) {
+			AssetChangeLog assetChangeLog = (AssetChangeLog) changeLog;
+			serialNumber = assetChangeLog.getSerialNumber();
+			rfid = assetChangeLog.getRfid();
+			tag = assetChangeLog.getTag();
+			
+			if(serialNumber != null && !"".equals(serialNumber)) {
+				String oldSerialNumber = hr.getSerialNumber();
+				if(oldSerialNumber != null)
+					mapSerial.remove(oldSerialNumber);
+				mapSerial.put(serialNumber, hr);
+			}
+			if(rfid != null && !"".equals(rfid)) {
+				String oldRfid = hr.getRfid();
+				if(oldRfid != null)
+					mapRfid.remove(oldRfid);
+				mapRfid.put(rfid, hr);
+			}
+			if(tag != null && !"".equals(tag)) {
+				String oldTag = hr.getTag();
+				if(oldTag != null)
+					mapTag.remove(oldTag);
+				mapTag.put(tag, hr);
+			}
+		}
+		if(isDecomissioned == 1 && hr.getIsDecomissioned() != 1) {
+			decomissionedReferences.add(hr);
+		}
+		if(isDecomissioned != 1 && hr.getIsDecomissioned() == 1) {
+			//should not happen, but kept for being ultimately consistent.
+			decomissionedReferences.remove(hr);
+		}
+		if(hr.tryUpdate(elementtype, serialNumber, rfid, tag, isDecomissioned))
+			return hr;
+		//else
+		return null;
+	}
+	
+	public void removeDecommissioned() {
+		for(HistoryReference historyReference : decomissionedReferences) {
+			remove(historyReference, true);
+		}
+		decomissionedReferences.clear();
+	}
+
+	private void remove(HistoryReference historyReference, boolean ignoreDecomissioned) {
+		String elementId = historyReference.getElementid();
+		String serial = historyReference.getSerialNumber();
+		String rfid = historyReference.getRfid();
+		String tag = historyReference.getTag();
+		mapElementId.remove(elementId);
+		if(serial != null) {
+			mapSerial.remove(serial);
+		}
+		if(rfid != null) {
+			mapRfid.remove(rfid);
+		}
+		if(tag != null) {
+			mapTag.remove(tag);
+		}
+		if(!ignoreDecomissioned) {
+			int decomissioned = historyReference.getIsDecomissioned();
+			if(decomissioned == 1) {
+				decomissionedReferences.remove(historyReference);
+			}
+		}
+	}
+	
+	public void clear() {
+		mapSerial.clear();
+		mapRfid.clear();
+		mapTag.clear();
+		decomissionedReferences.clear();
+		mapElementId.clear();
+	}
+
+}

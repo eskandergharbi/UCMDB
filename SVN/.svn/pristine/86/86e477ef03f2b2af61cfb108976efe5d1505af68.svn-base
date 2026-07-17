@@ -1,0 +1,8 @@
+package com.nettom.ace.ucmdb.domain.repository;
+
+import com.nettom.ace.ucmdb.domain.model.history.HistoryReference;
+
+public interface HistoryReferenceRepository  extends UcmdbAbstractEntityRepository<HistoryReference, String> {
+
+
+}

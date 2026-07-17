@@ -1,0 +1,7 @@
+package com.nettom.ace.ucmdb.domain.repository;
+
+import com.nettom.ace.ucmdb.domain.model.history.ChangeLog;
+
+public interface ChangeLogRepository extends UcmdbAbstractEntityRepository<ChangeLog, String>{
+
+}

@@ -1,0 +1,1512 @@
+05:51:59.270 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Starting UcmdbApplication using Java 1.8.0_471 on EskanderGHARBI with PID 18364 (C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\target\classes started by esand in C:\Repos\UCMDB\SVN\ACE_UCMDB_UI)
+05:51:59.275 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - No active profile set, falling back to 1 default profile: "default"
+05:52:07.692 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-6083"]
+05:52:07.700 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+05:52:07.700 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+05:52:08.019 [main] INFO  o.a.c.c.C.[.[.[/ACE_UCMDB_UI] - Initializing Spring embedded WebApplicationContext
+05:52:25.886 [main] WARN  dev-updater - Multiple npm versions for @vaadin-component-factory/vcf-breadcrumb found:  [1.2.2, 1.2.0]. First version found '1.2.2' will be considered.
+05:52:25.999 [main] INFO  dev-updater - Visited 1712 classes. Took 162 ms.
+05:52:26.073 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Skipping `npm install}` because the frontend packages are already installed in the folder 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules' and the hash in the file 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules\.vaadin\vaadin.json' is the same as in 'package.json'
+05:52:26.107 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Copying frontend resources from jar files ...
+05:52:26.233 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Visited 25 resources. Took 125 ms.
+05:52:26.247 [ForkJoinPool.commonPool-worker-9] WARN  dev-updater - Use the './' prefix for files in JAR files: 'styles/demo-menu.css', please update your component.
+05:52:26.401 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Starting webpack-dev-server
+05:52:26.775 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - Loading Tracking management asset size : 88
+05:52:26.775 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - ChangeLogPreparationManager : initCalculationStuffs  ... 
+05:52:27.487 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: ucmdbdb]
+05:52:27.635 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+05:52:28.055 [main] INFO  o.h.s.integration.SpatialService - HHH80000001: hibernate-spatial integration enabled : true
+05:52:28.155 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+05:52:28.628 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+05:52:28.636 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+05:52:28.723 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Running webpack to compile frontend resources. This may take a moment, please stand by...
+05:52:30.203 [main] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=Ja7jF9BOSeaut1g1rimF/w==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:35)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:101)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:272)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:246)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.id.factory.internal.DefaultIdentifierGeneratorFactory.injectServices(DefaultIdentifierGeneratorFactory.java:175)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.injectDependencies(AbstractServiceRegistryImpl.java:295)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:252)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:173)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:127)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1460)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1494)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=Ja7jF9BOSeaut1g1rimF/w==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 50 common frames omitted
+05:52:30.204 [main] WARN  o.h.e.j.e.i.JdbcEnvironmentInitiator - HHH000342: Could not obtain connection to query metadata
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=Ja7jF9BOSeaut1g1rimF/w==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:35)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:101)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:272)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:246)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.id.factory.internal.DefaultIdentifierGeneratorFactory.injectServices(DefaultIdentifierGeneratorFactory.java:175)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.injectDependencies(AbstractServiceRegistryImpl.java:295)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:252)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:173)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:127)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1460)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1494)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=Ja7jF9BOSeaut1g1rimF/w==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 50 common frames omitted
+05:52:30.247 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+05:52:30.261 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.spatial.dialect.oracle.OracleSpatial10gDialect
+05:52:30.312 [main] INFO  o.h.s.d.o.OracleSpatial10gDialect - HHH80000002: hibernate-spatial using Connection Finder for creating Oracle types : com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+05:52:31.432 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+05:52:31.433 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+05:52:31.471 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+05:52:31.471 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+05:52:31.478 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+05:52:31.478 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+05:52:31.508 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+05:52:31.508 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+05:52:31.511 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+05:52:31.511 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+05:52:31.524 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+05:52:31.524 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+05:52:31.586 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+05:52:31.586 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+05:52:31.589 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+05:52:31.589 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+05:52:32.500 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+05:52:32.500 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+05:52:32.570 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+05:52:32.571 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+05:52:32.574 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+05:52:32.574 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+05:52:40.668 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Started webpack-dev-server. Time: 11951ms
+05:52:40.849 [main] DEBUG org.hibernate.SQL - create global temporary table HT_LTECELL (CELLID varchar2(255 char) not null) on commit delete rows
+05:52:40.849 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+05:52:40.849 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+05:52:41.865 [main] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=926V/zTKQU6jjgnR+iaJKg==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:44)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.jdbcStatement(GenerationTargetToDatabase.java:77)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:53)
+	at org.hibernate.hql.spi.id.IdTableHelper.executeIdTableCreationStatements(IdTableHelper.java:184)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:126)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:44)
+	at org.hibernate.hql.spi.id.AbstractMultiTableBulkIdStrategyImpl.prepare(AbstractMultiTableBulkIdStrategyImpl.java:88)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:327)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:471)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1498)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=926V/zTKQU6jjgnR+iaJKg==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 46 common frames omitted
+05:52:41.866 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 12514, SQLState: 08006
+05:52:41.866 [main] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=926V/zTKQU6jjgnR+iaJKg==)
+05:52:41.872 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+05:52:41.877 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+05:52:41.884 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [ForkJoinPool.commonPool-worker-9] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1835)
+ java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1704)
+ java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:172)
+05:52:41.884 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [ForkJoinPool.commonPool-worker-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1835)
+ java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1704)
+ java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:172)
+05:52:41.884 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [Thread-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.net.SocketInputStream.socketRead0(Native Method)
+ java.net.SocketInputStream.socketRead(SocketInputStream.java:116)
+ java.net.SocketInputStream.read(SocketInputStream.java:171)
+ java.net.SocketInputStream.read(SocketInputStream.java:141)
+ sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:284)
+ sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:326)
+ sun.nio.cs.StreamDecoder.read(StreamDecoder.java:178)
+ java.io.InputStreamReader.read(InputStreamReader.java:184)
+ java.io.BufferedReader.fill(BufferedReader.java:161)
+ java.io.BufferedReader.readLine(BufferedReader.java:324)
+ java.io.BufferedReader.readLine(BufferedReader.java:389)
+ com.vaadin.flow.server.DevServerWatchDog$WatchDogServer.enterReloadMessageReadLoop(DevServerWatchDog.java:93)
+ com.vaadin.flow.server.DevServerWatchDog$WatchDogServer.run(DevServerWatchDog.java:65)
+ java.lang.Thread.run(Thread.java:750)
+05:52:41.885 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [webpack] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.io.FileInputStream.readBytes(Native Method)
+ java.io.FileInputStream.read(FileInputStream.java:255)
+ java.io.BufferedInputStream.read1(BufferedInputStream.java:284)
+ java.io.BufferedInputStream.read(BufferedInputStream.java:345)
+ sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:284)
+ sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:326)
+ sun.nio.cs.StreamDecoder.read(StreamDecoder.java:178)
+ java.io.InputStreamReader.read(InputStreamReader.java:184)
+ java.io.BufferedReader.fill(BufferedReader.java:161)
+ java.io.BufferedReader.readLine(BufferedReader.java:324)
+ java.io.BufferedReader.readLine(BufferedReader.java:389)
+ com.vaadin.flow.server.DevModeHandler.readLinesLoop(DevModeHandler.java:483)
+ com.vaadin.flow.server.DevModeHandler.lambda$logStream$2(DevModeHandler.java:451)
+ com.vaadin.flow.server.DevModeHandler$$Lambda$850/0x00000007c0da9428.run(Unknown Source)
+ java.lang.Thread.run(Thread.java:750)
+05:52:41.936 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ucmdbDbEntityManager' defined in class path resource [com/nettom/ace/ucmdb/domain/config/UcmdbDbDataSourceConfig.class]: Invocation of init method failed; nested exception is javax.persistence.PersistenceException: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1804)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: javax.persistence.PersistenceException: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	... 16 common frames omitted
+Caused by: org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:112)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:37)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:113)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:99)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:71)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.jdbcStatement(GenerationTargetToDatabase.java:77)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:53)
+	at org.hibernate.hql.spi.id.IdTableHelper.executeIdTableCreationStatements(IdTableHelper.java:184)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:126)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:44)
+	at org.hibernate.hql.spi.id.AbstractMultiTableBulkIdStrategyImpl.prepare(AbstractMultiTableBulkIdStrategyImpl.java:88)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:327)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:471)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1498)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 20 common frames omitted
+Caused by: java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=926V/zTKQU6jjgnR+iaJKg==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:44)
+	... 32 common frames omitted
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=926V/zTKQU6jjgnR+iaJKg==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 46 common frames omitted
+06:08:59.970 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Starting UcmdbApplication using Java 1.8.0_471 on EskanderGHARBI with PID 12216 (C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\target\classes started by esand in C:\Repos\UCMDB\SVN\ACE_UCMDB_UI)
+06:08:59.975 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - No active profile set, falling back to 1 default profile: "default"
+06:09:08.241 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-6083"]
+06:09:08.257 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+06:09:08.257 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+06:09:08.599 [main] INFO  o.a.c.c.C.[.[.[/ACE_UCMDB_UI] - Initializing Spring embedded WebApplicationContext
+06:09:26.061 [main] WARN  dev-updater - Multiple npm versions for @vaadin-component-factory/vcf-breadcrumb found:  [1.2.2, 1.2.0]. First version found '1.2.2' will be considered.
+06:09:26.187 [main] INFO  dev-updater - Visited 1712 classes. Took 189 ms.
+06:09:26.255 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Skipping `npm install}` because the frontend packages are already installed in the folder 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules' and the hash in the file 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules\.vaadin\vaadin.json' is the same as in 'package.json'
+06:09:26.288 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Copying frontend resources from jar files ...
+06:09:26.371 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Visited 25 resources. Took 83 ms.
+06:09:26.384 [ForkJoinPool.commonPool-worker-9] WARN  dev-updater - Use the './' prefix for files in JAR files: 'styles/demo-menu.css', please update your component.
+06:09:26.505 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Starting webpack-dev-server
+06:09:26.845 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - Loading Tracking management asset size : 88
+06:09:26.847 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - ChangeLogPreparationManager : initCalculationStuffs  ... 
+06:09:27.453 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: ucmdbdb]
+06:09:27.604 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+06:09:27.938 [main] INFO  o.h.s.integration.SpatialService - HHH80000001: hibernate-spatial integration enabled : true
+06:09:28.006 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+06:09:28.330 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+06:09:28.332 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+06:09:28.533 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Running webpack to compile frontend resources. This may take a moment, please stand by...
+06:09:29.820 [main] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=Ge9LsB0rSCKoXqHPCh1KXw==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:35)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:101)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:272)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:246)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.id.factory.internal.DefaultIdentifierGeneratorFactory.injectServices(DefaultIdentifierGeneratorFactory.java:175)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.injectDependencies(AbstractServiceRegistryImpl.java:295)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:252)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:173)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:127)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1460)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1494)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=Ge9LsB0rSCKoXqHPCh1KXw==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 50 common frames omitted
+06:09:29.821 [main] WARN  o.h.e.j.e.i.JdbcEnvironmentInitiator - HHH000342: Could not obtain connection to query metadata
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=Ge9LsB0rSCKoXqHPCh1KXw==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:35)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:101)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:272)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:246)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.id.factory.internal.DefaultIdentifierGeneratorFactory.injectServices(DefaultIdentifierGeneratorFactory.java:175)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.injectDependencies(AbstractServiceRegistryImpl.java:295)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:252)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:173)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:127)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1460)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1494)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=Ge9LsB0rSCKoXqHPCh1KXw==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 50 common frames omitted
+06:09:29.838 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+06:09:29.855 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.spatial.dialect.oracle.OracleSpatial10gDialect
+06:09:29.886 [main] INFO  o.h.s.d.o.OracleSpatial10gDialect - HHH80000002: hibernate-spatial using Connection Finder for creating Oracle types : com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+06:09:30.774 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+06:09:30.774 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+06:09:30.806 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+06:09:30.806 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+06:09:30.821 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+06:09:30.821 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+06:09:30.858 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+06:09:30.858 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+06:09:30.860 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+06:09:30.860 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+06:09:30.874 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+06:09:30.876 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+06:09:30.925 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+06:09:30.927 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+06:09:30.929 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+06:09:30.929 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+06:09:31.843 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+06:09:31.843 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+06:09:31.913 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+06:09:31.913 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+06:09:31.913 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+06:09:31.913 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+06:09:39.677 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Started webpack-dev-server. Time: 11153ms
+06:09:40.367 [main] DEBUG org.hibernate.SQL - create global temporary table HT_LTECELL (CELLID varchar2(255 char) not null) on commit delete rows
+06:09:40.367 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+06:09:40.367 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+06:09:41.369 [main] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=zxkV6j/dQNOdDc1/Z5j/pA==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:44)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.jdbcStatement(GenerationTargetToDatabase.java:77)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:53)
+	at org.hibernate.hql.spi.id.IdTableHelper.executeIdTableCreationStatements(IdTableHelper.java:184)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:126)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:44)
+	at org.hibernate.hql.spi.id.AbstractMultiTableBulkIdStrategyImpl.prepare(AbstractMultiTableBulkIdStrategyImpl.java:88)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:327)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:471)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1498)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=zxkV6j/dQNOdDc1/Z5j/pA==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 46 common frames omitted
+06:09:41.370 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 12514, SQLState: 08006
+06:09:41.370 [main] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=zxkV6j/dQNOdDc1/Z5j/pA==)
+06:09:41.377 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+06:09:41.384 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+06:09:41.390 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [ForkJoinPool.commonPool-worker-9] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1835)
+ java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1704)
+ java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:172)
+06:09:41.390 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [ForkJoinPool.commonPool-worker-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1835)
+ java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1704)
+ java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:172)
+06:09:41.391 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [Thread-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.net.SocketInputStream.socketRead0(Native Method)
+ java.net.SocketInputStream.socketRead(SocketInputStream.java:116)
+ java.net.SocketInputStream.read(SocketInputStream.java:171)
+ java.net.SocketInputStream.read(SocketInputStream.java:141)
+ sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:284)
+ sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:326)
+ sun.nio.cs.StreamDecoder.read(StreamDecoder.java:178)
+ java.io.InputStreamReader.read(InputStreamReader.java:184)
+ java.io.BufferedReader.fill(BufferedReader.java:161)
+ java.io.BufferedReader.readLine(BufferedReader.java:324)
+ java.io.BufferedReader.readLine(BufferedReader.java:389)
+ com.vaadin.flow.server.DevServerWatchDog$WatchDogServer.enterReloadMessageReadLoop(DevServerWatchDog.java:93)
+ com.vaadin.flow.server.DevServerWatchDog$WatchDogServer.run(DevServerWatchDog.java:65)
+ java.lang.Thread.run(Thread.java:750)
+06:09:41.392 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [webpack] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.io.FileInputStream.readBytes(Native Method)
+ java.io.FileInputStream.read(FileInputStream.java:255)
+ java.io.BufferedInputStream.read1(BufferedInputStream.java:284)
+ java.io.BufferedInputStream.read(BufferedInputStream.java:345)
+ sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:284)
+ sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:326)
+ sun.nio.cs.StreamDecoder.read(StreamDecoder.java:178)
+ java.io.InputStreamReader.read(InputStreamReader.java:184)
+ java.io.BufferedReader.fill(BufferedReader.java:161)
+ java.io.BufferedReader.readLine(BufferedReader.java:324)
+ java.io.BufferedReader.readLine(BufferedReader.java:389)
+ com.vaadin.flow.server.DevModeHandler.readLinesLoop(DevModeHandler.java:483)
+ com.vaadin.flow.server.DevModeHandler.lambda$logStream$2(DevModeHandler.java:451)
+ com.vaadin.flow.server.DevModeHandler$$Lambda$851/0x00000007c0db9828.run(Unknown Source)
+ java.lang.Thread.run(Thread.java:750)
+06:09:41.457 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ucmdbDbEntityManager' defined in class path resource [com/nettom/ace/ucmdb/domain/config/UcmdbDbDataSourceConfig.class]: Invocation of init method failed; nested exception is javax.persistence.PersistenceException: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1804)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: javax.persistence.PersistenceException: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	... 16 common frames omitted
+Caused by: org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:112)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:37)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:113)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:99)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:71)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.jdbcStatement(GenerationTargetToDatabase.java:77)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:53)
+	at org.hibernate.hql.spi.id.IdTableHelper.executeIdTableCreationStatements(IdTableHelper.java:184)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:126)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:44)
+	at org.hibernate.hql.spi.id.AbstractMultiTableBulkIdStrategyImpl.prepare(AbstractMultiTableBulkIdStrategyImpl.java:88)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:327)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:471)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1498)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 20 common frames omitted
+Caused by: java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=zxkV6j/dQNOdDc1/Z5j/pA==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:44)
+	... 32 common frames omitted
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=zxkV6j/dQNOdDc1/Z5j/pA==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 46 common frames omitted
+11:29:31.761 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Starting UcmdbApplication using Java 1.8.0_471 on EskanderGHARBI with PID 18140 (C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\target\classes started by esand in C:\Repos\UCMDB\SVN\ACE_UCMDB_UI)
+11:29:31.765 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - No active profile set, falling back to 1 default profile: "default"
+11:29:40.277 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-6083"]
+11:29:40.282 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+11:29:40.282 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+11:29:40.579 [main] INFO  o.a.c.c.C.[.[.[/ACE_UCMDB_UI] - Initializing Spring embedded WebApplicationContext
+11:29:58.394 [main] WARN  dev-updater - Multiple npm versions for @vaadin-component-factory/vcf-breadcrumb found:  [1.2.2, 1.2.0]. First version found '1.2.2' will be considered.
+11:29:58.464 [main] INFO  dev-updater - Visited 1713 classes. Took 132 ms.
+11:29:58.533 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Skipping `npm install}` because the frontend packages are already installed in the folder 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules' and the hash in the file 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules\.vaadin\vaadin.json' is the same as in 'package.json'
+11:29:58.565 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Copying frontend resources from jar files ...
+11:29:58.682 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Visited 25 resources. Took 116 ms.
+11:29:58.698 [ForkJoinPool.commonPool-worker-9] WARN  dev-updater - Use the './' prefix for files in JAR files: 'styles/demo-menu.css', please update your component.
+11:29:58.844 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Starting webpack-dev-server
+11:29:59.267 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - Loading Tracking management asset size : 88
+11:29:59.267 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - ChangeLogPreparationManager : initCalculationStuffs  ... 
+11:29:59.944 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: ucmdbdb]
+11:30:00.075 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+11:30:00.355 [main] INFO  o.h.s.integration.SpatialService - HHH80000001: hibernate-spatial integration enabled : true
+11:30:00.419 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+11:30:00.836 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+11:30:00.843 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+11:30:01.035 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Running webpack to compile frontend resources. This may take a moment, please stand by...
+11:30:02.366 [main] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=n81epa2ES5qfl/yVMZU93Q==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:35)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:101)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:272)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:246)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.id.factory.internal.DefaultIdentifierGeneratorFactory.injectServices(DefaultIdentifierGeneratorFactory.java:175)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.injectDependencies(AbstractServiceRegistryImpl.java:295)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:252)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:173)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:127)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1460)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1494)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=n81epa2ES5qfl/yVMZU93Q==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 50 common frames omitted
+11:30:02.367 [main] WARN  o.h.e.j.e.i.JdbcEnvironmentInitiator - HHH000342: Could not obtain connection to query metadata
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=n81epa2ES5qfl/yVMZU93Q==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:35)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:101)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:272)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:246)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.id.factory.internal.DefaultIdentifierGeneratorFactory.injectServices(DefaultIdentifierGeneratorFactory.java:175)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.injectDependencies(AbstractServiceRegistryImpl.java:295)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:252)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:173)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:127)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1460)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1494)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=n81epa2ES5qfl/yVMZU93Q==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 50 common frames omitted
+11:30:02.402 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+11:30:02.411 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.spatial.dialect.oracle.OracleSpatial10gDialect
+11:30:02.458 [main] INFO  o.h.s.d.o.OracleSpatial10gDialect - HHH80000002: hibernate-spatial using Connection Finder for creating Oracle types : com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+11:30:03.455 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+11:30:03.456 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+11:30:03.497 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+11:30:03.497 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+11:30:03.506 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+11:30:03.506 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+11:30:03.540 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+11:30:03.542 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+11:30:03.544 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+11:30:03.544 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+11:30:03.560 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+11:30:03.560 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+11:30:03.631 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+11:30:03.631 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+11:30:03.635 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+11:30:03.636 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+11:30:04.704 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+11:30:04.704 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+11:30:04.788 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+11:30:04.789 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+11:30:04.790 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+11:30:04.790 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+11:30:13.015 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Started webpack-dev-server. Time: 12000ms
+11:30:13.217 [main] DEBUG org.hibernate.SQL - create global temporary table HT_LTECELL (CELLID varchar2(255 char) not null) on commit delete rows
+11:30:13.217 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+11:30:13.217 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+11:30:14.224 [main] ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=0j2iblGMRuSsCz89hTBhUg==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:44)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.jdbcStatement(GenerationTargetToDatabase.java:77)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:53)
+	at org.hibernate.hql.spi.id.IdTableHelper.executeIdTableCreationStatements(IdTableHelper.java:184)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:126)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:44)
+	at org.hibernate.hql.spi.id.AbstractMultiTableBulkIdStrategyImpl.prepare(AbstractMultiTableBulkIdStrategyImpl.java:88)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:327)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:471)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1498)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=0j2iblGMRuSsCz89hTBhUg==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 46 common frames omitted
+11:30:14.225 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 12514, SQLState: 08006
+11:30:14.225 [main] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=0j2iblGMRuSsCz89hTBhUg==)
+11:30:14.230 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+11:30:14.235 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+11:30:14.239 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [ForkJoinPool.commonPool-worker-9] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1835)
+ java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1704)
+ java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:172)
+11:30:14.240 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [ForkJoinPool.commonPool-worker-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1835)
+ java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1704)
+ java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:172)
+11:30:14.240 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [Thread-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.net.SocketInputStream.socketRead0(Native Method)
+ java.net.SocketInputStream.socketRead(SocketInputStream.java:116)
+ java.net.SocketInputStream.read(SocketInputStream.java:171)
+ java.net.SocketInputStream.read(SocketInputStream.java:141)
+ sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:284)
+ sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:326)
+ sun.nio.cs.StreamDecoder.read(StreamDecoder.java:178)
+ java.io.InputStreamReader.read(InputStreamReader.java:184)
+ java.io.BufferedReader.fill(BufferedReader.java:161)
+ java.io.BufferedReader.readLine(BufferedReader.java:324)
+ java.io.BufferedReader.readLine(BufferedReader.java:389)
+ com.vaadin.flow.server.DevServerWatchDog$WatchDogServer.enterReloadMessageReadLoop(DevServerWatchDog.java:93)
+ com.vaadin.flow.server.DevServerWatchDog$WatchDogServer.run(DevServerWatchDog.java:65)
+ java.lang.Thread.run(Thread.java:750)
+11:30:14.241 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [webpack] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.io.FileInputStream.readBytes(Native Method)
+ java.io.FileInputStream.read(FileInputStream.java:255)
+ java.io.BufferedInputStream.read1(BufferedInputStream.java:284)
+ java.io.BufferedInputStream.read(BufferedInputStream.java:345)
+ sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:284)
+ sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:326)
+ sun.nio.cs.StreamDecoder.read(StreamDecoder.java:178)
+ java.io.InputStreamReader.read(InputStreamReader.java:184)
+ java.io.BufferedReader.fill(BufferedReader.java:161)
+ java.io.BufferedReader.readLine(BufferedReader.java:324)
+ java.io.BufferedReader.readLine(BufferedReader.java:389)
+ com.vaadin.flow.server.DevModeHandler.readLinesLoop(DevModeHandler.java:483)
+ com.vaadin.flow.server.DevModeHandler.lambda$logStream$2(DevModeHandler.java:451)
+ com.vaadin.flow.server.DevModeHandler$$Lambda$851/0x00000007c0db9828.run(Unknown Source)
+ java.lang.Thread.run(Thread.java:750)
+11:30:14.293 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ucmdbDbEntityManager' defined in class path resource [com/nettom/ace/ucmdb/domain/config/UcmdbDbDataSourceConfig.class]: Invocation of init method failed; nested exception is javax.persistence.PersistenceException: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1804)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1168)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:919)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: javax.persistence.PersistenceException: [PersistenceUnit: ucmdbdb] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	... 16 common frames omitted
+Caused by: org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:112)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:37)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:113)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:99)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:71)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.jdbcStatement(GenerationTargetToDatabase.java:77)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:53)
+	at org.hibernate.hql.spi.id.IdTableHelper.executeIdTableCreationStatements(IdTableHelper.java:184)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:126)
+	at org.hibernate.hql.spi.id.global.GlobalTemporaryTableBulkIdStrategy.finishPreparation(GlobalTemporaryTableBulkIdStrategy.java:44)
+	at org.hibernate.hql.spi.id.AbstractMultiTableBulkIdStrategyImpl.prepare(AbstractMultiTableBulkIdStrategyImpl.java:88)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:327)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:471)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1498)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 20 common frames omitted
+Caused by: java.sql.SQLRecoverableException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=0j2iblGMRuSsCz89hTBhUg==)
+	at oracle.jdbc.driver.T4CConnection.handleLogonNetException(T4CConnection.java:893)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:698)
+	at oracle.jdbc.driver.PhysicalConnection.connect(PhysicalConnection.java:1042)
+	at oracle.jdbc.driver.T4CDriverExtension.getConnection(T4CDriverExtension.java:90)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:733)
+	at oracle.jdbc.driver.OracleDriver.connect(OracleDriver.java:649)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:364)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:181)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:44)
+	... 32 common frames omitted
+Caused by: oracle.net.ns.NetException: Listener refused the connection with the following error:
+ORA-12514, TNS:listener does not currently know of service requested in connect descriptor
+  (CONNECTION_ID=0j2iblGMRuSsCz89hTBhUg==)
+	at oracle.net.ns.NSProtocolNIO.createRefusePacketException(NSProtocolNIO.java:816)
+	at oracle.net.ns.NSProtocolNIO.handleConnectPacketResponse(NSProtocolNIO.java:396)
+	at oracle.net.ns.NSProtocolNIO.negotiateConnection(NSProtocolNIO.java:207)
+	at oracle.net.ns.NSProtocol.connect(NSProtocol.java:350)
+	at oracle.jdbc.driver.T4CConnection.connect(T4CConnection.java:2372)
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:657)
+	... 46 common frames omitted
+12:27:01.595 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Starting UcmdbApplication using Java 1.8.0_471 on EskanderGHARBI with PID 9240 (C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\target\classes started by esand in C:\Repos\UCMDB\SVN\ACE_UCMDB_UI)
+12:27:01.604 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - No active profile set, falling back to 1 default profile: "default"
+12:27:11.724 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-6083"]
+12:27:11.729 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+12:27:11.729 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+12:27:12.080 [main] INFO  o.a.c.c.C.[.[.[/ACE_UCMDB_UI] - Initializing Spring embedded WebApplicationContext
+12:27:36.719 [main] WARN  dev-updater - Multiple npm versions for @vaadin-component-factory/vcf-breadcrumb found:  [1.2.2, 1.2.0]. First version found '1.2.2' will be considered.
+12:27:36.788 [main] INFO  dev-updater - Visited 1713 classes. Took 125 ms.
+12:27:36.884 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Skipping `npm install}` because the frontend packages are already installed in the folder 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules' and the hash in the file 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules\.vaadin\vaadin.json' is the same as in 'package.json'
+12:27:36.942 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Copying frontend resources from jar files ...
+12:27:37.080 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Visited 25 resources. Took 139 ms.
+12:27:37.095 [ForkJoinPool.commonPool-worker-9] WARN  dev-updater - Use the './' prefix for files in JAR files: 'styles/demo-menu.css', please update your component.
+12:27:37.250 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Starting webpack-dev-server
+12:27:37.678 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - Loading Tracking management asset size : 88
+12:27:37.678 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - ChangeLogPreparationManager : initCalculationStuffs  ... 
+12:27:38.448 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: ucmdbdb]
+12:27:38.602 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+12:27:39.008 [main] INFO  o.h.s.integration.SpatialService - HHH80000001: hibernate-spatial integration enabled : true
+12:27:39.088 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+12:27:39.511 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+12:27:39.516 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+12:27:39.623 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Running webpack to compile frontend resources. This may take a moment, please stand by...
+12:27:40.437 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+12:27:40.484 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+12:27:40.502 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.spatial.dialect.oracle.OracleSpatial10gDialect
+12:27:40.590 [main] INFO  o.h.s.d.o.OracleSpatial10gDialect - HHH80000002: hibernate-spatial using Connection Finder for creating Oracle types : com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+12:27:42.036 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+12:27:42.036 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+12:27:42.092 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+12:27:42.092 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+12:27:42.101 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+12:27:42.101 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+12:27:42.135 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+12:27:42.135 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+12:27:42.137 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+12:27:42.137 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+12:27:42.158 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+12:27:42.158 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+12:27:42.239 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+12:27:42.240 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+12:27:42.244 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+12:27:42.245 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+12:27:43.566 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+12:27:43.566 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+12:27:43.660 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+12:27:43.660 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+12:27:43.662 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+12:27:43.662 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+12:27:52.859 [main] DEBUG org.hibernate.SQL - create global temporary table HT_LTECELL (CELLID varchar2(255 char) not null) on commit delete rows
+12:27:52.879 [main] DEBUG org.hibernate.SQL - create global temporary table HT_GSMCELL (CELLID varchar2(255 char) not null) on commit delete rows
+12:27:52.881 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_ASSET_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+12:27:52.883 [main] DEBUG org.hibernate.SQL - create global temporary table HT_THREEGCELL (CELLID varchar2(255 char) not null) on commit delete rows
+12:27:52.884 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+12:27:52.886 [main] DEBUG org.hibernate.SQL - create global temporary table HT_CELL (CELLID varchar2(255 char) not null) on commit delete rows
+12:27:52.913 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+12:27:53.095 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Started webpack-dev-server. Time: 13478ms
+12:27:55.673 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$96c7bc4 - I18N init : loading resource from path : classpath:/i18n
+12:27:55.704 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$96c7bc4 -  end loading resource from path : classpath:/i18n
+12:57:05.070 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Starting UcmdbApplication using Java 1.8.0_471 on EskanderGHARBI with PID 7212 (C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\target\classes started by esand in C:\Repos\UCMDB\SVN\ACE_UCMDB_UI)
+12:57:05.075 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - No active profile set, falling back to 1 default profile: "default"
+12:57:13.122 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-6083"]
+12:57:13.125 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+12:57:13.125 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+12:57:13.377 [main] INFO  o.a.c.c.C.[.[.[/ACE_UCMDB_UI] - Initializing Spring embedded WebApplicationContext
+12:57:32.962 [main] WARN  dev-updater - Multiple npm versions for @vaadin-component-factory/vcf-breadcrumb found:  [1.2.2, 1.2.0]. First version found '1.2.2' will be considered.
+12:57:33.052 [main] INFO  dev-updater - Visited 1747 classes. Took 154 ms.
+12:57:33.128 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Skipping `npm install}` because the frontend packages are already installed in the folder 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules' and the hash in the file 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules\.vaadin\vaadin.json' is the same as in 'package.json'
+12:57:33.166 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Copying frontend resources from jar files ...
+12:57:33.307 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Visited 25 resources. Took 140 ms.
+12:57:33.322 [ForkJoinPool.commonPool-worker-9] WARN  dev-updater - Use the './' prefix for files in JAR files: 'styles/demo-menu.css', please update your component.
+12:57:33.475 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Starting webpack-dev-server
+12:57:33.936 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - Loading Tracking management asset size : 88
+12:57:33.936 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - ChangeLogPreparationManager : initCalculationStuffs  ... 
+12:57:34.715 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: ucmdbdb]
+12:57:34.803 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+12:57:35.061 [main] INFO  o.h.s.integration.SpatialService - HHH80000001: hibernate-spatial integration enabled : true
+12:57:35.112 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+12:57:35.406 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+12:57:35.414 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+12:57:36.123 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+12:57:36.151 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+12:57:36.162 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.spatial.dialect.oracle.OracleSpatial10gDialect
+12:57:36.214 [main] INFO  o.h.s.d.o.OracleSpatial10gDialect - HHH80000002: hibernate-spatial using Connection Finder for creating Oracle types : com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+12:57:37.068 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+12:57:37.068 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+12:57:37.102 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+12:57:37.102 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+12:57:37.107 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+12:57:37.108 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+12:57:37.135 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+12:57:37.136 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+12:57:37.137 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+12:57:37.138 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+12:57:37.150 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+12:57:37.151 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+12:57:37.198 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+12:57:37.198 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+12:57:37.200 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+12:57:37.200 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+12:57:37.906 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+12:57:37.906 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+12:57:37.961 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+12:57:37.961 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+12:57:37.963 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+12:57:37.963 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+12:57:44.470 [main] DEBUG org.hibernate.SQL - create global temporary table HT_LTECELL (CELLID varchar2(255 char) not null) on commit delete rows
+12:57:44.482 [main] DEBUG org.hibernate.SQL - create global temporary table HT_GSMCELL (CELLID varchar2(255 char) not null) on commit delete rows
+12:57:44.484 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_ASSET_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+12:57:44.485 [main] DEBUG org.hibernate.SQL - create global temporary table HT_THREEGCELL (CELLID varchar2(255 char) not null) on commit delete rows
+12:57:44.488 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+12:57:44.490 [main] DEBUG org.hibernate.SQL - create global temporary table HT_CELL (CELLID varchar2(255 char) not null) on commit delete rows
+12:57:44.512 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+12:57:46.715 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$1c89c670 - I18N init : loading resource from path : classpath:/i18n
+12:57:46.743 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$1c89c670 -  end loading resource from path : classpath:/i18n
+12:57:58.299 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Running webpack to compile frontend resources. This may take a moment, please stand by...
+12:58:09.328 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Started webpack-dev-server. Time: 11037ms
+14:38:21.034 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Starting UcmdbApplication using Java 1.8.0_471 on EskanderGHARBI with PID 6896 (C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\target\classes started by esand in C:\Repos\UCMDB\SVN\ACE_UCMDB_UI)
+14:38:21.046 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - No active profile set, falling back to 1 default profile: "default"
+14:38:29.657 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-6083"]
+14:38:29.662 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+14:38:29.662 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+14:38:29.974 [main] INFO  o.a.c.c.C.[.[.[/ACE_UCMDB_UI] - Initializing Spring embedded WebApplicationContext
+14:38:48.645 [main] WARN  dev-updater - Multiple npm versions for @vaadin-component-factory/vcf-breadcrumb found:  [1.2.2, 1.2.0]. First version found '1.2.2' will be considered.
+14:38:48.718 [main] INFO  dev-updater - Visited 1747 classes. Took 119 ms.
+14:38:48.806 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Skipping `npm install}` because the frontend packages are already installed in the folder 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules' and the hash in the file 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules\.vaadin\vaadin.json' is the same as in 'package.json'
+14:38:48.838 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Copying frontend resources from jar files ...
+14:38:48.987 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Visited 25 resources. Took 150 ms.
+14:38:49.000 [ForkJoinPool.commonPool-worker-9] WARN  dev-updater - Use the './' prefix for files in JAR files: 'styles/demo-menu.css', please update your component.
+14:38:49.176 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Starting webpack-dev-server
+14:38:49.670 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - Loading Tracking management asset size : 88
+14:38:49.670 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - ChangeLogPreparationManager : initCalculationStuffs  ... 
+14:38:50.502 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: ucmdbdb]
+14:38:50.612 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+14:38:51.062 [main] INFO  o.h.s.integration.SpatialService - HHH80000001: hibernate-spatial integration enabled : true
+14:38:51.146 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+14:38:51.549 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+14:38:51.554 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+14:38:51.604 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Running webpack to compile frontend resources. This may take a moment, please stand by...
+14:38:52.588 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+14:38:52.635 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+14:38:52.656 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.spatial.dialect.oracle.OracleSpatial10gDialect
+14:38:52.732 [main] INFO  o.h.s.d.o.OracleSpatial10gDialect - HHH80000002: hibernate-spatial using Connection Finder for creating Oracle types : com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+14:38:53.820 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+14:38:53.822 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+14:38:53.852 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+14:38:53.852 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+14:38:53.855 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+14:38:53.855 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+14:38:53.883 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+14:38:53.883 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+14:38:53.888 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+14:38:53.888 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+14:38:53.896 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+14:38:53.896 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+14:38:53.958 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+14:38:53.958 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+14:38:53.960 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+14:38:53.960 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+14:38:54.888 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+14:38:54.888 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+14:38:54.950 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+14:38:54.950 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+14:38:54.952 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+14:38:54.952 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+14:39:03.875 [main] DEBUG org.hibernate.SQL - create global temporary table HT_LTECELL (CELLID varchar2(255 char) not null) on commit delete rows
+14:39:03.942 [main] DEBUG org.hibernate.SQL - create global temporary table HT_GSMCELL (CELLID varchar2(255 char) not null) on commit delete rows
+14:39:03.944 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_ASSET_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+14:39:03.947 [main] DEBUG org.hibernate.SQL - create global temporary table HT_THREEGCELL (CELLID varchar2(255 char) not null) on commit delete rows
+14:39:03.947 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+14:39:03.952 [main] DEBUG org.hibernate.SQL - create global temporary table HT_CELL (CELLID varchar2(255 char) not null) on commit delete rows
+14:39:03.981 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+14:39:04.031 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Started webpack-dev-server. Time: 12428ms
+14:39:06.679 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$1642e8d0 - I18N init : loading resource from path : classpath:/i18n
+14:39:06.708 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$1642e8d0 -  end loading resource from path : classpath:/i18n
+14:45:17.269 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Starting UcmdbApplication using Java 1.8.0_471 on EskanderGHARBI with PID 16596 (C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\target\classes started by esand in C:\Repos\UCMDB\SVN\ACE_UCMDB_UI)
+14:45:17.273 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - No active profile set, falling back to 1 default profile: "default"
+14:45:25.117 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-6083"]
+14:45:25.122 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+14:45:25.122 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+14:45:25.421 [main] INFO  o.a.c.c.C.[.[.[/ACE_UCMDB_UI] - Initializing Spring embedded WebApplicationContext
+14:45:44.540 [main] WARN  dev-updater - Multiple npm versions for @vaadin-component-factory/vcf-breadcrumb found:  [1.2.2, 1.2.0]. First version found '1.2.2' will be considered.
+14:45:44.626 [main] INFO  dev-updater - Visited 1747 classes. Took 145 ms.
+14:45:44.712 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Skipping `npm install}` because the frontend packages are already installed in the folder 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules' and the hash in the file 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules\.vaadin\vaadin.json' is the same as in 'package.json'
+14:45:44.746 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Copying frontend resources from jar files ...
+14:45:44.930 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Visited 25 resources. Took 183 ms.
+14:45:44.943 [ForkJoinPool.commonPool-worker-9] WARN  dev-updater - Use the './' prefix for files in JAR files: 'styles/demo-menu.css', please update your component.
+14:45:45.095 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Starting webpack-dev-server
+14:45:45.535 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - Loading Tracking management asset size : 88
+14:45:45.535 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - ChangeLogPreparationManager : initCalculationStuffs  ... 
+14:45:46.304 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: ucmdbdb]
+14:45:46.421 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+14:45:46.788 [main] INFO  o.h.s.integration.SpatialService - HHH80000001: hibernate-spatial integration enabled : true
+14:45:46.902 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+14:45:47.316 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Running webpack to compile frontend resources. This may take a moment, please stand by...
+14:45:47.391 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+14:45:47.397 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+14:45:48.267 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+14:45:48.311 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+14:45:48.324 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.spatial.dialect.oracle.OracleSpatial10gDialect
+14:45:48.395 [main] INFO  o.h.s.d.o.OracleSpatial10gDialect - HHH80000002: hibernate-spatial using Connection Finder for creating Oracle types : com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+14:45:49.312 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+14:45:49.312 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+14:45:49.342 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+14:45:49.343 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+14:45:49.348 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+14:45:49.348 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+14:45:49.372 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+14:45:49.372 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+14:45:49.374 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+14:45:49.374 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+14:45:49.386 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+14:45:49.386 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+14:45:49.435 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+14:45:49.435 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+14:45:49.437 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+14:45:49.438 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+14:45:50.398 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+14:45:50.398 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+14:45:50.456 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+14:45:50.457 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+14:45:50.459 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+14:45:50.459 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+14:45:58.006 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Started webpack-dev-server. Time: 10696ms
+14:45:58.256 [main] DEBUG org.hibernate.SQL - create global temporary table HT_LTECELL (CELLID varchar2(255 char) not null) on commit delete rows
+14:45:58.267 [main] DEBUG org.hibernate.SQL - create global temporary table HT_GSMCELL (CELLID varchar2(255 char) not null) on commit delete rows
+14:45:58.269 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_ASSET_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+14:45:58.273 [main] DEBUG org.hibernate.SQL - create global temporary table HT_THREEGCELL (CELLID varchar2(255 char) not null) on commit delete rows
+14:45:58.275 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+14:45:58.278 [main] DEBUG org.hibernate.SQL - create global temporary table HT_CELL (CELLID varchar2(255 char) not null) on commit delete rows
+14:45:58.298 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+14:46:00.312 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$4c65a000 - I18N init : loading resource from path : classpath:/i18n
+14:46:00.334 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$4c65a000 -  end loading resource from path : classpath:/i18n
+14:46:54.528 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+14:46:54.549 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+14:46:54.567 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+14:46:54.581 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [Thread-4] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.net.SocketInputStream.socketRead0(Native Method)
+ java.net.SocketInputStream.socketRead(SocketInputStream.java:116)
+ java.net.SocketInputStream.read(SocketInputStream.java:171)
+ java.net.SocketInputStream.read(SocketInputStream.java:141)
+ sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:284)
+ sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:326)
+ sun.nio.cs.StreamDecoder.read(StreamDecoder.java:178)
+ java.io.InputStreamReader.read(InputStreamReader.java:184)
+ java.io.BufferedReader.fill(BufferedReader.java:161)
+ java.io.BufferedReader.readLine(BufferedReader.java:324)
+ java.io.BufferedReader.readLine(BufferedReader.java:389)
+ com.vaadin.flow.server.DevServerWatchDog$WatchDogServer.enterReloadMessageReadLoop(DevServerWatchDog.java:93)
+ com.vaadin.flow.server.DevServerWatchDog$WatchDogServer.run(DevServerWatchDog.java:65)
+ java.lang.Thread.run(Thread.java:750)
+14:46:54.581 [main] WARN  o.a.c.loader.WebappClassLoaderBase - The web application [ACE_UCMDB_UI] appears to have started a thread named [webpack] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.io.FileInputStream.readBytes(Native Method)
+ java.io.FileInputStream.read(FileInputStream.java:255)
+ java.io.BufferedInputStream.read1(BufferedInputStream.java:284)
+ java.io.BufferedInputStream.read(BufferedInputStream.java:345)
+ sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:284)
+ sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:326)
+ sun.nio.cs.StreamDecoder.read(StreamDecoder.java:178)
+ java.io.InputStreamReader.read(InputStreamReader.java:184)
+ java.io.BufferedReader.fill(BufferedReader.java:161)
+ java.io.BufferedReader.readLine(BufferedReader.java:324)
+ java.io.BufferedReader.readLine(BufferedReader.java:389)
+ com.vaadin.flow.server.DevModeHandler.readLinesLoop(DevModeHandler.java:483)
+ com.vaadin.flow.server.DevModeHandler.lambda$logStream$2(DevModeHandler.java:451)
+ com.vaadin.flow.server.DevModeHandler$$Lambda$848/0x00000007c0d68828.run(Unknown Source)
+ java.lang.Thread.run(Thread.java:750)
+14:46:54.656 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'ucmdbServiceProvider': Lookup method resolution failed; nested exception is java.lang.IllegalStateException: Failed to introspect Class [com.nettom.ace.ucmdb.utils.UcmdbServiceProvider] from ClassLoader [sun.misc.Launcher$AppClassLoader@2b71fc7e]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:298)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1302)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1219)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:582)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:955)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:929)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.nettom.ace.ucmdb.UcmdbApplication.main(UcmdbApplication.java:13)
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.nettom.ace.ucmdb.utils.UcmdbServiceProvider] from ClassLoader [sun.misc.Launcher$AppClassLoader@2b71fc7e]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:485)
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:321)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:276)
+	... 18 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: InvOdfService
+	at java.lang.Class.getDeclaredMethods0(Native Method)
+	at java.lang.Class.privateGetDeclaredMethods(Class.java:2708)
+	at java.lang.Class.getDeclaredMethods(Class.java:1978)
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:467)
+	... 20 common frames omitted
+Caused by: java.lang.ClassNotFoundException: InvOdfService
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:387)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:418)
+	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:371)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:351)
+	... 24 common frames omitted
+16:20:17.444 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Starting UcmdbApplication using Java 1.8.0_471 on EskanderGHARBI with PID 14180 (C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\target\classes started by esand in C:\Repos\UCMDB\SVN\ACE_UCMDB_UI)
+16:20:17.449 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - No active profile set, falling back to 1 default profile: "default"
+16:20:25.195 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-6083"]
+16:20:25.199 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+16:20:25.199 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+16:20:25.485 [main] INFO  o.a.c.c.C.[.[.[/ACE_UCMDB_UI] - Initializing Spring embedded WebApplicationContext
+16:20:43.491 [main] WARN  dev-updater - Multiple npm versions for @vaadin-component-factory/vcf-breadcrumb found:  [1.2.2, 1.2.0]. First version found '1.2.2' will be considered.
+16:20:43.555 [main] INFO  dev-updater - Visited 1747 classes. Took 114 ms.
+16:20:43.645 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Skipping `npm install}` because the frontend packages are already installed in the folder 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules' and the hash in the file 'C:\Repos\UCMDB\SVN\ACE_UCMDB_UI\node_modules\.vaadin\vaadin.json' is the same as in 'package.json'
+16:20:43.687 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Copying frontend resources from jar files ...
+16:20:43.842 [ForkJoinPool.commonPool-worker-9] INFO  dev-updater - Visited 25 resources. Took 155 ms.
+16:20:43.856 [ForkJoinPool.commonPool-worker-9] WARN  dev-updater - Use the './' prefix for files in JAR files: 'styles/demo-menu.css', please update your component.
+16:20:44.050 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Starting webpack-dev-server
+16:20:44.434 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - Loading Tracking management asset size : 88
+16:20:44.434 [main] INFO  c.n.a.h.m.ChangeLogPreparationManager - ChangeLogPreparationManager : initCalculationStuffs  ... 
+16:20:45.291 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: ucmdbdb]
+16:20:45.449 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+16:20:45.846 [main] INFO  o.h.s.integration.SpatialService - HHH80000001: hibernate-spatial integration enabled : true
+16:20:45.935 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+16:20:46.346 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+16:20:46.353 [main] WARN  c.z.hikari.util.DriverDataSource - Registered driver with driverClassName=oracle.jdbc.driver.OracleDriver was not found, trying direct instantiation.
+16:20:46.494 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Running webpack to compile frontend resources. This may take a moment, please stand by...
+16:20:47.367 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+16:20:47.425 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+16:20:47.443 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.spatial.dialect.oracle.OracleSpatial10gDialect
+16:20:47.539 [main] INFO  o.h.s.d.o.OracleSpatial10gDialect - HHH80000002: hibernate-spatial using Connection Finder for creating Oracle types : com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+16:20:48.948 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+16:20:48.949 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.ThreeWayNetworkElementConnection
+16:20:48.989 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+16:20:48.989 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fiveg.Role5G
+16:20:48.994 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+16:20:48.995 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.fourg.Role4G
+16:20:49.018 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+16:20:49.019 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2G
+16:20:49.020 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+16:20:49.020 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.gsm.Role2GController
+16:20:49.030 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+16:20:49.031 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.logical.RanVirtualInterfacePort
+16:20:49.092 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+16:20:49.093 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3G
+16:20:49.096 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000133: Discriminator column has to be defined in the root entity, it will be ignored in subclass: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+16:20:49.096 [main] WARN  org.hibernate.cfg.AnnotationBinder - HHH000139: Illegal use of @Table in a subclass of a SINGLE_TABLE hierarchy: com.nettom.ace.ucmdb.domain.model.network.threeg.Role3GController
+16:20:50.068 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+16:20:50.068 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementFunctRolePK
+16:20:50.150 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+16:20:50.150 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.StatusAttributeSubNetStatusId
+16:20:50.153 [main] WARN  org.hibernate.mapping.RootClass - HHH000038: Composite-id class does not override equals(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+16:20:50.154 [main] WARN  org.hibernate.mapping.RootClass - HHH000039: Composite-id class does not override hashCode(): com.nettom.ace.ucmdb.domain.model.catalog.CoreElementTypeFunctRolePK
+16:20:58.341 [main] DEBUG org.hibernate.SQL - create global temporary table HT_LTECELL (CELLID varchar2(255 char) not null) on commit delete rows
+16:20:58.396 [main] DEBUG org.hibernate.SQL - create global temporary table HT_GSMCELL (CELLID varchar2(255 char) not null) on commit delete rows
+16:20:58.399 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_ASSET_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+16:20:58.401 [main] DEBUG org.hibernate.SQL - create global temporary table HT_THREEGCELL (CELLID varchar2(255 char) not null) on commit delete rows
+16:20:58.403 [main] DEBUG org.hibernate.SQL - create global temporary table HT_NEP_CHANGE_LOG (CHANGEID number(19,0) not null) on commit delete rows
+16:20:58.405 [main] DEBUG org.hibernate.SQL - create global temporary table HT_CELL (CELLID varchar2(255 char) not null) on commit delete rows
+16:20:58.440 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+16:20:58.670 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$398961ac - I18N init : loading resource from path : classpath:/i18n
+16:20:58.710 [main] INFO  c.n.a.u.u.c.UcmdbI18NProvider$$EnhancerBySpringCGLIB$$398961ac -  end loading resource from path : classpath:/i18n
+16:20:59.189 [ForkJoinPool.commonPool-worker-9] INFO  dev-webpack - Started webpack-dev-server. Time: 12701ms
+16:21:51.013 [main] INFO  c.n.a.u.u.a.UcmdbFeaturesDefinition$$EnhancerBySpringCGLIB$$88bea569 -  ucmdbUserAdminDbDefinition ...
+16:22:49.462 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereHandler com.vaadin.flow.server.communication.PushAtmosphereHandler mapped to context-path: /*
+16:22:49.462 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed the following AtmosphereInterceptor mapped to AtmosphereHandler com.vaadin.flow.server.communication.PushAtmosphereHandler
+16:22:49.539 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Atmosphere is using org.atmosphere.util.VoidAnnotationProcessor for processing annotation
+16:22:49.554 [main] INFO  org.atmosphere.util.ForkJoinPool - Using ForkJoinPool  java.util.concurrent.ForkJoinPool. Set the org.atmosphere.cpr.broadcaster.maxAsyncWriteThreads to -1 to fully use its power.
+16:22:49.566 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed WebSocketProtocol org.atmosphere.websocket.protocol.SimpleHttpProtocol 
+16:22:49.579 [main] INFO  o.a.container.JSR356AsyncSupport - JSR 356 Mapping path /vaadinServlet
+16:22:49.602 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installing Default AtmosphereInterceptors
+16:22:49.603 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.CorsInterceptor : CORS Interceptor Support
+16:22:49.604 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.CacheHeadersInterceptor : Default Response's Headers Interceptor
+16:22:49.605 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.PaddingAtmosphereInterceptor : Browser Padding Interceptor Support
+16:22:49.605 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.AndroidAtmosphereInterceptor : Android Interceptor Support
+16:22:49.605 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Dropping Interceptor org.atmosphere.interceptor.HeartbeatInterceptor
+16:22:49.607 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.SSEAtmosphereInterceptor : SSE Interceptor Support
+16:22:49.607 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.JSONPAtmosphereInterceptor : JSONP Interceptor Support
+16:22:49.609 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.JavaScriptProtocol : Atmosphere JavaScript Protocol
+16:22:49.609 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.WebSocketMessageSuspendInterceptor : org.atmosphere.interceptor.WebSocketMessageSuspendInterceptor
+16:22:49.610 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.OnDisconnectInterceptor : Browser disconnection detection
+16:22:49.610 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.IdleResourceInterceptor : org.atmosphere.interceptor.IdleResourceInterceptor
+16:22:49.610 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Set org.atmosphere.cpr.AtmosphereInterceptor.disableDefaults to disable them.
+16:22:49.610 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor CORS Interceptor Support with priority FIRST_BEFORE_DEFAULT 
+16:22:49.611 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Default Response's Headers Interceptor with priority AFTER_DEFAULT 
+16:22:49.612 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Browser Padding Interceptor Support with priority AFTER_DEFAULT 
+16:22:49.612 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Android Interceptor Support with priority AFTER_DEFAULT 
+16:22:49.612 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor SSE Interceptor Support with priority AFTER_DEFAULT 
+16:22:49.612 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor JSONP Interceptor Support with priority AFTER_DEFAULT 
+16:22:49.612 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Atmosphere JavaScript Protocol with priority AFTER_DEFAULT 
+16:22:49.612 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor org.atmosphere.interceptor.WebSocketMessageSuspendInterceptor with priority AFTER_DEFAULT 
+16:22:49.612 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Browser disconnection detection with priority AFTER_DEFAULT 
+16:22:49.614 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor org.atmosphere.interceptor.IdleResourceInterceptor with priority BEFORE_DEFAULT 
+16:22:49.614 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using EndpointMapper class org.atmosphere.util.DefaultEndpointMapper
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using BroadcasterCache: org.atmosphere.cache.UUIDBroadcasterCache
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Default Broadcaster Class: org.atmosphere.cpr.DefaultBroadcaster
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Broadcaster Shared List Resources: false
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Broadcaster Polling Wait Time 100
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Shared ExecutorService supported: true
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Messaging ExecutorService Pool Size unavailable - Not instance of ThreadPoolExecutor
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Async I/O Thread Pool Size: 200
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using BroadcasterFactory: org.atmosphere.cpr.DefaultBroadcasterFactory
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using AtmosphereResurceFactory: org.atmosphere.cpr.DefaultAtmosphereResourceFactory
+16:22:49.615 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using WebSocketProcessor: org.atmosphere.websocket.DefaultWebSocketProcessor
+16:22:49.620 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Invoke AtmosphereInterceptor on WebSocket message true
+16:22:49.620 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - HttpSession supported: true
+16:22:49.620 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Atmosphere is using org.atmosphere.inject.InjectableObjectFactory for dependency injection and object creation
+16:22:49.620 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Atmosphere is using async support: org.atmosphere.container.JSR356AsyncSupport running under container: Apache Tomcat/9.0.83 using javax.servlet/3.0 and jsr356/WebSocket API
+16:22:49.620 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Atmosphere Framework 2.7.3.slf4jvaadin6 started.
+16:22:49.644 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor  Track Message Size Interceptor using | with priority BEFORE_DEFAULT 
+16:22:49.653 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-6083"]
+16:22:49.711 [main] INFO  c.nettom.ace.ucmdb.UcmdbApplication - Started UcmdbApplication in 152.894 seconds (JVM running for 154.392)

@@ -1,0 +1,85 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.vaadin.flow.component.ItemLabelGenerator;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.checkbox.CheckboxGroup;
+import com.vaadin.flow.component.checkbox.CheckboxGroupVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.orderedlayout.Scroller;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.provider.ConfigurableFilterDataProvider;
+import com.vaadin.flow.data.provider.DataProvider;
+import com.vaadin.flow.data.value.ValueChangeMode;
+import java.util.Set;
+import java.util.function.Consumer;
+
+public class GenericCopyConfigDialog<T> extends Dialog {
+
+    private static final long serialVersionUID = 1L;
+    private final CheckboxGroup<T> checkboxGroup;
+    private ConfigurableFilterDataProvider<T, Void, String> filterDataProvider;
+
+    public GenericCopyConfigDialog(
+            String title, 
+            DataProvider<T, String> dataProvider, 
+
+            ItemLabelGenerator<T> labelGenerator,
+            Consumer<Set<T>> onSave) {
+        
+        setWidth("550px");
+        setHeight("700px");
+
+        // --- HEADER ---
+        H3 headerTitle = new H3(title);
+        headerTitle.getStyle().set("margin-top", "0");
+
+        // --- SEARCH FIELD ---
+        // Très important pour le Lazy Loading
+        this.filterDataProvider = dataProvider.withConfigurableFilter();
+        
+        TextField searchField = new TextField();
+        searchField.setPlaceholder("Search by name...");
+        searchField.setWidthFull();
+        searchField.setClearButtonVisible(true);
+        searchField.setPrefixComponent(VaadinIcon.SEARCH.create());
+        searchField.setValueChangeMode(ValueChangeMode.LAZY);
+        searchField.addValueChangeListener(e -> filterDataProvider.setFilter(e.getValue()));
+
+        // --- BODY ---
+        checkboxGroup = new CheckboxGroup<>();
+        // On utilise le filterDataProvider pour que la recherche fonctionne
+        checkboxGroup.setDataProvider(filterDataProvider);
+        checkboxGroup.setItemLabelGenerator(labelGenerator);
+        checkboxGroup.addThemeVariants(CheckboxGroupVariant.LUMO_VERTICAL);
+        
+        Scroller scroller = new Scroller(checkboxGroup);
+        scroller.setHeightFull();
+        scroller.getStyle().set("border", "1px solid var(--lumo-contrast-10pct)");
+
+        // --- FOOTER ---
+        Button saveBtn = new Button("Confirm Copy", VaadinIcon.COPY.create(), e -> {
+            onSave.accept(checkboxGroup.getValue());
+            close();
+        });
+        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        Button cancelBtn = new Button("Cancel", e -> close());
+        cancelBtn.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+
+        HorizontalLayout footerLayout = new HorizontalLayout(cancelBtn, saveBtn);
+        footerLayout.setWidthFull();
+        footerLayout.setJustifyContentMode(FlexComponent.JustifyContentMode.END);
+
+        VerticalLayout mainLayout = new VerticalLayout(headerTitle, searchField, scroller, footerLayout);
+        mainLayout.setPadding(true);
+        mainLayout.setHeightFull();
+        
+        add(mainLayout);
+    }
+}

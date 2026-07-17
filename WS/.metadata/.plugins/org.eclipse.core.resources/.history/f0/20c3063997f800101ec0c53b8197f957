@@ -1,0 +1,53 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.combobox.MultiComboBox; // 1. Vérifiez l'import
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.data.provider.DataProvider;
+import java.util.Set;
+import java.util.function.Consumer;
+
+public class GenericCopyConfigDialog<T> extends Dialog {
+
+    // Changement du type de la variable
+    private MultiComboBox<T> multiSelect;
+
+    public GenericCopyConfigDialog(
+            String title, 
+            DataProvider<T, String> dataProvider, 
+            com.vaadin.flow.function.SerializableFunction<T, String> labelGenerator,
+            Consumer<Set<T>> onSave) {
+        
+        setHeaderTitle(title);
+        setWidth("500px");
+
+        // 2. Initialisation avec le nouveau type
+        multiSelect = new MultiComboBox<>();
+        multiSelect.setWidthFull();
+        multiSelect.setPlaceholder("Type here to filter...");
+        
+        // Utilisation du DataProvider et du LabelGenerator
+        multiSelect.setItems(dataProvider); // MultiComboBox supporte directement le DataProvider
+        multiSelect.setItemLabelGenerator(labelGenerator);
+        
+        VerticalLayout layout = new VerticalLayout(multiSelect);
+        layout.setPadding(true);
+        add(layout);
+
+        // Bouton Save (getValue() retourne toujours un Set<T>)
+        Button saveBtn = new Button("Save Changes", VaadinIcon.SAFE.create(), e -> {
+            onSave.accept(multiSelect.getValue());
+            close();
+        });
+        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        // Bouton Cancel
+        Button cancelBtn = new Button("Cancel", VaadinIcon.CLOSE.create(), e -> close());
+        cancelBtn.addThemeVariants(ButtonVariant.LUMO_ERROR);
+
+        getFooter().add(saveBtn, cancelBtn);
+    }
+}

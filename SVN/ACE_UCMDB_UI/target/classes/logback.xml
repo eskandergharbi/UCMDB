@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+<!-- 	<property name="nep.log.path" value="d:/logs" /> -->
+<logger name="org.hibernate.SQL" level="DEBUG"/>
+<logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="TRACE"/>
+	<appender name="FILE-ROLLING"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${nep.log.path}/ace_ucmdb_ui.log</file>
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<Pattern>
+				%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n
+			</Pattern>
+		</encoder>
+
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- rollover daily -->
+			<fileNamePattern>${nep.log.path}/archived/ace_ucmdb_ui.%d{yyyy-MM-dd}.%i.log
+			</fileNamePattern>
+			<timeBasedFileNamingAndTriggeringPolicy
+				class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+				<maxFileSize>10MB</maxFileSize>
+			</timeBasedFileNamingAndTriggeringPolicy>
+		</rollingPolicy>
+
+	</appender>
+
+	<appender name="ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+		<appender-ref ref="FILE-ROLLING" />
+	</appender>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender" additivity="false">
+		<layout class="ch.qos.logback.classic.PatternLayout">
+			<Pattern>
+				%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n
+			</Pattern>
+		</layout>
+	</appender>
+	<!-- History File Logger Appender (Separate File) -->
+    <appender name="HISTORY_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+               <file>${nep.log.path}/history/history.log</file>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <Pattern>%msg%n</Pattern>
+        </encoder>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${nep.log.path}/history/archived/history.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>10MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+        </rollingPolicy>
+    </appender>
+  <!-- Logger for HistoryFileLogger -->
+    <logger name="com.nettom.ace.history.service.HistoryFileLogger" level="info" additivity="true">
+        <appender-ref ref="HISTORY_FILE" />
+    </logger>
+	<logger name="com.mobinets" level="debug"  additivity="false">
+		<appender-ref ref="CONSOLE" />
+		<appender-ref ref="ASYNC" />
+	</logger>
+	
+	<logger name="org.apache.http" level="debug"  additivity="false">
+		<appender-ref ref="CONSOLE" />
+		<appender-ref ref="ASYNC" />
+	</logger>
+	
+	<!-- <logger name="org.springframework" level="debug"  additivity="false">
+		<appender-ref ref="CONSOLE" />
+		<appender-ref ref="ASYNC" />
+	</logger> -->
+
+	<root level="INFO">
+		<appender-ref ref="CONSOLE" />
+		<appender-ref ref="ASYNC" />
+	</root>
+
+</configuration>

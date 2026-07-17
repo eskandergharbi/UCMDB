@@ -1,0 +1,47 @@
+package com.nettom.ace.ucmdb.config.history;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
+import org.springframework.web.client.RestTemplate;
+
+import com.nettom.ace.history.api.HistoryEngineAPIClient;
+import com.nettom.ace.history.api.rest.HistoryEngineRestClient;
+import com.nettom.ace.history.manager.ChangeLogPreparationManager;
+import com.nettom.ace.history.service.HistoryDelegateService;
+import com.nettom.ace.history.service.HistoryFileLogger;
+
+@Configuration
+public class HistoryTrackingConfig {
+
+	@Bean
+	public ChangeLogPreparationManager changeLogPreparationManager() {
+		return new ChangeLogPreparationManager();
+	}
+	 
+	@Bean
+	public ExpressionsEvaluatorImpl expressionsEvaluatorImpl() {
+		return new ExpressionsEvaluatorImpl();
+	}
+	@Bean
+	public FieldCalculator FieldCalculator() {
+		return new FieldCalculator();
+	}
+	 
+	@Bean
+	public HistoryDelegateService historyDelegateService(Environment env) {
+		return new HistoryDelegateService(env);
+	}
+	@Bean
+	 HistoryFileLogger historyFileLogger() {
+		 return new HistoryFileLogger();
+	 }
+	@Bean
+	HistoryEngineAPIClient engineAPIClient() {
+		return new HistoryEngineRestClient() ;
+	}
+	@Bean
+	RestTemplate restTemplate() {
+		return new RestTemplate();
+	}
+}

@@ -1,0 +1,24 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.repository.view.InvOdfRepository;
+import com.nettom.ace.ucmdb.domain.service.NetworkElementService;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+
+@Service
+public class InvOdfService extends NetworkElementService<InvFiberDistributionFrame, String, InvOdfRepository> {
+	
+
+	@Override
+	public void delete(InvFiberDistributionFrame invFiberDistributionFrame) {
+		try {
+			UcmdbServiceProvider.getInstance().getOdfService().deleteOdf(invFiberDistributionFrame);
+		}catch (UcmdbException msg) {
+			getLogger().error(msg.getMessage());
+		}
+	}
+
+}

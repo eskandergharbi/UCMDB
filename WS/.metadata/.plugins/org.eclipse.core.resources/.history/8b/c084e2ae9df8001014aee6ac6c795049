@@ -1,0 +1,64 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.vaadin.componentfactory.multiselect.MultiComboBox;
+import com.vaadin.flow.component.Html;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.data.provider.DataProvider;
+import java.util.Set;
+import java.util.function.Consumer;
+
+public class GenericCopyConfigDialog<T> extends Dialog {
+
+    private MultiComboBox<T> multiSelect;
+
+    public GenericCopyConfigDialog(
+            String title, 
+            DataProvider<T, String> dataProvider, 
+            com.vaadin.flow.function.SerializableFunction<T, String> labelGenerator,
+            Consumer<Set<T>> onSave) {
+        
+        setWidth("500px");
+
+        // 1. Remplacement de setHeaderTitle (Ancienne méthode)
+        H3 header = new H3(title);
+        header.getStyle().set("margin-top", "0");
+
+        // 2. Configuration du MultiComboBox
+        multiSelect = new MultiComboBox<>();
+        multiSelect.setWidthFull();
+        multiSelect.setPlaceholder("Type here to filter...");
+        
+        // Correction pour le DataProvider (Utiliser setDataProvider au lieu de setItems)
+        multiSelect.setDataProvider(dataProvider); 
+        multiSelect.setItemLabelGenerator(labelGenerator);
+        
+        // 3. Boutons
+        Button saveBtn = new Button("Save Changes", VaadinIcon.SAFE.create(), e -> {
+            onSave.accept(multiSelect.getValue());
+            close();
+        });
+        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        Button cancelBtn = new Button("Cancel", VaadinIcon.CLOSE.create(), e -> close());
+        cancelBtn.addThemeVariants(ButtonVariant.LUMO_ERROR);
+
+        // 4. Remplacement de getFooter()
+        // On crée une ligne pour les boutons en bas
+        HorizontalLayout footer = new HorizontalLayout(saveBtn, cancelBtn);
+        footer.setJustifyContentMode(com.vaadin.flow.component.orderedlayout.FlexComponent.JustifyContentMode.END);
+        footer.setWidthFull();
+
+        // Layout principal qui englobe tout
+        VerticalLayout mainLayout = new VerticalLayout(header, multiSelect, footer);
+        mainLayout.setPadding(true);
+        mainLayout.setSpacing(true);
+        
+        add(mainLayout);
+    }
+}

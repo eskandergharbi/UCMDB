@@ -1,0 +1,31 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+ 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+ 
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.repository.view.InvOdfRepository;
+import com.nettom.ace.ucmdb.domain.service.NetworkElementService;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+ 
+@Service
+public class InvOdfService extends NetworkElementService<InvFiberDistributionFrame, String, InvOdfRepository> {
+
+ 
+	@Override
+	public void delete(InvFiberDistributionFrame invFiberDistributionFrame) {
+		try {
+			UcmdbServiceProvider.getInstance().getOdfService().deleteOdf(invFiberDistributionFrame);
+		}catch (UcmdbException msg) {
+			getLogger().error(msg.getMessage());
+		}
+	}
+	public List<InvFiberDistributionFrame> findAllByVersion(String versionId) {
+        // Via QueryDSL ou repository
+        return getRepository().findAllByVersionId(versionId);
+        // Ou avec QueryDSL si tu utilises QueryDSL partout :
+        // return findAnyMatching(QInvFiberDistributionFrame.invFiberDistributionFrame.versionId.eq(versionId));
+    }
+}

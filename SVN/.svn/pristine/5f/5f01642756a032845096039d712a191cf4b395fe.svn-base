@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.Pgw;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvPgw;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvPgw;
+import com.nettom.ace.ucmdb.domain.service.view.InvPgwService;
+
+@Service
+public class PgwLayerService extends EmbededLatLngGeometryFeatureService<InvPgw> {
+
+	public static final String PGW_LAYERID = "PGW";
+	
+	static final QInvPgw qfeature = QInvPgw.invPgw;
+	
+	public PgwLayerService(InvPgwService invPgwService, GeoLayerService layerService) {
+		super(
+				PGW_LAYERID,
+				new GeoEntityType(Pgw.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invPgwService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

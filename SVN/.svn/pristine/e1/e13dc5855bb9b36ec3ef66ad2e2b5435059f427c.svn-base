@@ -1,0 +1,154 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.model.dto.LambdaRouteHopMapDTO;
+import com.nettom.ace.ucmdb.domain.model.dwdm.lambda.LambdaPossibility.LambdaDirection;
+import com.nettom.ace.ucmdb.domain.model.network.QSite;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvLambdaRouteHop;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvLambdaRouteHop;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvWdm;
+import com.nettom.ace.ucmdb.domain.repository.view.InvLambdaRouteRepository;
+import com.nettom.ace.ucmdb.domain.service.UcmdbGenericEntityService;
+import com.querydsl.core.types.Projections;
+import com.querydsl.core.types.dsl.BooleanExpression;
+
+@Service
+public class InvLambdaRouteHopService extends UcmdbGenericEntityService<InvLambdaRouteHop, String, InvLambdaRouteRepository> {
+
+	private static final String START_SITE_ALIAS = "startSite";
+	private static final String END_SITE_ALIAS = "endSite";
+	private static final String NODE1_ALIAS = "node1Wdm";
+	private static final String NODE2_ALIAS = "node2Wdm";
+
+	private static final Set<LambdaDirection> MAIN_DIRECTIONS = Collections.unmodifiableSet(
+			new java.util.HashSet<>(Arrays.asList(LambdaDirection.Main, LambdaDirection.Reverse)));
+
+	private static final Set<LambdaDirection> SPARE_DIRECTIONS = Collections.unmodifiableSet(
+			new java.util.HashSet<>(Arrays.asList(LambdaDirection.Main_Spare, LambdaDirection.Reverse_Spare)));
+
+	public InvLambdaRouteHop findByNameAndVersionId(String name, String versionId) {
+		return getRepository().findByNameAndVersionId(name, versionId).orElse(null);
+	}
+
+	public Map<LambdaDirection, List<InvLambdaRouteHop>> findAllByVersionIdAndRouteId(String versionId, String routeId) {
+		if (versionId == null || routeId == null) {
+			return Collections.emptyMap();
+		}
+
+		QInvLambdaRouteHop q = QInvLambdaRouteHop.invLambdaRouteHop;
+
+		BooleanExpression predicate = q.versionId.eq(versionId)
+				.and(q.name.eq(routeId));
+
+		List<InvLambdaRouteHop> hops = getJPAQueryFactory()
+				.selectFrom(q)
+				.where(predicate)
+				.orderBy(q.indexOnRoute.asc())
+				.fetch();
+
+		return hops.stream()
+				.filter(hop -> hop.getLambdaDirection() != null)
+				.collect(Collectors.groupingBy(InvLambdaRouteHop::getLambdaDirection));
+	}
+
+	public Map<LambdaDirection, List<LambdaRouteHopMapDTO>> findMapDataByVersionIdAndRouteId(String versionId, String routeId) {
+		return findMapDataByVersionIdAndRouteId(versionId, routeId, true, true);
+	}
+
+	public Map<LambdaDirection, List<LambdaRouteHopMapDTO>> findMapDataByVersionIdAndRouteId(
+			String versionId, String routeId, boolean includeMain, boolean includeSpare) {
+		if (versionId == null || routeId == null) {
+			return Collections.emptyMap();
+		}
+
+		QInvLambdaRouteHop qHop = QInvLambdaRouteHop.invLambdaRouteHop;
+		QSite qStartSite = new QSite(START_SITE_ALIAS);
+		QSite qEndSite = new QSite(END_SITE_ALIAS);
+		QInvWdm qNode1 = new QInvWdm(NODE1_ALIAS);
+		QInvWdm qNode2 = new QInvWdm(NODE2_ALIAS);
+
+		BooleanExpression basePredicate = qHop.versionId.eq(versionId)
+				.and(qHop.name.eq(routeId));
+
+		BooleanExpression directionFilter = buildDirectionFilter(qHop, includeMain, includeSpare);
+		if (directionFilter != null) {
+			basePredicate = basePredicate.and(directionFilter);
+		}
+
+		List<LambdaRouteHopMapDTO> hops = getJPAQueryFactory()
+				.select(Projections.constructor(
+						LambdaRouteHopMapDTO.class,
+						qHop.indexOnRoute,
+						qHop.lambdaDirection,
+						qHop.startSiteName,
+						qStartSite.objectId,
+						qStartSite.latitude,
+						qStartSite.longitude,
+						qHop.endSiteName,
+						qEndSite.objectId,
+						qEndSite.latitude,
+						qEndSite.longitude,
+						qHop.node1,
+						qNode1.objectId,
+						qHop.node2,
+						qNode2.objectId,
+						qHop.linkName))
+				.from(qHop)
+				.leftJoin(qStartSite)
+				.on(qStartSite.name.eq(qHop.startSiteName)
+						.and(qStartSite.versionId.eq(versionId)))
+				.leftJoin(qEndSite)
+				.on(qEndSite.name.eq(qHop.endSiteName)
+						.and(qEndSite.versionId.eq(versionId)))
+				.leftJoin(qNode1)
+				.on(qNode1.name.eq(qHop.node1)
+						.and(qNode1.versionId.eq(versionId)))
+				.leftJoin(qNode2)
+				.on(qNode2.name.eq(qHop.node2)
+						.and(qNode2.versionId.eq(versionId)))
+				.where(basePredicate)
+				.orderBy(qHop.lambdaDirection.asc(), qHop.indexOnRoute.asc())
+				.fetch();
+
+		return hops.stream()
+				.filter(LambdaRouteHopMapDTO::hasAnyValidCoordinates)
+				.collect(Collectors.groupingBy(LambdaRouteHopMapDTO::getLambdaDirection));
+	}
+
+	private BooleanExpression buildDirectionFilter(QInvLambdaRouteHop qHop, boolean includeMain, boolean includeSpare) {
+		if (includeMain && includeSpare) {
+			return null;
+		}
+		if (includeMain) {
+			return qHop.lambdaDirection.in(MAIN_DIRECTIONS);
+		}
+		if (includeSpare) {
+			return qHop.lambdaDirection.in(SPARE_DIRECTIONS);
+		}
+		return qHop.lambdaDirection.isNull();
+	}
+
+	public boolean hasSpareRoute(String versionId, String routeId) {
+		if (versionId == null || routeId == null) {
+			return false;
+		}
+
+		QInvLambdaRouteHop qHop = QInvLambdaRouteHop.invLambdaRouteHop;
+
+		return getJPAQueryFactory()
+				.select(qHop.id)
+				.from(qHop)
+				.where(qHop.versionId.eq(versionId)
+						.and(qHop.name.eq(routeId))
+						.and(qHop.lambdaDirection.in(SPARE_DIRECTIONS)))
+				.fetchFirst() != null;
+	}
+}

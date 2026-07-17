@@ -1,0 +1,130 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.domain.model.network.Mdf;
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.network.mdf.MdfPort;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class CopperDistributionFrameMatrixView extends VerticalLayout {
+
+    public CopperDistributionFrameMatrixView(String nodeObjectId) {
+        addClassName("mdf-matrix-view-container");
+        setSizeFull();
+        setPadding(true);
+        setSpacing(false);
+        setJustifyContentMode(JustifyContentMode.START);
+
+        if (nodeObjectId != null && !nodeObjectId.isEmpty()) {
+            initView(nodeObjectId);
+        }
+    }
+
+    private void initView(String nodeObjectId) {
+        try {
+            Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+            String versionId = (selectedVersion != null) ? selectedVersion.getIdVersion() : null;
+
+            Mdf mdf = UcmdbServiceProvider.getInstance().getMdfService()
+                    .findByObjectIdAndVersionId(nodeObjectId, versionId);
+
+            if (mdf == null) {
+                add(new Span("MDF non trouvé."));
+                return;
+            }
+
+            List<MdfPort> ports = UcmdbServiceProvider.getInstance()
+                    .getMdfPortService().findByNodeId(mdf.getId(), mdf.getVersionId());
+
+            if (ports != null && !ports.isEmpty()) {
+                buildPerformanceGrid(ports);
+            } else {
+                add(new Span("Aucun port cuivre disponible."));
+            }
+        } catch (Exception e) {
+            add(new Span("Erreur d'initialisation : " + e.getMessage()));
+        }
+    }
+
+    private void buildPerformanceGrid(List<MdfPort> ports) {
+        Map<Integer, List<MdfPort>> portsByRow = ports.stream()
+                .collect(Collectors.groupingBy(MdfPort::getRowIndex));
+
+        int maxCols = ports.stream().mapToInt(MdfPort::getColumnIndex).max().orElse(0);
+
+        Grid<Integer> grid = new Grid<>();
+        grid.addClassName("mdf-custom-grid");
+        grid.setItems(portsByRow.keySet().stream().sorted().collect(Collectors.toList()));
+        grid.setHeightFull();
+
+        grid.addComponentColumn(rowIndex -> {
+            Span rowLabel = new Span(String.valueOf(rowIndex));
+            rowLabel.addClassName("row-index-label");
+            return rowLabel;
+        }).setHeader("Row").setFlexGrow(0).setWidth("70px").setTextAlign(ColumnTextAlign.CENTER);
+
+        // Colonnes dynamiques pour les COLONNES
+        for (int colIdx = 1; colIdx <= maxCols; colIdx++) {
+            final int currentCol = colIdx;
+            grid.addComponentColumn(rowIndex -> {
+                List<MdfPort> rowPorts = portsByRow.get(rowIndex);
+                if (rowPorts == null) return new Div();
+
+                return rowPorts.stream()
+                        .filter(p -> p.getColumnIndex() == currentCol)
+                        .findFirst()
+                        .map(this::createPortComponent)
+                        .orElse(new Div());
+            })
+            .setHeader(String.valueOf(colIdx))
+            .setTextAlign(ColumnTextAlign.CENTER)
+            .setAutoWidth(true);
+        }
+
+        add(grid);
+    }
+
+    private Div createPortComponent(MdfPort port) {
+        Div slot = new Div();
+        slot.addClassName("mdf-port-slot");
+
+        Div circles = new Div();
+        circles.addClassName("circles-container");
+
+        Span back = new Span("B");
+        back.addClassName("port-circle");
+        back.addClassName("circle-back");
+        if (port.getBackEndPortName() != null && !port.getBackEndPortName().isEmpty()) {
+            back.addClassName("connected-back");
+        }
+
+        Span front = new Span("F");
+        front.addClassName("port-circle");
+        front.addClassName("circle-front");
+        if (port.getFrontEndPortName() != null && !port.getFrontEndPortName().isEmpty()) {
+            front.addClassName("connected-front");
+        }
+
+        circles.add(back, front);
+        
+        Span label = new Span(port.getKey());
+        label.addClassName("port-label");
+
+        slot.add(circles, label);
+        
+        slot.getElement().setAttribute("title", "Port MDF: " + port.getKey() 
+            + "\nE-Side (Back): " + (port.getBackEndPortName() != null ? port.getBackEndPortName() : "N/C")
+            + "\nD-Side (Front): " + (port.getFrontEndPortName() != null ? port.getFrontEndPortName() : "N/C"));
+            
+        return slot;
+    }
+}

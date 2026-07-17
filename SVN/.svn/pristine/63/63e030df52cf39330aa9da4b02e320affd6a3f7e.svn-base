@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.Ipclk;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvIpclk;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvIpclk;
+import com.nettom.ace.ucmdb.domain.service.view.InvIpclkService;
+
+@Service
+public class IpclkLayerService extends EmbededLatLngGeometryFeatureService<InvIpclk> {
+
+	public static final String IPCLK_LAYERID = "IPCLK";
+	
+	static final QInvIpclk qfeature = QInvIpclk.invIpclk;
+	
+	public IpclkLayerService(InvIpclkService invIpclkService, GeoLayerService layerService) {
+		super(
+				IPCLK_LAYERID,
+				new GeoEntityType(Ipclk.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invIpclkService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

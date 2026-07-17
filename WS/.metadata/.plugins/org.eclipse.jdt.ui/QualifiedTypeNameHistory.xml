@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+<fullyQualifiedTypeName name="java.io.Serializable"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.service.NeAssociationService"/>
+<fullyQualifiedTypeName name="org.springframework.beans.factory.annotation.Autowired"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.model.slaconfiguration.InvSlaConfiguration"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.model.view.network.InvConfiguredRing"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.model.customer.InvCustomer"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.model.serviceaccount.InvServiceAccount"/>
+<fullyQualifiedTypeName name="com.vaadin.flow.router.BeforeEnterEvent"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.ui.AppConst"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.service.network.MdfCabinetService"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.service.network.MdfMagazineService"/>
+<fullyQualifiedTypeName name="com.vaadin.flow.component.button.ButtonVariant"/>
+<fullyQualifiedTypeName name="com.vaadin.flow.component.icon.VaadinIcon"/>
+<fullyQualifiedTypeName name="java.util.Collections"/>
+<fullyQualifiedTypeName name="java.util.List"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.model.view.network.InvCopperDistributionFrame"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.model.view.network.QInvCopperDistributionFrame"/>
+<fullyQualifiedTypeName name="com.nettom.ace.ucmdb.domain.service.view.InvCopperDistributionFrameService"/>
+</qualifiedTypeNameHistroy>

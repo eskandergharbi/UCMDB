@@ -1,0 +1,47 @@
+package com.nettom.ace.ucmdb.ui.views.container.passivenode;
+
+import com.nettom.ace.gis.ui.googlemap.vaadin.views.map.GMapOverlay;
+import com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType;
+import com.nettom.ace.ucmdb.domain.model.view.passiveelement.InvPassiveElement;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.nettom.ace.ucmdb.ui.views.PassiveCatalogEditComponent;
+import com.nettom.ace.ucmdb.ui.views.container.ContentContainer;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.PASSIVE_CATALOG_GENERAL, layout = PassiveCatalogDetailsView.class)
+public class PassiveCatalogEditContainer extends ContentContainer<InvPassiveElement> {
+
+	private static final long serialVersionUID = -6474363748907296027L;
+
+	protected GMapOverlay googleMapOverlay;
+	protected PassiveCatalogEditComponent passiveCatalogEditComponent;
+
+	public PassiveCatalogEditContainer(GMapOverlay googleMapOverlay) {
+		this.googleMapOverlay = googleMapOverlay;
+	}
+
+	@Override
+	public void beforeEnter(BeforeEnterEvent event) {
+		super.beforeEnter(event);
+		InvPassiveElement invPassiveElement = UcmdbServices.getInstance().getInvPassiveElementService()
+				.findCatalogByName(elementObjectId);
+		if (invPassiveElement == null)
+			passiveCatalogEditComponent = new PassiveCatalogEditComponent(
+					UcmdbServices.getInstance().getInvPassiveElementService(), elementObjectId,
+					PossibleNodeType.PassiveCatalog, googleMapOverlay);
+		if (passiveCatalogEditComponent == null)
+			passiveCatalogEditComponent = new PassiveCatalogEditComponent(
+					UcmdbServices.getInstance().getInvPassiveElementService(), invPassiveElement.getId(),
+					PossibleNodeType.PassiveCatalog, googleMapOverlay);
+		setContent(passiveCatalogEditComponent);
+	}
+
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.EDIT_PASSIVE_CATALOG);
+	}
+}

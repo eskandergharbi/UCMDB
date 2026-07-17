@@ -1,0 +1,120 @@
+package com.nettom.ace.ucmdb.domain.model.history;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.PrimaryKeyJoinColumn;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "NEP_ASSET_CHANGE_LOG")
+@PrimaryKeyJoinColumn(name = "CHANGEID")
+public class AssetChangeLog extends ChangeLog implements java.io.Serializable {
+
+	private static final long serialVersionUID = 5495093044853850072L;
+
+	// Fields
+
+	private String rfid;
+	private String serialNumber;
+	private String tag;
+	private int isDecomissioned = 0;
+	private String siteId;
+	private String siteName;
+	private String siteObjectId;
+
+	// Constructors
+
+	/** default constructor */
+	public AssetChangeLog() {
+		super();
+	}
+
+	/** minimal constructor */
+	public AssetChangeLog(Long changeid, String username, String rfId, String serialNumber, String tag) {
+		super(changeid, username);
+		this.rfid = rfId;
+		this.serialNumber = serialNumber;
+		this.tag = tag;
+	}
+
+	/** full constructor */
+	public AssetChangeLog(Long changeid, String username, String actionid, String elementid, String elementtype,
+			String businessid, String versionid, String changetype, String elementName, String elementStatus,
+			String rfId, String serialNumber, String tag, String siteId, String siteName, String siteObjectId,
+			String elementTypeCategory) {
+
+		super(changeid, username, actionid, elementid, elementtype, elementName, elementStatus, businessid, versionid,
+				changetype, elementTypeCategory);
+
+		this.rfid = rfId;
+		this.serialNumber = serialNumber;
+		this.tag = tag;
+		this.siteId = siteId;
+		this.siteName = siteName;
+		this.siteObjectId = siteObjectId;
+	}
+
+	@Column(name = "RFID")
+	public String getRfid() {
+		return rfid;
+	}
+
+	public void setRfid(String rfId) {
+		this.rfid = rfId;
+	}
+
+	@Column(name = "SERIAL_NUMBER")
+	public String getSerialNumber() {
+		return serialNumber;
+	}
+
+	public void setSerialNumber(String serialNumber) {
+		this.serialNumber = serialNumber;
+	}
+
+	@Column(name = "TAG")
+	public String getTag() {
+		return tag;
+	}
+
+	public void setTag(String tag) {
+		this.tag = tag;
+	}
+
+	@Column(name = "is_decomissioned")
+	public int getIsDecomissioned() {
+		return isDecomissioned;
+	}
+
+	public void setIsDecomissioned(int isDecomissioned) {
+		this.isDecomissioned = isDecomissioned;
+	}
+
+	@Column(name = "site_id")
+	public String getSiteId() {
+		return siteId;
+	}
+
+	public void setSiteId(String siteId) {
+		this.siteId = siteId;
+	}
+
+	@Column(name = "site_name")
+	public String getSiteName() {
+		return siteName;
+	}
+
+	public void setSiteName(String siteName) {
+		this.siteName = siteName;
+	}
+
+	@Column(name = "site_object_id")
+	public String getSiteObjectId() {
+		return siteObjectId;
+	}
+
+	public void setSiteObjectId(String siteObjectId) {
+		this.siteObjectId = siteObjectId;
+	}
+
+}

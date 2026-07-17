@@ -1,0 +1,12 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.model.view.network.InvWdm;
+import com.nettom.ace.ucmdb.domain.repository.view.InvWdmRepository;
+import com.nettom.ace.ucmdb.domain.service.NetworkElementService;
+
+@Service
+public class InvWdmService extends NetworkElementService<InvWdm, String, InvWdmRepository> {
+
+}

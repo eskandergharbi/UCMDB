@@ -1,0 +1,15 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.model.view.network.InvLambdaRoute;
+import com.nettom.ace.ucmdb.domain.repository.version.InvLambdaRepository;
+import com.nettom.ace.ucmdb.domain.service.UcmdbGenericEntityService;
+
+@Service
+public class InvLambdaRouteService extends UcmdbGenericEntityService<InvLambdaRoute, String, InvLambdaRepository> {
+	
+	public InvLambdaRoute findByNameAndVersionId(String name, String versionId) {
+		return getRepository().findByNameAndVersionId(name, versionId).orElse(null);
+	}
+}

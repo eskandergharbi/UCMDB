@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.MiscTraffic;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMiscTraffic;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMiscTraffic;
+import com.nettom.ace.ucmdb.domain.service.view.InvMiscTrafficService;
+
+@Service
+public class IT_MiscLayerService extends EmbededLatLngGeometryFeatureService<InvMiscTraffic> {
+
+	public static final String IT_Misc_LAYERID = "IT_Misc";
+	
+	static final QInvMiscTraffic qfeature = QInvMiscTraffic.invMiscTraffic;
+	
+	public IT_MiscLayerService(InvMiscTrafficService invMiscTrafficService, GeoLayerService layerService) {
+		super(
+				IT_Misc_LAYERID,
+				new GeoEntityType(MiscTraffic.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invMiscTrafficService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

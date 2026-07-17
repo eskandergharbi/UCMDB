@@ -1,0 +1,10 @@
+package com.nettom.ace.ucmdb.domain.repository;
+
+import java.util.List;
+
+import com.nettom.ace.ucmdb.domain.model.history.HistoryReference;
+
+public interface HistoryReferenceRepository  extends UcmdbAbstractEntityRepository<HistoryReference, String> {
+
+	List<HistoryReference> findByVersionidAndIsDecomissioned(String versionId, int isDecomissioned);
+}

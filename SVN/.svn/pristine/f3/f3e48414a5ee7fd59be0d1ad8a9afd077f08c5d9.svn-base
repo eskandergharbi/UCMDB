@@ -1,0 +1,1190 @@
+package com.nettom.ace.ucmdb.ui.gis;
+
+import java.util.List;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Scope;
+
+import com.nettom.ace.gis.ui.googlemap.api.GMapType;
+import com.nettom.ace.gis.ui.googlemap.config.GoogleMapConfiguration;
+import com.nettom.ace.gis.ui.googlemap.vaadin.data.querydsl.QLayerUIDefinition;
+import com.nettom.ace.gis.ui.googlemap.vaadin.data.querydsl.QMapDataProvider;
+import com.nettom.ace.gis.ui.googlemap.vaadin.views.map.GMapOverlay;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QCoaxCable;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QCopperCable;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QFoCable;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QOspPathway;
+import com.nettom.ace.ucmdb.domain.model.network.QSite;
+import com.nettom.ace.ucmdb.domain.model.network.Site;
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvAdm;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvAtmSwitch;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvCopperDistributionFrame;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvCoreElement;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvDxx;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvEthernetSwitch;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvGNodeB;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvGgsn;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvHlr;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvHss;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvIdu;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvIpclk;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMdu;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMfs;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMgw;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMiscTraffic;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMme;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMsc;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMss;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMultiTechnologyAccess;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvOnt;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvOpticalSplitter;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvPgw;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvSgsn;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvSgw;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvSmartExtension;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvTransmissionLink;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvTrau;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvWdm;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvXDSLBox;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvXDSLSplitter;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvAdm;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvAtmSwitch;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvCopperDistributionFrame;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvCoreElement;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvDxx;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvEthernetSwitch;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvGNodeB;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvGgsn;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvHlr;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvHss;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvIdu;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvIpclk;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMdu;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMfs;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMgw;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMiscTraffic;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMme;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMsc;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMss;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMultiTechnologyAccess;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvOnt;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvOpticalSplitter;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvPgw;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvSgsn;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvSgw;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvSmartExtension;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvTransmissionLink;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvTrau;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvWdm;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvXDSLBox;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvXDSLSplitter;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvBsc;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvBts;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvENodeB;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvNodeB;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvRanBsNode;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvRnc;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvSRanController;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvBsc;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvBts;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvENodeB;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvNodeB;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvRanBsNode;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvRnc;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvSRanController;
+import com.nettom.ace.ucmdb.domain.model.view.network.threeg.InvRouter;
+import com.nettom.ace.ucmdb.domain.model.view.network.threeg.QInvRouter;
+import com.nettom.ace.ucmdb.ui.explorer.views.AddTransmissionElementToSiteView;
+import com.nettom.ace.ucmdb.ui.gis.layers.AdmLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.AtmSwitchLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.BscLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.BtsLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.CoaxCableLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.CopperCableLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.CopperDistributionFrameLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.CoreElementLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.DxxLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.ENodeBLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.EthernetSwitchLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.FiberDistributionFrameLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.FoCableLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.GNodeBLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.GgsnLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.HlrLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.HssLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.IT_MiscLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.IduLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.IpclkLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.MduLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.MfsLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.MgwLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.MmeLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.MscLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.MssLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.MtaLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.NodeBLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.OntLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.OpticalSplitterLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.OspPathwayLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.PgwLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.RanBsLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.RncLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.RouterLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.SRanControllerLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.SgsnLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.SgwLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.SiteLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.SmartExtensionLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.TransmissionLinkLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.TrauLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.WdmLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.XdslBoxLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.XdslSplitterLayerService;
+import com.nettom.ace.ucmdb.ui.gis.layers.ZoneLayerService;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbUIUtils;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.querydsl.core.types.dsl.StringPath;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.html.Label;
+
+@Configuration
+public class GisLayerConfiguration {
+	
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisBts(BtsLayerService  btsLayerService) {
+		
+		
+		QLayerUIDefinition bts = new QLayerUIDefinition(btsLayerService);
+		
+		bts.setDataLayerOptions(dataLayer -> {
+			
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {
+				
+				InvBts node = UcmdbServiceProvider.getInstance().getInvBtsService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Bts Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_BTS_PAGE);
+				});
+			});
+		});
+		
+		StringPath versionId = QInvBts.invBts.versionId;
+		setQMarkerFilter(bts, versionId);
+		bts.addFixedFilter(QInvBts.invBts.dType, QInvBts.invBts.dType.ne("Role3G"));
+		return bts;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisNodeB(NodeBLayerService nodeBLayerService) {
+		QLayerUIDefinition marker = new QLayerUIDefinition(nodeBLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {
+			
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {
+				
+				InvNodeB node = UcmdbServiceProvider.getInstance().getInvNodeBService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show NodeB Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_NODEB);
+				});
+			});
+		});
+		
+		StringPath versionId = QInvNodeB.invNodeB.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisENodeB(ENodeBLayerService eNodeBLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(eNodeBLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {			
+				InvENodeB node = UcmdbServiceProvider.getInstance().getInvENodeBService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show ENodeB Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_ENODEB);
+				});
+			});
+		});
+
+		StringPath versionId = QInvENodeB.invENodeB.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisRanBs(RanBsLayerService ranBsLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(ranBsLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {
+			
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {	
+				InvRanBsNode node = UcmdbServiceProvider.getInstance().getInvRanBsNodeService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Ran Bs Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_RANBS);
+				});
+			});
+		});
+		
+		StringPath versionId = QInvRanBsNode.invRanBsNode.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisBsc(BscLayerService bscLayerService) {
+		
+		QLayerUIDefinition bsc = new QLayerUIDefinition(bscLayerService);
+		
+		bsc.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvBsc node = UcmdbServiceProvider.getInstance().getInvBscService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Bsc Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_BSC_PAGE);
+				});
+			});
+		});
+
+		StringPath versionId = QInvBsc.invBsc.versionId;
+		setQMarkerFilter(bsc, versionId);
+		return bsc;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisRnc(RncLayerService rncLayerService) {
+		
+		QLayerUIDefinition rnc = new QLayerUIDefinition(rncLayerService);
+		
+		rnc.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvRnc node = UcmdbServiceProvider.getInstance().getInvRncService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Rnc Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_RNC);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvRnc.invRnc.versionId;
+		setQMarkerFilter(rnc, versionId);
+		return rnc;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisSRanController(SRanControllerLayerService sRanControllerLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(sRanControllerLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvSRanController node = UcmdbServiceProvider.getInstance().getInvSRanControllerService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show SRan Controller Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_RANCONTROLLER);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvSRanController.invSRanController.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisIdu(IduLayerService iduLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(iduLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvIdu node = UcmdbServiceProvider.getInstance().getInvIduService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Idu Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_IDU_PAGE);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvIdu.invIdu.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisRouter(RouterLayerService routerLayerService) {
+		
+		QLayerUIDefinition node = new QLayerUIDefinition(routerLayerService);
+		
+		node.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvRouter invNode = UcmdbServiceProvider.getInstance().getInvRouterService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Router Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(invNode.getObjectId(), AppRouteConstant.INV_ROUTER);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvRouter.invRouter.versionId;
+		setQMarkerFilter(node, versionId);
+		return node;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisEthernetSwitch(EthernetSwitchLayerService ethernetSwitchLayerService) {
+		
+		QLayerUIDefinition node = new QLayerUIDefinition(ethernetSwitchLayerService);
+		
+		node.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvEthernetSwitch invNode = UcmdbServiceProvider.getInstance().getInvEthernetSwitchService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Ethernet Switch Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(invNode.getObjectId(), AppRouteConstant.INV_ETHERNET_SWITCH);
+				});
+			});
+		});
+		
+	
+		StringPath versionId = QInvEthernetSwitch.invEthernetSwitch.versionId;
+		setQMarkerFilter(node, versionId);
+		return node;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisAdm(AdmLayerService admLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(admLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvAdm node = UcmdbServiceProvider.getInstance().getInvAdmService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Adm Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_ADM);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvAdm.invAdm.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisDxx(DxxLayerService dxxLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(dxxLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvDxx node = UcmdbServiceProvider.getInstance().getInvDxxService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Dxx Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_DXX_PAGE);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvDxx.invDxx.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisSmartExtension(SmartExtensionLayerService smartExtensionLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(smartExtensionLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvSmartExtension node = UcmdbServiceProvider.getInstance().getInvSmartExtensionService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Smart Extension Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_SMART_EXTENSION_PAGE);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvSmartExtension.invSmartExtension.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisAtmSwitch(AtmSwitchLayerService atmSwitchLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(atmSwitchLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvAtmSwitch node = UcmdbServiceProvider.getInstance().getInvAtmSwitchService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Atm Switch Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_ATM_SWITCH);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvAtmSwitch.invAtmSwitch.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisOpticalSplitter(OpticalSplitterLayerService opticalSplitterLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(opticalSplitterLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvOpticalSplitter node = UcmdbServiceProvider.getInstance().getInvOpticalSplitterService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Optical Splitter Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_OPTICAL_SPLITTER_PAGE);
+				});
+			});
+		});
+		
+	
+		StringPath versionId = QInvOpticalSplitter.invOpticalSplitter.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisOnt(OntLayerService ontLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(ontLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvOnt node = UcmdbServiceProvider.getInstance().getInvOntService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show ONT Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_ONT_PAGE);
+				});	
+			});
+		});
+		
+	
+		StringPath versionId = QInvOnt.invOnt.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisXdslSplitter(XdslSplitterLayerService xdslSplitterLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(xdslSplitterLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvXDSLSplitter node = UcmdbServiceProvider.getInstance().getInvXdslSplitterService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Xdsl splitter Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_XDSL_SPLITTER_PAGE);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvXDSLSplitter.invXDSLSplitter.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisXdslBox(XdslBoxLayerService xdslBoxLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(xdslBoxLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvXDSLBox node = UcmdbServiceProvider.getInstance().getInvXDSLBoxService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Xdsl Box Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_XDSL_BOX_PAGE);
+				});	
+			});
+		});
+		
+		
+		StringPath versionId = QInvXDSLBox.invXDSLBox.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisFiberDistributionFrameNodeB(FiberDistributionFrameLayerService fiberDistributionFrameLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(fiberDistributionFrameLayerService);
+		
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvFiberDistributionFrame node = UcmdbServiceProvider.getInstance().getInvOdfService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Fiber Distribution Frame Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_FIBER_DISTRIBUTION_FRAME);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvFiberDistributionFrame.invFiberDistributionFrame.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisMsc(MscLayerService mscLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(mscLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvMsc node = UcmdbServiceProvider.getInstance().getInvMscService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Msc Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_MSC);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvMsc.invMsc.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisTrau(TrauLayerService trauLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(trauLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvTrau node = UcmdbServiceProvider.getInstance().getInvTrauService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Trau Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_TRAU_PAGE);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvTrau.invTrau.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisMfs(MfsLayerService mfsLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(mfsLayerService);
+		
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvMfs node = UcmdbServiceProvider.getInstance().getInvMfsService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Mfs Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_MFS_PAGE);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvMfs.invMfs.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisSGSN(SgsnLayerService sgsnLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(sgsnLayerService);
+		
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvSgsn node = UcmdbServiceProvider.getInstance().getInvSgsnService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Sgsn Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_SGSN);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvSgsn.invSgsn.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisGGSN(GgsnLayerService ggsnLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(ggsnLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvGgsn node = UcmdbServiceProvider.getInstance().getInvGgsnService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Ggsn Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_GGSN);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvGgsn.invGgsn.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisITMiscTraffic(IT_MiscLayerService it_MiscLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(it_MiscLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvMiscTraffic node = UcmdbServiceProvider.getInstance().getInvMiscTrafficService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show It Misc Traffic Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_MISC_TRAFFIC);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvMiscTraffic.invMiscTraffic.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisWdm(WdmLayerService wdmLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(wdmLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvWdm node = UcmdbServiceProvider.getInstance().getInvWdmService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Wdm Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_WDM_PAGE);
+				});
+			});
+		});
+		
+	
+		StringPath versionId = QInvWdm.invWdm.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisMss(MssLayerService mssLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(mssLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvMss node = UcmdbServiceProvider.getInstance().getInvMssService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Mss Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_MSS);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvMss.invMss.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisMgw(MgwLayerService mgwLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(mgwLayerService);
+		
+
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvMgw node = UcmdbServiceProvider.getInstance().getInvMgwService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Mgw Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_MGW);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvMgw.invMgw.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisMultiTechnologyAccess(MtaLayerService mtaLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(mtaLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvMultiTechnologyAccess node = UcmdbServiceProvider.getInstance().getInvMultiTechnologyAccessService()
+						.loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Multi Technology Access Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_MTA);
+				});
+			});
+		});
+		
+	
+		StringPath versionId = QInvMultiTechnologyAccess.invMultiTechnologyAccess.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisMdu(MduLayerService mduLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(mduLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvMdu node = UcmdbServiceProvider.getInstance().getInvMduService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show MDU Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_MDU_PAGE);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvMdu.invMdu.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisMME(MmeLayerService mmeLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(mmeLayerService);
+		
+
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvMme node = UcmdbServiceProvider.getInstance().getInvMmeService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show MME Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_MME);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvMme.invMme.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisSgw(SgwLayerService sgwLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(sgwLayerService);
+		
+
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvSgw node = UcmdbServiceProvider.getInstance().getInvSgwService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Sgw Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_SGW);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvSgw.invSgw.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisHlr(HlrLayerService hlrLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(hlrLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvHlr node = UcmdbServiceProvider.getInstance().getInvHlrService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Hlr Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_HLR);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvHlr.invHlr.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisHss(HssLayerService hssLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(hssLayerService);
+		
+
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvHss node = UcmdbServiceProvider.getInstance().getInvHssService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Hss Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_HSS_PAGE);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvHss.invHss.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisPgw(PgwLayerService pgwLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(pgwLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvPgw node = UcmdbServiceProvider.getInstance().getInvPgwService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Pgw Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_PGW);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvPgw.invPgw.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisCoreElement(CoreElementLayerService coreElementLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(coreElementLayerService);
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvCoreElement node = UcmdbServiceProvider.getInstance().getInvCoreElementService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show CoreElement Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_CORE_ELEMENT);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvCoreElement.invCoreElement.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisIpclk(IpclkLayerService ipclkLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(ipclkLayerService);
+		
+
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvIpclk node = UcmdbServiceProvider.getInstance().getInvIpclkService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Ipclk Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_IP_CLOCKS);
+				});
+			});
+		});
+		
+	
+		StringPath versionId = QInvIpclk.invIpclk.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisCopperDistributionFrame(CopperDistributionFrameLayerService copperDistributionFrameLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(copperDistributionFrameLayerService);
+		
+
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvCopperDistributionFrame node = UcmdbServiceProvider.getInstance().getInvCopperDistributionFrameService()
+						.loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Copper Distribution Frame Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_COPPER_DISTRIBUTION);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvCopperDistributionFrame.invCopperDistributionFrame.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisGNodeB(GNodeBLayerService gNodeBLayerService) {
+		
+		QLayerUIDefinition marker = new QLayerUIDefinition(gNodeBLayerService);
+		
+		
+		marker.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				InvGNodeB node = UcmdbServiceProvider.getInstance().getInvGNodeBService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show GNodeB Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_GNODEB);
+				});
+			});
+		});
+		
+		
+		StringPath versionId = QInvGNodeB.invGNodeB.versionId;
+		setQMarkerFilter(marker, versionId);
+		return marker;
+	}
+
+	@Primary
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisSite(SiteLayerService siteLayerService) {
+		
+		QLayerUIDefinition site = new QLayerUIDefinition(siteLayerService);
+		
+		
+		site.setDataLayerOptions(dataLayer -> {	
+			dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {		
+				Site siteBean = UcmdbServiceProvider.getInstance().getSiteService().loadById(feature.getId());
+				menu.add(new Label());
+				menu.addItem("Show Site Details", e -> {
+					UcmdbUIUtils.navigateToEditForm(siteBean.getObjectId(), AppRouteConstant.SITE_PAGE);
+				});
+				
+				AddTransmissionElementToSiteView addToSiteView = new AddTransmissionElementToSiteView();
+				addToSiteView.addTo(menu, siteBean);
+			});
+		});
+		
+	
+		StringPath versionId = QSite.site.versionId;
+		setQMarkerFilter(site, versionId);
+		return site;
+	}
+
+	
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisTransmissionLinkFrame(TransmissionLinkLayerService transmissionLinkLayerService) {
+	    QLayerUIDefinition marker = new QLayerUIDefinition(transmissionLinkLayerService);
+
+	    marker.setDataLayerOptions(dataLayer -> {
+	        dataLayer.setTooltipEnabled(true);
+	        dataLayer.setContextMenu((gmap, menu, layerId, feature) -> {
+	            InvTransmissionLink node = UcmdbServiceProvider.getInstance()
+	                    .getInvTransmissionLinkService().loadById(feature.getId());
+	            menu.add(new Label());
+	            menu.addItem("Show Transmission Link Details", e -> {
+	            	UcmdbUIUtils.navigateToEditForm(node.getObjectId(), AppRouteConstant.INV_TRANSMISSION_LINK);
+	            });
+	        });
+	    });
+
+	    StringPath versionId = QInvTransmissionLink.invTransmissionLink.versionId;
+	    setQMarkerFilter(marker, versionId);
+	    return marker;
+	}
+
+
+
+	
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisZone(ZoneLayerService zoneLayerService) {
+	    QLayerUIDefinition marker = new QLayerUIDefinition(zoneLayerService);
+	    return marker;
+	}
+	
+	
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisOspPathway(OspPathwayLayerService ospPathwayLayerService) {
+	    QLayerUIDefinition marker = new QLayerUIDefinition(ospPathwayLayerService);
+	    
+	    StringPath versionId = QOspPathway.ospPathway.versionId;
+	    setQMarkerFilter(marker, versionId);
+	    return marker;
+	}
+	
+	
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisFoCable(FoCableLayerService  foCableLayerService) {
+	    QLayerUIDefinition marker = new QLayerUIDefinition(foCableLayerService);
+	    
+	    StringPath versionId = QFoCable.foCable.versionId;
+	    setQMarkerFilter(marker, versionId);
+	    return marker;
+	}
+	
+	
+	
+	private void setQMarkerFilter(QLayerUIDefinition layerUIDefinition, StringPath versionId) {
+		Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+
+		if (selectedVersion != null)
+			layerUIDefinition.addFixedFilter(versionId, versionId.eq(selectedVersion.getIdVersion()));
+	}
+
+
+	@Bean
+	@Scope(scopeName = "prototype")
+	public GMapOverlay googleMapOverlay(GoogleMapConfiguration googleMapConfiguration,
+			List<QLayerUIDefinition>  layerDefinitionList) {
+		QMapDataProvider mapDataProvider = new QMapDataProvider(layerDefinitionList);
+		GMapOverlay gm = new GMapOverlay(googleMapConfiguration, mapDataProvider);
+		gm.setWorkingAreaLayer(SiteLayerService.SITE_LAYERID);
+		gm.setLayerfilterControl(true);// hide layer elements filter.
+		gm.setLayerselectionControl(true);// hide layers selection control
+		gm.setFitboundsControl(true);// hide fitbounds button		
+		return gm;
+	}
+
+	@Bean(name = "googleMapOverlayForInv")
+	@Scope(scopeName = "prototype")
+	public GMapOverlay googleMapOverlayForInv(GoogleMapConfiguration googleMapConfiguration,
+			List<QLayerUIDefinition> layerDefinitionList) {
+		QMapDataProvider mapDataProvider = new QMapDataProvider(layerDefinitionList);
+		GMapOverlay gmap = new GMapOverlay(googleMapConfiguration, mapDataProvider);
+		gmap.setMapType(GMapType.HYBRID);
+		return gmap;
+	}
+	
+	@Bean(name = "GMAP_EXPLORE")
+	@Scope(scopeName="prototype")
+	public GMapOverlay gmapExplore(GoogleMapConfiguration googleMapConfiguration,List<QLayerUIDefinition> layers) {
+		QMapDataProvider mapDataProvider = new QMapDataProvider(layers);
+		GMapOverlay gmap = new GMapOverlay(googleMapConfiguration, mapDataProvider);
+		gmap.setWorkingAreaLayer(SiteLayerService.SITE_LAYERID);
+		gmap.setLatlngControl(true);
+		gmap.setMapType(GMapType.HYBRID);
+		gmap.setMaxZoom(22);
+		
+//		gmap.setMapContextMenu((map, contextMenu) -> {
+//			String text = "Hello Map";
+//			H5 title = new H5(text);
+//			title.getStyle().set("margin", "0.5em"); // Removes margin
+//			contextMenu.add(title);
+//
+//		
+//			contextMenu.addItem("menu 1", e -> {
+//				Notification.show("menu 1 from root map");
+//			});
+//		});
+		
+		return gmap;
+	}
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisCoaxCable(CoaxCableLayerService  coaxCableLayerService) {
+	    QLayerUIDefinition marker = new QLayerUIDefinition(coaxCableLayerService);
+	    
+	    StringPath versionId = QCoaxCable.coaxCable.versionId;
+	    setQMarkerFilter(marker, versionId);
+	    return marker;
+	}
+	
+	@Bean
+	@Scope(scopeName = "prototype")
+	public QLayerUIDefinition gisCopperCable(CopperCableLayerService  copperCableLayerService) {
+	    QLayerUIDefinition marker = new QLayerUIDefinition(copperCableLayerService);
+	    
+	    StringPath versionId = QCopperCable.copperCable.versionId;
+	    setQMarkerFilter(marker, versionId);
+	    return marker;
+	}
+}

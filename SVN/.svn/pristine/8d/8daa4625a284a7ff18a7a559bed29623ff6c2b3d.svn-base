@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.fiveg.GNodeB;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvGNodeB;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvGNodeB;
+import com.nettom.ace.ucmdb.domain.service.view.InvGNodeBService;
+
+@Service
+public class GNodeBLayerService extends EmbededLatLngGeometryFeatureService<InvGNodeB> {
+
+	public static final String GNODEB_LAYERID = "GNODEB";
+	
+	static final QInvGNodeB qfeature = QInvGNodeB.invGNodeB;
+	
+	public GNodeBLayerService(InvGNodeBService invGNodeBService, GeoLayerService layerService) {
+		super(
+				GNODEB_LAYERID,
+				new GeoEntityType(GNodeB.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invGNodeBService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

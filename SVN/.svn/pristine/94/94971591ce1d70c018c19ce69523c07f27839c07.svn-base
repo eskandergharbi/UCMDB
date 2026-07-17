@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.Hss;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvHss;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvHss;
+import com.nettom.ace.ucmdb.domain.service.view.InvHssService;
+
+@Service
+public class HssLayerService extends EmbededLatLngGeometryFeatureService<InvHss> {
+
+	public static final String HSS_LAYERID = "HSS";
+	
+	static final QInvHss qfeature = QInvHss.invHss;
+	
+	public HssLayerService(InvHssService invHssService, GeoLayerService layerService) {
+		super(
+				HSS_LAYERID,
+				new GeoEntityType(Hss.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invHssService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

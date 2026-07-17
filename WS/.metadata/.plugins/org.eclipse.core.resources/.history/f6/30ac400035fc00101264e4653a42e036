@@ -1,0 +1,20 @@
+package com.nettom.ace.ucmdb.domain.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.mobinets.nep.client.backend.repository.AbstractEntityRepository;
+import com.nettom.ace.ucmdb.domain.model.Followed;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+
+public class FollowedEntityService<E extends Followed,ID, R extends AbstractEntityRepository<E,ID>> extends UcmdbGenericEntityService<E, ID, R> { 
+
+	@Autowired
+	protected VersionService versionService;
+
+	public List<InvFiberDistributionFrame> findAllEmptyFiberDistributionFrames(String versionId, String excludeId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+}

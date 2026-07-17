@@ -1,0 +1,5 @@
+package com.nettom.ace.ucmdb.domain.warehouse.tracking;
+
+public class WareHouseAssetTrackerStatus {
+
+}

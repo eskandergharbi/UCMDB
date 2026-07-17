@@ -1,0 +1,131 @@
+# Activate the desired Spring profile
+#spring.profiles.active=dev
+
+#dm
+dm.service.basicUrl=http://localhost:6084/FileInformation
+
+## nep history config
+
+nep.history.storage.path=C:/nep/history
+
+nep.history.log.path=C:/nep/history
+
+# database configuration
+spring.ucmdbdb.datasource.jdbcurl=jdbc:oracle:thin:@10.172.20.88:1521:NEPDB
+spring.ucmdbdb.datasource.username=DEV_OMANTEL
+spring.ucmdbdb.datasource.password=OMANTEL$DEV2019
+spring.ucmdbdb.datasource.schema=DEV_OMANTEL
+
+#spring.ucmdbdb.datasource.username=DEMO_AUDUST_08_COPY
+#spring.ucmdbdb.datasource.password=u1HoeBinPZ80nOtRqecPTv
+#spring.ucmdbdb.datasource.schema=DEMO_AUDUST_08_COPY
+
+spring.ucmdbdb.datasource.driver-class-name=oracle.jdbc.driver.OracleDriver
+spring.ucmdbdb.datasource.hibernate.dialect=com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+spring.ucmdbdb.hibernate.dialect=com.nettom.ace.ucmdb.dialect.CustomOracleSpatial12cDialect
+spring.ucmdbdb.hibernate.spatial.connection_finder=com.nettom.ace.ucmdb.dialect.HikariUnwrappingConnectionFinder
+spring.ucmdbdb.hibernate.show_sql=false
+#spring.jpa.properties.hibernate.type.descriptor.sql.BasicBinder.level=ERROR
+
+ace.db.geometry.migration.enabled=true
+
+###############################
+#UA Database connection
+###############################
+ua.database.connection.url=jdbc:oracle:thin:@10.172.20.88:1521:NEPDB
+ua.database.connection.username=DEV_OMANTEL
+ua.database.connection.password=OMANTEL$DEV2019
+ua.database.connection.schema=DEV_OMANTEL
+ua.database.connection.driver_class=oracle.jdbc.driver.OracleDriver
+ua.database.connection.dialect=org.hibernate.dialect.Oracle12cDialect
+
+#login mode
+nep.sso_enabled=true
+ua.api.rest.base.url=http://localhost:9090/api/ua/services
+
+# server config
+
+server.port=6083
+security.basic.enabled=false
+logging.level.com.vaadin=error
+logging.level.org.springframework=error
+logging.level.org.hibernate.orm=error
+
+#logging.level.org.springframework.transaction.interceptor=ERROR
+#logging.level.org.hibernate.engine.jdbc.spi.SqlExceptionHelper=ERROR
+#logging.level.org.springframework.orm.jpa=ERROR
+
+spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+
+#spring.jndi.ignore=false
+spring.liquibase.enabled=false
+
+spring.jpa.open-in-view=false
+
+server.servlet.context-path=/ACE_UCMDB_UI
+server.servlet.session.cookie.name=UCMDBSESSIONID
+
+server.compression.enabled=true
+server.compression.mime-types=application/json,application/xml,text/html,text/xml,text/plain,application/javascript,text/css
+server.tomcat.uri-encoding=UTF-8
+spring.jackson.serialization.write_dates_as_timestamps=false
+
+spring.banner.location=classpath:/ucmdb-banner.txt
+spring.jmx.enabled=false
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+
+vaadin.productionMode=false
+vaadin.compatibilityMode = false
+vaadin.blacklisted-packages=com/eviware/,org/apache/,sun/,com/lowagie/,org/openxmlformats/\
+,com/microsoft/,com/querydsl/,org/w3/,org/opensaml/,net/sf/,io/netty/,org/codehaus/,org/flowable/\
+,jdk/,fr/,org/h2/,org/etsi/,de/cosiro/,org/eclipse/,liquibase/,com/mchange/,org/terracotta/\
+,com/hazelcast/,org/jfree/,org/codehaus/,org/infinispan/,io/reactivex/,groovy/,reactor/,ch/qos/,javax/\
+,org/jvnet/,/au/com/bytecode/,org/threeten/,de/jollyday/,com/itextpdf/,com/jamonapi/,groovyjarjarantlr/\
+,groovyjarjarasm/,com/fdsapi/,org/jdom/,org/w3c/,org/xml/,org/castor/,org/exolab/,com/license4j/\
+,org/jgroups/,com/github/,org/checkerframework/,org/reactivestreams/,org/antlr/,org/krysalis/\
+,com/jgoodies/,javassist/,io/micrometer/,joda/time/,oracle/,groovyjarjarpicocli/,org/synchronoss/\
+,com/ctc/,com/terracotta/,org/objectweb/,com/codahale/,org/cryptacular/,net/shibboleth/,org/jasypt/\
+,com/opencsv/,com/ibm/,org/syntax/,com/zaxxer/,com/graphbuilder/
+
+
+#propertyUI,persistent,all
+crud.columns.detection=propertyUI
+
+spring.ucmdbdb.jpa.generate-ddl=true
+spring.ucmdbdb.jpa.hibernate.ddl-autoachat  = create
+
+ace.ucmdb.i18n.language=en
+ace.ucmdb.i18n.resource.path=classpath:/i18n
+
+## google map
+nep.googlemap.center-longitude=57.749310357623024
+nep.googlemap.center-latitude=23.151406523686532
+nep.googlemap.client-id=gme-mobilenetworksolutions
+nep.googlemap.zoom=8
+nep.googlemap.maps-url=
+nep.googlemap.search-filter-enabled=true
+
+nep_api.default_coordinate_system_name=geo_wgs84
+
+
+## working area bounding box to avoid google map processing invalid gis object locations 
+## (outside operator working area). Bounding box is computed according to working-area-zoom and center
+nep.googlemap.working-area-zoom=6
+nep.googlemap.working-area-visible=false
+## search places country restrictions. country codes seperated by comma(e.g: om,lb,fr)
+nep.googlemap.autocomplete-countries=om
+
+## nep history config
+ 
+nep.history.logging.to.file.enabled=true
+nep.network.element.history.logging.enabled=true
+nep.network.element.history.messaging.enabled=true
+nep.network.element.asset.tracking.gui.enabled=true
+nep.network.element.history.logging.changeLogPreparationScheme=history/nep-network-element-tracking-management-config.xml
+nep.network.element.history.reportViewPreparationScheme=history/nep-network-element-history-report-config.xml
+nep.network.element.history.cache.load.query=with LOG_CHANGE AS ( select A.elementtype,A.elementid,B.ATTRIBUTE,B.NEWVALUE,A.changetime,rank() over(partition by A.elementtype,A.elementid,B.ATTRIBUTE order by A.changetime desc) RANK_ID from NEP_CHANGE_LOG A , NEP_CHANGE_LOG_ENTRY B where A.CHANGEID = B.changeid and A.changetype != 'DELETION' and A.changetime > sysdate - 3 ) select elementtype,elementid,ATTRIBUTE,NEWVALUE,changetime from LOG_CHANGE where RANK_ID = 1
+
+history.is-tracking-enabled=true
+history.is-rest-communication-enabled=false
+history.rest-endpoint=http://localhost:8081/history_engine/changeLog

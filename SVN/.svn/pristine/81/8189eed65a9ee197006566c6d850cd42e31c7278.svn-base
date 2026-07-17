@@ -1,0 +1,23 @@
+package com.nettom.ace.ucmdb.ui.csvimport.containers;
+
+import com.nettom.ace.ucmdb.domain.model.npt.NptConstants;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvBsc;
+import com.nettom.ace.ucmdb.domain.service.csvhandler.BscClientCsvHandler;
+import com.nettom.ace.ucmdb.domain.service.csvhandler.OSPPathwayClientCsvHandler;
+import com.nettom.ace.ucmdb.ui.csvimport.CsvImportComponent;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.page.ne.InvBscPage;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.BSC_IMPORT, layout = InvBscPage.class)
+public class BscCsvImportContainer extends ImportCsvContainer<InvBsc>{
+	
+	private static final long serialVersionUID = 1L;
+	@Override
+	public void beforeEnter(BeforeEnterEvent event) {
+		super.beforeEnter(event);
+		setContent(new CsvImportComponent(NptConstants.BSC, new BscClientCsvHandler()));
+	}
+
+}

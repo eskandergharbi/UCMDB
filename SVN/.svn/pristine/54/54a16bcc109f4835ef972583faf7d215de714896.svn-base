@@ -1,0 +1,190 @@
+package com.nettom.ace.ucmdb.domain.model.history;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import com.nettom.ace.ucmdb.domain.model.network.ElementAdditionalInfo.ElementType;
+
+@Entity
+@Table(name = "NEP_HISTORY_REFERENCE")
+public class HistoryReference implements java.io.Serializable {
+
+	private static final long serialVersionUID = 5495093044853850072L;
+
+	// Fields
+	private String versionid;
+	private String elementid;
+	private String elementtype;
+	private String rfid;
+	private String serialNumber;
+	private String tag;
+	private int isDecomissioned=0;
+	
+	private String rfidNotNull;
+	private String serialNumberNotNull;
+	private String tagNotNull;
+
+	// Constructors
+	
+	/** default constructor */
+	public HistoryReference() {
+		super();
+	}
+
+	/** full constructor */
+	public HistoryReference(String versionid, String elementid, String elementtype,  String serialNumber, String rfid, String tag, int isDecomissioned) {
+		this.versionid = versionid;
+		this.elementid = elementid;
+		this.elementtype = elementtype;
+		this.serialNumber = serialNumber;
+		this.rfid = rfid;
+		this.tag = tag;
+		this.isDecomissioned = isDecomissioned;
+	}
+
+	@Id
+	@Column(name = "ELEMENTID", length = 100)
+	public String getElementid() {
+		return this.elementid;
+	}
+
+	public void setElementid(String elementid) {
+		this.elementid = elementid;
+	}
+
+	@Column(name = "VERSIONID", length = 100)
+	public String getVersionid() {
+		return this.versionid;
+	}
+
+	public void setVersionid(String versionid) {
+		this.versionid = versionid;
+	}
+	
+	@Column(name = "ELEMENTTYPE", length = 100)
+	public String getElementtype() {
+		return this.elementtype;
+	}
+
+	public void setElementtype(String elementtype) {
+		this.elementtype = elementtype;
+	}
+
+	@Column(name = "RFID")
+	public String getRfid() {
+		return rfid;
+	}
+
+	public void setRfid(String rfId) {
+		this.rfid = rfId;
+	}
+
+	@Column(name = "SERIAL_NUMBER")
+	public String getSerialNumber() {
+		return serialNumber;
+	}
+
+	public void setSerialNumber(String serialNumber) {
+		this.serialNumber = serialNumber;
+	}
+
+	@Column(name = "TAG")
+	public String getTag() {
+		return tag;
+	}
+
+	public void setTag(String tag) {
+		this.tag = tag;
+	}
+	
+	@Column(name ="is_decomissioned")
+	public int getIsDecomissioned() {
+		return isDecomissioned;
+	}
+
+	public void setIsDecomissioned(int isDecomissioned) {
+		this.isDecomissioned = isDecomissioned;
+	}
+
+	@Column(name = "RFID_NOT_NULL")
+	public String getRfidNotNull() {
+		return rfidNotNull;
+	}
+
+	public void setRfidNotNull(String rfidNotNull) {
+		this.rfidNotNull = rfidNotNull;
+	}
+	
+	@Column(name = "SERIAL_NUMBER_NOT_NULL")
+	public String getSerialNumberNotNull() {
+		return serialNumberNotNull;
+	}
+
+	public void setSerialNumberNotNull(String serialNumberNotNull) {
+		this.serialNumberNotNull = serialNumberNotNull;
+	}
+
+	@Column(name = "TAG_NOT_NULL")
+	public String getTagNotNull() {
+		return tagNotNull;
+	}
+
+	public void setTagNotNull(String tagNotNull) {
+		this.tagNotNull = tagNotNull;
+	}
+
+	private boolean same(String s0, String s1) {
+		if(s0 == null)
+			return s1 == null;
+		return s0.equals(s1);
+	}
+	
+	@Transient
+	public ElementType getElementType(){
+		try
+		{
+			if(elementtype!=null)
+				return ElementType.valueOf(elementtype);
+		}
+		catch(Exception e)
+		{
+			return null;
+		}
+		return null;
+	}
+	
+	public boolean tryUpdate(String elementtype, String serialNumber, String rfid, String tag, int isDecomissioned) {
+		boolean res = false;
+		if(!same(this.elementtype, elementtype)) {
+			res = true;
+			this.elementtype = elementtype;
+		}
+		if(!same(this.serialNumber, serialNumber)) {
+			res = true;
+			if(serialNumber == null)
+				this.serialNumberNotNull = this.serialNumber;
+			this.serialNumber = serialNumber;
+		}
+		if(!same(this.rfid, rfid)) {
+			res = true;
+			if(rfid == null)
+				this.rfidNotNull = this.rfid;
+			this.rfid = rfid;
+		}
+		if(!same(this.tag, tag)) {
+			res = true;
+			if(tag == null)
+				this.tagNotNull = this.tag;
+			this.tag = tag;
+		}
+		if(this.isDecomissioned != isDecomissioned) {
+			res = true;
+			this.isDecomissioned = isDecomissioned;
+		}
+		return res;
+	}
+
+}

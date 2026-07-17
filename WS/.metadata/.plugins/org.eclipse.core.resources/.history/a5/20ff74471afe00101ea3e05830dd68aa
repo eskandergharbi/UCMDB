@@ -1,0 +1,30 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.ui.explorer.GenericEntityCrudView;
+// ... imports nécessaires
+
+public class MatrixConnectionView extends GenericEntityCrudView<YourMatrixModel, String> {
+
+    private final MatrixConnectionService service;
+    private final String odfId;
+
+    public MatrixConnectionView(MatrixConnectionService service, String odfId) {
+        super(/* ton Q-class pour la matrice */, service);
+        this.service = service;
+        this.odfId = odfId;
+
+        // Filtre par l'ODF courant
+        // dataProvider.setFilter( taPredicate.odfId.eq(odfId) );
+
+        setupGrid();
+        addButtons(); // New, Export, Import, etc. si besoin
+    }
+
+    @Override
+    protected void setupGrid() {
+        // Ajoute ici tes colonnes spécifiques à la matrice
+        // ex: addColumn(...).setHeader("Port Source");
+        //     addColumn(...).setHeader("Port Destination");
+        //     etc.
+    }
+}

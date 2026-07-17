@@ -1,0 +1,77 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.vaadin.componentfactory.multiselect.MultiComboBox;
+import com.vaadin.flow.component.ItemLabelGenerator;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.data.provider.DataProvider;
+import java.util.Set;
+import java.util.function.Consumer;
+
+/**
+ * Dialogue générique utilisant MultiComboBox pour copier des configurations.
+ * Compatible avec les versions de Vaadin ne disposant pas de setHeaderTitle/getFooter.
+ * * @param <T> Le type d'objet à sélectionner (ex: User, CI, Node)
+ */
+public class GenericCopyConfigDialog<T> extends Dialog {
+
+    private final MultiComboBox<T> multiSelect;
+
+    public GenericCopyConfigDialog(
+            String title, 
+            DataProvider<T, String> dataProvider, 
+            com.vaadin.flow.function.SerializableFunction<T, String> labelGenerator,
+            Consumer<Set<T>> onSave) {
+        
+        // Configuration de base du Dialog
+        setWidth("550px");
+        setCloseOnEsc(true);
+        setCloseOnOutsideClick(false);
+
+        // --- HEADER ---
+        // Remplacement manuel de setHeaderTitle
+        H3 headerTitle = new H3(title);
+        headerTitle.getStyle()
+            .set("margin-top", "0")
+            .set("color", "var(--lumo-primary-text-color)");
+
+        // --- BODY ---
+        multiSelect = new MultiComboBox<>();
+        multiSelect.setWidthFull();
+        multiSelect.setPlaceholder("Type here to filter...");
+        
+        // Liaison des données : Utilisation impérative de setDataProvider pour les DataProviders complexes
+        multiSelect.setDataProvider(dataProvider); 
+        multiSelect.setItemLabelGenerator((ItemLabelGenerator<T>) labelGenerator);
+        
+        // --- FOOTER ---
+        // Remplacement manuel de getFooter
+        Button saveBtn = new Button("Save Changes", VaadinIcon.SAFE.create(), e -> {
+            onSave.accept(multiSelect.getValue());
+            close();
+        });
+        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        Button cancelBtn = new Button("Cancel", VaadinIcon.CLOSE.create(), e -> close());
+        cancelBtn.addThemeVariants(ButtonVariant.LUMO_TERTIARY, ButtonVariant.LUMO_ERROR);
+
+        HorizontalLayout footerLayout = new HorizontalLayout(cancelBtn, saveBtn);
+        footerLayout.setWidthFull();
+        footerLayout.setJustifyContentMode(FlexComponent.JustifyContentMode.END);
+        footerLayout.setSpacing(true);
+        footerLayout.getStyle().set("margin-top", "1em");
+
+        // --- ASSEMBLY ---
+        VerticalLayout mainLayout = new VerticalLayout(headerTitle, multiSelect, footerLayout);
+        mainLayout.setPadding(true);
+        mainLayout.setSpacing(false); // On gère les marges manuellement pour plus de précision
+        
+        add(mainLayout);
+    }
+}

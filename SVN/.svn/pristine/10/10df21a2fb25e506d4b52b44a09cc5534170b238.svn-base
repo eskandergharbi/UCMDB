@@ -1,0 +1,27 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvCopperDistributionFrame;
+import com.nettom.ace.ucmdb.domain.repository.view.InvCopperDistributionFrameRepository;
+import com.nettom.ace.ucmdb.domain.service.NetworkElementService;
+import com.nettom.ace.ucmdb.domain.service.network.MdfService;
+
+@Service
+public class InvCopperDistributionFrameService
+		extends NetworkElementService<InvCopperDistributionFrame, String, InvCopperDistributionFrameRepository> {
+	
+	@Autowired
+	private MdfService mdfService;
+	@Override
+	public void delete(InvCopperDistributionFrame invCopperDistributionFrame) {
+		try {
+			mdfService.deleteMdf(invCopperDistributionFrame);
+		}catch (UcmdbException msg) {
+			getLogger().error(msg.getMessage());
+		}
+	}
+
+}

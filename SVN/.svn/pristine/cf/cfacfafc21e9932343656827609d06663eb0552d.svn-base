@@ -1,0 +1,29 @@
+@charset "ISO-8859-1";
+
+/* chart-colors.css */
+vaadin-chart .highcharts-series-0 .highcharts-point:nth-child(1) {
+    fill: #7cb5ec; /* Color for first bar in series */
+}
+vaadin-chart .highcharts-series-0 .highcharts-point:nth-child(2) {
+    fill: #434348; /* Color for second bar in series */
+}
+vaadin-chart .highcharts-series-0 .highcharts-point:nth-child(3) {
+    fill: #90ed7d; /* Color for third bar in series */
+}
+vaadin-chart .highcharts-series-0 .highcharts-point:nth-child(4) {
+    fill: #f7a35c; /* Color for fourth bar in series */
+}
+vaadin-chart .highcharts-series-0 .highcharts-point:nth-child(5) {
+    fill: #8085e9; /* Color for fifth bar in series */
+}
+
+vaadin-chart .highcharts-series-0 .highcharts-point:nth-child(6) {
+    fill: #FF85e9; /* Color for fifth bar in series */
+}
+
+vaadin-chart .highcharts-series-0 .highcharts-point:nth-child(7) {
+    fill: #808555; /* Color for fifth bar in series */
+}
+vaadin-chart .highcharts-series-0 .highcharts-point:nth-child(8) {
+    fill: #80FF55; /* Color for fifth bar in series */
+}

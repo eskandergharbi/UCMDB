@@ -1,0 +1,3 @@
+CREATE OR REPLACE VIEW SITE_MANAGER_VW AS 
+SELECT managerId,managerName
+    FROM SiteManager;

@@ -1,0 +1,91 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.odf.OdfPort;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import java.util.List;
+
+public class FiberDistributionFrameMatrixView extends VerticalLayout {
+
+    public FiberDistributionFrameMatrixView(String nodeObjectId) {
+        setSizeFull();
+        setPadding(true);
+        
+        Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+        String vId = (selectedVersion != null) ? selectedVersion.getIdVersion() : null;
+
+        int maxCols = UcmdbServices.getInstance()
+                .getUcmdbDataProvider()
+                .getMaxColumns(nodeObjectId, vId);
+
+        // Grid typée sur Integer (rowIndex)
+        Grid<Integer> grid = new Grid<>(Integer.class, false);
+        grid.setHeightFull();
+        grid.setDataProvider(UcmdbServices.getInstance()
+                .getUcmdbDataProvider()
+                .fetchOdfMatrixDataProvider(vId, nodeObjectId));
+
+        grid.addColumn(i -> "Row " + i).setHeader("Row").setFrozen(true).setWidth("100px");
+
+        for (int c = 1; c <= maxCols; c++) {
+            final int colIdx = c;
+            // On force le type Component pour aider l'inférence Java
+            grid.addComponentColumn((Integer rowIndex) -> {
+                List<OdfPort> rowPorts = UcmdbServiceProvider.getInstance().getDataProvider()
+                        .getPortsByRow(nodeObjectId, vId, rowIndex);
+
+                Component cellContent = rowPorts.stream()
+                        .filter(p -> p.getColumnIndex() == colIdx)
+                        .findFirst()
+                        .map(this::createPortComponent)
+                        .orElse(new Div()); 
+                
+                return cellContent;
+            }).setHeader(String.valueOf(c)).setTextAlign(ColumnTextAlign.CENTER);
+        }
+        add(grid);
+    }
+
+    private Component createPortComponent(OdfPort port) {
+        Div slot = new Div();
+        slot.addClassName("odf-port-slot");
+        slot.getStyle().set("cursor", "pointer");
+
+        Span label = new Span(port.getKey());
+        label.getStyle().set("font-size", "10px");
+        
+        // Visualisation des cercles (B/F)
+        Div circles = new Div();
+        circles.getStyle().set("display", "flex").set("gap", "2px").set("justify-content", "center");
+        
+        circles.add(createCircle("B", port.getBackEndPortName() != null), 
+                    createCircle("F", port.getFrontEndPortName() != null));
+
+        slot.add(circles, label);
+        return slot;
+    }
+
+    private Span createCircle(String text, boolean connected) {
+        Span circle = new Span(text);
+        circle.getStyle()
+            .set("border-radius", "50%")
+            .set("width", "15px")
+            .set("height", "15px")
+            .set("display", "inline-flex")
+            .set("align-items", "center")
+            .set("justify-content", "center")
+            .set("font-size", "8px")
+            .set("color", "white")
+            .set("background-color", connected ? "#28a745" : "#dc3545");
+        return circle;
+    }
+}

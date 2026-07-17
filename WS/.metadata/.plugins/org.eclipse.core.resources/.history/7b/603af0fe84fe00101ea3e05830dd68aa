@@ -1,0 +1,126 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import com.nettom.ace.ucmdb.domain.model.network.Odf;
+import com.nettom.ace.ucmdb.domain.model.odf.OdfPort;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.dependency.CssImport;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+/**
+ * Vue Matrice corrigée pour éviter les erreurs de compilation et de runtime
+ */
+@CssImport("./styles/shared-styles.css")
+public class FiberDistributionFrameMatrixView extends VerticalLayout {
+
+    public FiberDistributionFrameMatrixView(String odfId) {
+        addClassName("odf-matrix-grid");
+        setSizeFull();
+        setSpacing(false);
+        setPadding(false);
+
+        if (odfId != null && !odfId.isEmpty()) {
+            initView(odfId);
+        } else {
+            add(new Span("ID ODF non fourni."));
+        }
+    }
+
+    private void initView(String odfId) {
+        try {
+            // FIX: Utilisation d'un bloc Try/Catch pour capturer l'EntityNotFoundException
+            // si l'ID 'azea' n'existe pas dans la table ODF principale.
+            Odf odf = UcmdbServiceProvider.getInstance().getOdfService().loadById(odfId);
+            
+            if (odf == null) {
+                add(new Span("L'ODF avec l'ID " + odfId + " n'a pas pu être chargé."));
+                return;
+            }
+
+            // Récupération des ports via le service
+            List<OdfPort> ports = UcmdbServiceProvider.getInstance()
+                    .getOdfPortService().findByNodeId(odfId, odf.getVersionId());
+
+            if (ports == null || ports.isEmpty()) {
+                add(new Span("Aucun port trouvé pour cet ODF (Version: " + odf.getVersionId() + ")"));
+                return;
+            }
+
+            // Groupement par ligne
+            Map<Integer, List<OdfPort>> portsByRow = ports.stream()
+                    .collect(Collectors.groupingBy(OdfPort::getRowIndex));
+
+            portsByRow.keySet().stream().sorted().forEach(rowIndex -> {
+                HorizontalLayout rowLayout = new HorizontalLayout();
+                rowLayout.addClassName("matrix-row");
+
+                List<OdfPort> rowPorts = portsByRow.get(rowIndex).stream()
+                        .sorted(Comparator.comparingInt(OdfPort::getColumnIndex))
+                        .collect(Collectors.toList());
+
+                for (OdfPort port : rowPorts) {
+                    rowLayout.add(createPortComponent(port));
+                }
+                add(rowLayout);
+            });
+
+        } catch (Exception e) {
+            // Empêche le plantage complet (White Screen) si loadById échoue
+            add(new Span("Erreur technique lors du chargement de la matrice : " + e.getMessage()));
+            e.printStackTrace();
+        }
+    }
+
+    private Div createPortComponent(OdfPort port) {
+        Div slot = new Div();
+        slot.addClassName("odf-port-slot");
+
+        Div circles = new Div();
+        circles.addClassName("circles-container");
+
+        // FIX: addClassName avec un seul argument par appel pour éviter les erreurs de compilation
+        Span back = new Span("B");
+        back.addClassName("port-circle");
+        back.addClassName("circle-back");
+        
+        // Logique de couleur BACK
+        if (port.getBackEndPortName() != null && !port.getBackEndPortName().isEmpty()) {
+            back.getStyle().set("background-color", "#FF00FF"); // Magenta
+            back.getStyle().set("color", "white");
+        }
+
+        Span front = new Span("F");
+        front.addClassName("port-circle");
+        front.addClassName("circle-front");
+        
+        // Logique de couleur FRONT
+        if (port.getFrontEndPortName() != null && !port.getFrontEndPortName().isEmpty()) {
+            front.getStyle().set("background-color", "#00FFFF"); // Cyan
+            front.getStyle().set("color", "black");
+        }
+
+        circles.add(back, front);
+        
+        // Label du port (ex: 1-1)
+        Span label = new Span(port.getKey());
+        label.addClassName("port-label");
+
+        slot.add(circles, label);
+        
+        // Tooltip pour les détails au survol
+        slot.getElement().setAttribute("title", 
+            "Port: " + (port.getPortName() != null ? port.getPortName() : port.getKey()) + 
+            "\nBack Connection: " + (port.getBackEndPortName() != null ? port.getBackEndPortName() : "None") +
+            "\nFront Connection: " + (port.getFrontEndPortName() != null ? port.getFrontEndPortName() : "None")
+        );
+            
+        return slot;
+    }
+}

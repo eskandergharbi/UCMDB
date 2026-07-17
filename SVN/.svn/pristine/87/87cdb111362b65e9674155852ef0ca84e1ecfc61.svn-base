@@ -1,0 +1,796 @@
+package com.nettom.ace.ucmdb.ui.views.networkelement;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import com.nettom.ace.gis.ui.googlemap.vaadin.views.map.GMapOverlay;
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.NetStatus;
+import com.nettom.ace.ucmdb.domain.model.SubNetStatus;
+import com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType;
+import com.nettom.ace.ucmdb.domain.model.catalog.BoardTypePort;
+import com.nettom.ace.ucmdb.domain.model.catalog.InvBoardType;
+import com.nettom.ace.ucmdb.domain.model.catalog.QBoardTypePort;
+import com.nettom.ace.ucmdb.domain.model.dwdm.lambda.LambdaPossibility.LambdaDirection;
+import com.nettom.ace.ucmdb.domain.model.dwdm.lambda.LambdaRoute;
+import com.nettom.ace.ucmdb.domain.model.dwdm.lambda.LambdaRouteHop;
+import com.nettom.ace.ucmdb.domain.model.dwdm.lambda.LambdaService;
+import com.nettom.ace.ucmdb.domain.model.dwdm.lambda.QLambdaRoute;
+import com.nettom.ace.ucmdb.domain.model.dwdm.lambda.QLambdaService;
+import com.nettom.ace.ucmdb.domain.model.mpls.vpn.QVpnRouterInstance;
+import com.nettom.ace.ucmdb.domain.model.network.Site;
+import com.nettom.ace.ucmdb.domain.model.network.Wdm;
+import com.nettom.ace.ucmdb.domain.model.network.pointtemplate.PointTemplateElements.PointElementType;
+import com.nettom.ace.ucmdb.domain.model.nodeinterfaces.NodeInterfaceType.PortType;
+import com.nettom.ace.ucmdb.domain.model.nodeinterfaces.SignalFlow;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvLambdaRoute;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvLambdaRouteHop;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvTransmissionLink;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvWdm;
+import com.nettom.ace.ucmdb.domain.model.view.physicalconfiguration.InvBoard;
+import com.nettom.ace.ucmdb.domain.model.view.physicalconfiguration.InvNodeInterface;
+import com.nettom.ace.ucmdb.domain.model.view.physicalconfiguration.QInvNodeInterface;
+import com.nettom.ace.ucmdb.domain.model.view.site.InvSite;
+import com.nettom.ace.ucmdb.ui.ScreenSize;
+import com.nettom.ace.ucmdb.ui.common.AbstractAceElementEditComponent;
+import com.nettom.ace.ucmdb.ui.common.NotificationManager;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbUIUtils;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.ItemLabelGenerator;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.formlayout.FormLayout.ResponsiveStep;
+import com.vaadin.flow.component.formlayout.FormLayout.ResponsiveStep.LabelsPosition;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid.Column;
+import com.vaadin.flow.component.grid.Grid.SelectionMode;
+import com.vaadin.flow.component.grid.GridVariant;
+import com.vaadin.flow.component.gridpro.GridPro;
+import com.vaadin.flow.component.html.H4;
+import com.vaadin.flow.component.html.Hr;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.NumberField;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.binder.Binder;
+import com.vaadin.flow.data.binder.ValidationResult;
+import com.vaadin.flow.data.provider.ListDataProvider;
+import com.vaadin.flow.data.provider.Query;
+import com.vaadin.flow.data.renderer.ComponentRenderer;
+
+public class LambdaRouteEditComponent extends AbstractAceElementEditComponent<InvLambdaRoute> {
+
+	private static final long serialVersionUID = 1240631385794896081L;
+
+	private TextField nameField;
+	private ComboBox<InvSite> site1Combo;
+	private ComboBox<Site> site2Combo;
+	private ComboBox<InvWdm> nodes1Combo;
+	private ComboBox<Wdm> nodes2Combo;
+	private NumberField frequencyThzField;
+	private ComboBox<InvBoard> boards1Combo;
+	private ComboBox<InvBoard> boards2Combo;
+	private ComboBox<InvNodeInterface> lineInterface1Combo;
+	private ComboBox<InvNodeInterface> lineInterface2Combo;
+	private ComboBox<String> lambdaNameCombo;
+	private ComboBox<String> mainRoutesCombo;
+	private ComboBox<String> reversrRoutesCombo;
+	private HorizontalLayout horizontalName;
+	private HorizontalLayout horizontalSiteConnection;
+	private HorizontalLayout horizontalLambdaProperties;
+	private HorizontalLayout horizontalIntermediateNodes;
+	private HorizontalLayout horizontalPossibleInterconnections;
+	private GridPro<InvWdm> grid;
+	private ComboBox<InvWdm> combo;
+	private Button newButton;
+
+	private Map<String, LambdaRoute> lambdaRoutes;
+	private List<InvWdm> wdms;
+	private List<String> wdmNames;
+
+	public static final String AWN_LAMBDA_PREFIX = "\u03BB";
+
+	private static final String LAMBDA_NAME = getTranslation("ucmdb.form.lambda.name");
+	private static final String SITE_CONNECTIONS = getTranslation("ucmdb.view.tab.site.connections");
+	private static final String SITE_1 = getTranslation("ucmdb.view.tab.site1");
+	private static final String SITE_2 = getTranslation("ucmdb.view.tab.site2");
+	private static final String NODES_1 = getTranslation("ucmdb.view.tab.nodes1");
+	private static final String NODES_2 = getTranslation("ucmdb.view.tab.nodes2");
+	private static final String BOARDS_1 = getTranslation("ucmdb.view.boards1");
+	private static final String BOARDS_2 = getTranslation("ucmdb.view.boards2");
+	private static final String LINE_INTERFACES_1 = getTranslation("ucmdb.view.line.interface1");
+	private static final String LINE_INTERFACES_2 = getTranslation("ucmdb.view.line.interface2");
+	private static final String LAMBDA_PROPERTIES = getTranslation("ucmdb.view.lambda.properties");
+	private static final String FREQUENCY_THZ = getTranslation("ucmdb.view.frequency.thz");
+	private static final String INTERMEDIATE_NODES = getTranslation("ucmdb.view.intermediate.nodes");
+	private static final String POSSIBLE_INTERCONNECTIONS = getTranslation("ucmdb.view.possible.interconnections");
+	private static final String MAIN_ROUTES = getTranslation("ucmdb.view.main.routes");
+	private static final String REVERSE_ROUTES = getTranslation("ucmdb.view.reverse.routes");
+	private static final String DELETE = getTranslation("nep.catalog.btn.delete");
+	private static final String WDM_EXIST = getTranslation("ucmdb.page.tab.wdm.was.already.chosen");
+	private static final String FIND_CONNECTIONS = getTranslation("ucmdb.view.find.connections");
+	private static final String REQUIRED_ITEM = getTranslation("ucmdb.view.vpn.required");
+	private static final String NO_FREQUENCY_FOR_LAMBDA = getTranslation("ucmdb.view.lambda.no.frequency.for.lambda");
+	private static final String REQUIRED_LINE_INTERFACE = getTranslation("ucmdb.view.lambda.required.line.interface");
+
+	public LambdaRouteEditComponent(String elementId, GMapOverlay googleMapOverlay) {
+		super(UcmdbServices.getInstance().getInvLambdaRouteService(), elementId, PossibleNodeType.WDM, googleMapOverlay,
+				InvLambdaRouteHop.class);
+	}
+
+	@Override
+	protected void saveAction() throws UcmdbException {
+//		UcmdbServices.getInstance().getThreeGLocationAreaService().saveThreeGLocationArea(this.editedElement.toThreeGLocationArea(), getSelectedVersionId());
+		if (!isEditView) {
+			this.forcePageLeaving = true;
+//			UI.getCurrent().navigate("inv/lambda/" + this.editedElement.getName() + "/general");
+			UcmdbUIUtils.navigateToEditForm(this.editedElement.getName(), AppRouteConstant.INV_LAMBDA);
+		}
+	}
+
+	@Override
+	protected PointElementType getPointElementType() {
+		return null;
+	}
+
+	@Override
+	protected NetStatus getCurrentNetStatus() {
+		return null;
+	}
+
+	@Override
+	protected SubNetStatus getCurrentSubNetStatus() {
+		return null;
+	}
+
+	@Override
+	protected Component getElementPropertiesLayout() {
+		super.getElementPropertiesLayout();
+
+		elementPropertiesformLayout
+				.setResponsiveSteps(new ResponsiveStep(ScreenSize.XS.size() + "px", 2, LabelsPosition.TOP));
+
+		horizontalName = new HorizontalLayout();
+		H4 textName = new H4(LAMBDA_NAME);
+		Hr hrName = new Hr();
+		horizontalName.add(textName, hrName);
+		horizontalName.setDefaultVerticalComponentAlignment(Alignment.CENTER);
+		horizontalName.setWidthFull();
+
+		nameField = new TextField(LAMBDA_NAME);
+		nameField.setWidthFull();
+
+		horizontalSiteConnection = new HorizontalLayout();
+		H4 textSiteConnection = new H4(SITE_CONNECTIONS);
+		Hr hrSiteConnection = new Hr();
+		horizontalSiteConnection.add(textSiteConnection, hrSiteConnection);
+		horizontalSiteConnection.setDefaultVerticalComponentAlignment(Alignment.CENTER);
+		horizontalSiteConnection.setWidthFull();
+
+		site1Combo = new ComboBox<InvSite>(SITE_1);
+		site1Combo.setWidthFull();
+		site1Combo.setDataProvider(
+				UcmdbServices.getInstance().getUcmdbDataProvider().fetchInvSites(getSelectedVersionId()));
+
+		site2Combo = new ComboBox<Site>(SITE_2);
+		site2Combo.setWidthFull();
+		site2Combo
+				.setDataProvider(UcmdbServices.getInstance().getUcmdbDataProvider().fetchSites(getSelectedVersionId()));
+
+		nodes1Combo = new ComboBox<InvWdm>(NODES_1);
+		nodes1Combo.setWidthFull();
+
+		nodes1Combo.setItemLabelGenerator(new ItemLabelGenerator<InvWdm>() {
+
+			@Override
+			public String apply(InvWdm item) {
+				if (item != null) {
+					return item.getName();
+				}
+				return "";
+			}
+		});
+
+		nodes2Combo = new ComboBox<Wdm>(NODES_2);
+		nodes2Combo.setWidthFull();
+
+		nodes2Combo.setItemLabelGenerator(new ItemLabelGenerator<Wdm>() {
+
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public String apply(Wdm item) {
+				if (item != null) {
+					return item.getName();
+				}
+				return "";
+			}
+		});
+
+		site2Combo.addValueChangeListener(listener -> {
+			nodes2Combo.clear();
+			if (listener.getValue() != null)
+				nodes2Combo.setDataProvider(UcmdbServices.getInstance().getUcmdbDataProvider()
+						.fetchWdmsWithSites(listener.getValue().getId(), getSelectedVersionId()));
+			else
+				nodes2Combo.setDataProvider(new ListDataProvider<Wdm>(Collections.emptyList()));
+		});
+
+		boards1Combo = new ComboBox<InvBoard>(BOARDS_1);
+		boards1Combo.setWidthFull();
+
+		boards1Combo.setItemLabelGenerator(new ItemLabelGenerator<InvBoard>() {
+
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public String apply(InvBoard item) {
+				if (item != null) {
+					return item.getBoardCaption();
+				}
+				return "";
+			}
+		});
+
+		site1Combo.addValueChangeListener(listener -> {
+			nodes1Combo.clear();
+			if (listener.getValue() != null)
+				nodes1Combo.setDataProvider(UcmdbServices.getInstance().getUcmdbDataProvider()
+						.fetchInvWdmsWithSites(listener.getValue().getId(), getSelectedVersionId()));
+			else
+				nodes1Combo.setDataProvider(new ListDataProvider<InvWdm>(Collections.emptyList()));
+		});
+
+		boards2Combo = new ComboBox<InvBoard>(BOARDS_2);
+		boards2Combo.setWidthFull();
+
+		boards2Combo.setItemLabelGenerator(new ItemLabelGenerator<InvBoard>() {
+
+			/**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public String apply(InvBoard item) {
+				if (item != null) {
+					return item.getBoardCaption();
+				}
+				return "";
+			}
+		});
+
+		nodes2Combo.addValueChangeListener(listener -> {
+			if (listener.getValue() != null) {
+				List<InvBoard> toAdd = new ArrayList<>();
+				List<InvBoard> lst = UcmdbServices.getInstance().getUcmdbDataProvider()
+						.fetchInvBoards(getSelectedVersionId(), nodes2Combo.getValue().getId()).fetch(new Query<>())
+						.collect(Collectors.toList());
+				for (InvBoard invBoard : lst) {
+					if (invBoard.getBoardTypeCode() != null) {
+						List<InvBoardType> bt = UcmdbServiceProvider.getInstance().getInvBoardTypeService()
+								.findByBoardTypeCode(invBoard.getBoardTypeCode());
+						if (bt.get(0).isTransponder())
+							toAdd.add(invBoard);
+					}
+				}
+				boards2Combo.setItems(toAdd);
+			} else
+				boards2Combo.setDataProvider(new ListDataProvider<InvBoard>(Collections.emptyList()));
+		});
+
+		nodes1Combo.addValueChangeListener(listener -> {
+			if (listener.getValue() != null) {
+				List<InvBoard> toAdd = new ArrayList<>();
+				List<InvBoard> lst = UcmdbServices.getInstance().getUcmdbDataProvider()
+						.fetchInvBoards(getSelectedVersionId(), nodes1Combo.getValue().getId()).fetch(new Query<>())
+						.collect(Collectors.toList());
+				for (InvBoard invBoard : lst) {
+					if (invBoard.getBoardTypeCode() != null) {
+						List<InvBoardType> bt = UcmdbServiceProvider.getInstance().getInvBoardTypeService()
+								.findByBoardTypeCode(invBoard.getBoardTypeCode());
+						if (bt.get(0).isTransponder())
+							toAdd.add(invBoard);
+					}
+				}
+				boards1Combo.setItems(toAdd);
+			} else
+				boards1Combo.setDataProvider(new ListDataProvider<InvBoard>(Collections.emptyList()));
+		});
+
+		lineInterface1Combo = new ComboBox<InvNodeInterface>(LINE_INTERFACES_1);
+		lineInterface1Combo.setWidthFull();
+
+		lineInterface1Combo.setItemLabelGenerator(new ItemLabelGenerator<InvNodeInterface>() {
+
+			@Override
+			public String apply(InvNodeInterface item) {
+				if (item != null) {
+					return item.getInterfaceName();
+				}
+				return "";
+			}
+		});
+
+		lineInterface2Combo = new ComboBox<InvNodeInterface>(LINE_INTERFACES_2);
+		lineInterface2Combo.setWidthFull();
+
+		lineInterface2Combo.setItemLabelGenerator(new ItemLabelGenerator<InvNodeInterface>() {
+
+			@Override
+			public String apply(InvNodeInterface item) {
+				if (item != null) {
+					return item.getInterfaceName();
+				}
+				return "";
+			}
+		});
+
+		boards1Combo.addValueChangeListener(listener -> {
+			lineInterface1Combo.clear();
+			boards2Combo.clear();
+			lineInterface2Combo.clear();
+			if (listener.getValue() != null) {
+				List<InvNodeInterface> result = new ArrayList<>();
+				List<InvNodeInterface> lst = UcmdbServices.getInstance().getUcmdbDataProvider()
+						.fetchNodesInterfacesWithBoardId(getSelectedVersionId(), listener.getValue().getId(), false)
+						.fetch(new Query<>()).collect(Collectors.toList());
+				for (int i = 0; i < lst.size(); i++)
+					if (lst.get(i).getModelIdentifier().getPortType().equals(PortType.Line))
+						result.add(lst.get(i));
+				lineInterface1Combo.setItems(result);
+			} else
+				lineInterface1Combo.setDataProvider(new ListDataProvider<InvNodeInterface>(Collections.emptyList()));
+		});
+
+		boards2Combo.addValueChangeListener(listener -> {
+			lineInterface2Combo.clear();
+
+			if (listener.getValue() != null) {
+				List<InvNodeInterface> result = new ArrayList<>();
+				List<InvNodeInterface> lst = UcmdbServices.getInstance().getUcmdbDataProvider()
+						.fetchNodesInterfacesWithBoardId(getSelectedVersionId(), listener.getValue().getId(), false)
+						.fetch(new Query<>()).collect(Collectors.toList());
+				for (int i = 0; i < lst.size(); i++)
+					if (lst.get(i).getModelIdentifier().getPortType().equals(PortType.Line))
+						result.add(lst.get(i));
+				lineInterface2Combo.setItems(result);
+			} else
+				lineInterface2Combo.setDataProvider(new ListDataProvider<InvNodeInterface>(Collections.emptyList()));
+		});
+
+		lineInterface1Combo.addValueChangeListener(listener -> {
+			frequencyThzField.clear();
+			lineInterface2Combo.clear();
+			if (listener.getValue() != null) {
+				InvNodeInterface linkedInterface = getLinkedInterfaceForTransponder(listener.getValue());
+				String lambdaName = getLambdaForInterface(linkedInterface);
+
+				if (lambdaName != null) {
+					lambdaNameCombo.setItems(lambdaName);
+					lambdaNameCombo.setEnabled(false);
+				}
+				Float frequency = UcmdbServiceProvider.getInstance().getLambdaRouteService().getFrequencyForInterface(linkedInterface, getSelectedVersionId());
+				if (frequency != null) {
+					frequencyThzField.setValue(Double.parseDouble(frequency.toString()));
+					frequencyThzField.setEnabled(false);
+				} else
+					frequencyThzField.setEnabled(true);
+			}
+		});
+
+		horizontalLambdaProperties = new HorizontalLayout();
+		H4 textLambdaProperties = new H4(LAMBDA_PROPERTIES);
+		Hr hrLambdaProperties = new Hr();
+		horizontalLambdaProperties.add(textLambdaProperties, hrLambdaProperties);
+		horizontalLambdaProperties.setDefaultVerticalComponentAlignment(Alignment.CENTER);
+		horizontalLambdaProperties.setWidthFull();
+
+		lambdaNameCombo = new ComboBox<String>(LAMBDA_NAME);
+		lambdaNameCombo.setWidthFull();
+		lambdaNameCombo.setEnabled(false);
+
+		frequencyThzField = new NumberField(FREQUENCY_THZ);
+		frequencyThzField.setWidthFull();
+		frequencyThzField.setEnabled(false);
+
+		horizontalIntermediateNodes = new HorizontalLayout();
+		H4 textIntermediateNodes = new H4(INTERMEDIATE_NODES);
+		Hr hrIntermediateNodes = new Hr();
+		horizontalIntermediateNodes.add(textIntermediateNodes, hrIntermediateNodes);
+		horizontalIntermediateNodes.setDefaultVerticalComponentAlignment(Alignment.CENTER);
+		horizontalIntermediateNodes.setWidthFull();
+
+		horizontalPossibleInterconnections = new HorizontalLayout();
+		H4 textPossibleInterconnections = new H4(POSSIBLE_INTERCONNECTIONS);
+		Hr hrPossibleInterconnections = new Hr();
+		horizontalPossibleInterconnections.add(textPossibleInterconnections, hrPossibleInterconnections);
+		horizontalPossibleInterconnections.setDefaultVerticalComponentAlignment(Alignment.CENTER);
+		horizontalPossibleInterconnections.setWidthFull();
+
+		mainRoutesCombo = new ComboBox<String>(MAIN_ROUTES);
+		mainRoutesCombo.setWidthFull();
+
+		reversrRoutesCombo = new ComboBox<String>(REVERSE_ROUTES);
+		reversrRoutesCombo.setWidthFull();
+
+		wdms = new ArrayList<>();
+
+		grid = new GridPro<InvWdm>();
+		grid.setSizeFull();
+		grid.setSelectionMode(SelectionMode.NONE);
+		grid.removeAllColumns();
+		grid.setHeightByRows(true);
+		grid.addThemeVariants(GridVariant.LUMO_WRAP_CELL_CONTENT, GridVariant.MATERIAL_COLUMN_DIVIDERS,
+				GridVariant.LUMO_ROW_STRIPES);
+
+		newButton = new Button("", VaadinIcon.PLUS.create(), event -> createRow());
+		newButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
+
+		grid.addComponentColumn(this::createDeleteButton).setWidth("50px").setFlexGrow(0).setHeader(newButton);
+
+		if (editedElement != null && editedElement.getId() != null) {
+			wdmNames = UcmdbServices.getInstance().getVpnRouterInstanceService()
+					.findAnyMatching(QVpnRouterInstance.vpnRouterInstance.versionId.eq(getSelectedVersionId())
+							.and(QVpnRouterInstance.vpnRouterInstance.vpnId.eq(editedElement.getId())))
+					.stream().map(element -> element.getRouterId()).collect(Collectors.toList());
+		}
+
+		if (wdmNames != null && !wdmNames.isEmpty())
+			for (String vpnRIId : wdmNames) {
+				InvWdm invWdm = UcmdbServices.getInstance().getInvWdmService().loadById(vpnRIId);
+				wdms.add(invWdm);
+			}
+
+		combo = new ComboBox<InvWdm>();
+		combo.setWidthFull();
+		combo.setDataProvider(UcmdbServices.getInstance().getUcmdbDataProvider().fetchInvWdms(getSelectedVersionId()));
+
+		combo.setItemLabelGenerator(new ItemLabelGenerator<InvWdm>() {
+
+			@Override
+			public String apply(InvWdm item) {
+				if (item != null) {
+					return item.getName();
+				}
+				return "";
+			}
+		});
+
+		grid.addColumn(InvWdm::getObjectId).setHeader("Object Id").setKey("objectId").setAutoWidth(true);
+
+		Column<InvWdm> rtImportColumn = grid.addColumn(new ComponentRenderer<>(wdm -> {
+			ComboBox<InvWdm> combo = new ComboBox<>();
+			combo.setWidthFull();
+
+			combo.setDataProvider(
+					UcmdbServices.getInstance().getUcmdbDataProvider().fetchInvWdms(getSelectedVersionId()));
+
+			combo.setItemLabelGenerator(item -> (item != null) ? item.getName() : "");
+
+			combo.addValueChangeListener(listener -> {
+				List<String> toCheck = wdms.stream().map(InvWdm::getName).collect(Collectors.toList());
+
+				if (listener.getValue() != null) {
+					InvWdm selectedWdm = listener.getValue();
+					if (toCheck.contains(selectedWdm.getName()))
+						NotificationManager.autoCloseableErrorNotification(WDM_EXIST, 3000);
+					else {
+						int index = wdms.indexOf(wdm);
+						if (index != -1) {
+							wdms.set(index, selectedWdm);
+							grid.getDataProvider().refreshItem(selectedWdm);
+						}
+
+						System.out.println(wdms.stream().map(InvWdm::getName).collect(Collectors.toList()));
+
+						grid.getDataProvider().refreshAll();
+					}
+					combo.setItemLabelGenerator(item -> (item != null) ? item.getName() : "");
+				}
+			});
+
+			return combo;
+		})).setHeader("Name").setKey("name").setAutoWidth(true).setTextAlign(ColumnTextAlign.START);
+
+		grid.addColumn(InvWdm::getNodeType).setHeader("Node Type").setKey("nodeType").setAutoWidth(true);
+		grid.setVisible(true);
+		grid.setItems(wdms);
+		invElementBinder.forField(nameField).withValidator((value, context) -> {
+			if (value != null)
+				return ValidationResult.ok();
+			return ValidationResult.error(LAMBDA_NAME + " " + REQUIRED_ITEM);
+		}).bind(InvLambdaRoute::getName, InvLambdaRoute::setName);
+
+		invElementBinder.forField(frequencyThzField).withValidator((value, context) -> {
+			if (value != null && value.equals(0.0))
+				return ValidationResult.ok();
+			return ValidationResult.error(NO_FREQUENCY_FOR_LAMBDA);
+		}).bind((invLambdaRoute) -> {
+			if (invLambdaRoute.getFrequency() != null)
+				return invLambdaRoute.getFrequency().doubleValue();
+			return null;
+		}, (invLambdaRoute, value) -> {
+			if (value != null)
+				invLambdaRoute.setFrequency(value.floatValue());
+			else
+				invLambdaRoute.setFrequency(null);
+		});
+		
+//		invElementBinder.forField(lineInterface1Combo).withValidator((value, context) -> {
+//			if (value != null)
+//				return ValidationResult.ok();
+//			return ValidationResult.error(REQUIRED_LINE_INTERFACE);
+//		}).bind(InvLambdaRoute::getStartLineInterface, InvLambdaRoute::setStartLineInterface);
+//		
+//		invElementBinder.forField(lineInterface2Combo).withValidator((value, context) -> {
+//			if (value != null)
+//				return ValidationResult.ok();
+//			return ValidationResult.error(REQUIRED_LINE_INTERFACE);
+//		}).bind(InvLambdaRoute::getEndLineInterface, InvLambdaRoute::setEndLineInterface);
+//
+//		invElementBinder.forField(nodes1Combo).withValidator((value, context) -> {
+//		if (value != null)
+//			return ValidationResult.ok();
+//		return ValidationResult.error(REQUIRED_LINE_INTERFACE);
+//	}).bind(InvLambdaRoute::getStartNodeId, InvLambdaRoute::setStartNodeId);
+//	
+//		invElementBinder.forField(nodes2Combo).withValidator((value, context) -> {
+//			if (value != null)
+//				return ValidationResult.ok();
+//			return ValidationResult.error(REQUIRED_LINE_INTERFACE);
+//		}).bind(InvLambdaRoute::getEndNodeId, InvLambdaRoute::setEndNodeId);
+		
+		//invElementBinder.forField(lambdaNameCombo).bind(InvLambdaRoute::getLambda, InvLambdaRoute::setLambda);
+		
+		elementPropertiesformLayout.add(horizontalName, 3);
+		elementPropertiesformLayout.add(nameField, 3);
+		elementPropertiesformLayout.add(horizontalSiteConnection, 3);
+		elementPropertiesformLayout.add(site1Combo, site2Combo);
+		elementPropertiesformLayout.add(nodes1Combo, nodes2Combo);
+		elementPropertiesformLayout.add(boards1Combo, boards2Combo);
+		elementPropertiesformLayout.add(lineInterface1Combo, lineInterface2Combo);
+		elementPropertiesformLayout.add(horizontalLambdaProperties, 3);
+		elementPropertiesformLayout.add(lambdaNameCombo, frequencyThzField);
+		elementPropertiesformLayout.add(horizontalIntermediateNodes, 3);
+		elementPropertiesformLayout.add(grid, 3);
+		elementPropertiesformLayout.add(horizontalPossibleInterconnections, 3);
+		elementPropertiesformLayout.add(mainRoutesCombo, reversrRoutesCombo);
+
+		elementDetailsLayout.add(new VerticalLayout(elementPropertiesformLayout));
+		elementDetailsLayout.addClassName("verticalLayout-resize");
+		storeOriginalValues(elementPropertiesformLayout.getChildren());
+		return elementDetailsLayout;
+	}
+
+	@Override
+	public boolean includeMap() {
+		return false;
+	}
+
+	@Override
+	protected InvLambdaRoute loadElement(String elementObjectId) {
+		if (elementObjectId != null)
+			editedElement = UcmdbServices.getInstance().getInvLambdaRouteService().findByNameAndVersionId(elementObjectId,
+					getSelectedVersionId());
+		else
+			this.editedElement = new InvLambdaRoute();
+		invElementBinder = new Binder<InvLambdaRoute>();
+		invElementBinder.setBean(editedElement);
+		return editedElement;
+	}
+
+	private void createRow() {
+		InvWdm newRow = new InvWdm();
+		wdms.add(newRow);
+		grid.getDataProvider().refreshAll();
+	}
+
+	private Button createDeleteButton(InvWdm item) {
+		Icon deleteIcon = VaadinIcon.TRASH.create();
+		Button deleteButton = new Button(deleteIcon, click -> delete(item));
+		deleteButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE, ButtonVariant.LUMO_ERROR);
+		deleteButton.getElement().setAttribute("title", DELETE);
+		return deleteButton;
+	}
+
+	private void delete(InvWdm item) {
+		wdms.remove(item);
+		grid.getDataProvider().refreshAll();
+	}
+
+	private void fillUsedInterface(Wdm node, Collection<String> nodeUsedInterfaces,
+			Collection<String> nodeUsedTransponders) {
+		nodeUsedInterfaces.clear();
+		nodeUsedTransponders.clear();
+		Collection<LambdaService> lambdaServices = UcmdbServices.getInstance().getLambdaServiceService()
+				.findAnyMatching(QLambdaService.lambdaService.versionId.eq(getSelectedVersionId()));
+		for (LambdaService logRoute : lambdaServices) {
+			if (logRoute.getStartNodeId().equals(node.getID_NPT())) {
+				nodeUsedInterfaces.add(logRoute.getStartInterface());
+				if (logRoute.getStartInterClient() != null)
+					nodeUsedInterfaces.add(logRoute.getStartInterClient());
+				if (logRoute.getStartInterLine() != null)
+					nodeUsedTransponders.add(logRoute.getStartInterLine());
+			} else if (logRoute.getEndNodeId().equals(node.getID_NPT())) {
+				nodeUsedInterfaces.add(logRoute.getEndInterface());
+				if (logRoute.getEndInterClient() != null)
+					nodeUsedInterfaces.add(logRoute.getEndInterClient());
+				if (logRoute.getEndInterLine() != null)
+					nodeUsedTransponders.add(logRoute.getEndInterLine());
+			}
+		}
+		if (lambdaRoutes == null) {
+			for (LambdaRoute route : UcmdbServices.getInstance().getLambdaRouteService()
+					.findAnyMatching(QLambdaRoute.lambdaRoute.versionId.eq(getSelectedVersionId()))) {
+				if (route.getStartNodeId().equals(node.getID_NPT()))
+					nodeUsedTransponders.add(route.getStartLineInterface());
+				if (route.getEndNodeId().equals(node.getID_NPT()))
+					nodeUsedTransponders.add(route.getEndLineInterface());
+			}
+		}
+	}
+
+	private String getLambdaForInterface(InvNodeInterface interfaceBean) {
+		if (interfaceBean != null) {
+			if (interfaceBean.getModelIdentifier().carryLambda()) {
+				if (interfaceBean.getLambdaName() != null)
+					return interfaceBean.getLambdaName();
+
+				int index = interfaceBean.getInterfaceIndex();
+
+				int lambdaIndex = 0;
+				InvBoard board = UcmdbServiceProvider.getInstance().getInvBoardService()
+						.findByIdAndVersionId(interfaceBean.getBoardId(), getSelectedVersionId());
+				;
+				for (BoardTypePort port : UcmdbServiceProvider.getInstance().getBoardTypePortService()
+						.findAnyMatching(QBoardTypePort.boardTypePort.boardTypeId.eq(board.getBoardTypeCode())))
+//					board.getBoardTypeCode().getPorts())
+				{
+					if (port.getIndex().equals(String.valueOf(index))) {
+						lambdaIndex = port.getChannelNumber();
+						break;
+					}
+				}
+
+				String lambdaName = AWN_LAMBDA_PREFIX + lambdaIndex;
+
+				return lambdaName;
+			}
+		}
+		return null;
+	}
+
+	public InvNodeInterface getLinkedInterfaceForTransponder(InvNodeInterface node) {
+		InvNodeInterface interfaceBean = null;
+		List<InvNodeInterface> lst = UcmdbServiceProvider.getInstance().getInvNodeInterfaceService()
+				.findAnyMatching(QInvNodeInterface.invNodeInterface.nodeName.eq(node.getNodeName())
+						.and(QInvNodeInterface.invNodeInterface.versionId.eq(getSelectedVersionId())));
+
+		Map<String, InvNodeInterface> interfaces = new HashMap<String, InvNodeInterface>();
+		for (InvNodeInterface interfacB : lst)
+			interfaces.put(interfacB.getId(), interfacB);
+
+		for (String linkId : node.getTrlinkIds()) {
+			InvTransmissionLink link = UcmdbServiceProvider.getInstance().getVersionService()
+					.getInvTrLink(getSelectedVersionId(), linkId);
+			if (link != null && link.getNode1Name() != null && link.getNode2Name() != null) {
+				InvNodeInterface invNode = null;
+				if (link.getNode1Id().equals(node.getId()))
+					invNode = UcmdbServiceProvider.getInstance().getInvNodeInterfaceService()
+							.loadById(link.getNodeInterface1Id());
+
+				if (link.getNode2Id().equals(node.getId()))
+					invNode = UcmdbServiceProvider.getInstance().getInvNodeInterfaceService()
+							.loadById(link.getNodeInterface2Id());
+
+				if (invNode != null && (invNode.getModelIdentifier().getPortType().equals(PortType.Lambda)
+						|| invNode.getModelIdentifier().getPortType().equals(PortType.CLS)))
+					interfaceBean = invNode;
+
+				InvWdm wdm = UcmdbServiceProvider.getInstance().getInvWdmService()
+						.findByNameAndVersionId(node.getNodeName(), getSelectedVersionId());
+				for (SignalFlow flow : wdm.getSignalFlows().values()) {
+					String inter = null;
+					if (flow.getInterface1Id().equals(node.getId()))
+						inter = flow.getInterface2Id();
+					else if (flow.getInterface2Id().equals(node.getId()))
+						inter = flow.getInterface1Id();
+					if (inter != null) {
+						InvNodeInterface interBean = interfaces.get(inter);
+
+						if (invNode != null && (invNode.getModelIdentifier().getPortType().equals(PortType.Lambda)
+								|| invNode.getModelIdentifier().getPortType().equals(PortType.CLS)))
+							interfaceBean = interBean;
+					}
+				}
+			}
+		}
+		return interfaceBean;
+	}
+	
+//	private Map<Integer, LambdaRouteHop> getLambdaHops() {
+//		Map<Integer, LambdaRouteHop> hops = new TreeMap<Integer, LambdaRouteHop>();
+//		int hopIndex = 1;
+//		InvNodeInterface lastInterface = lineInterface1Combo.getValue();
+//		for (HopBean routeHop : route.getRouteHops())
+//		{
+//			InvNodeInterface interface1 = null, interface2 = null;
+//			TransmissionLink link = routeHop.getFirstTransmissionLink();
+//			if(link.getNodeInterface1Id().equals(routeHop.getFromNode().getID_NPT()))
+//			{
+//				interface1 = UcmdbServiceProvider.getInstance().getInvNodeInterfaceService().findByNodeIdAndVersionId(link.getNodeInterface1Id(), getSelectedVersionId());
+//				interface2 = UcmdbServiceProvider.getInstance().getInvNodeInterfaceService().findByNodeIdAndVersionId(link.getNodeInterface2Id(), getSelectedVersionId());
+//			}
+//			else
+//			{
+//				interface2 = UcmdbServiceProvider.getInstance().getInvNodeInterfaceService().findByNodeIdAndVersionId(link.getNodeInterface1Id(), getSelectedVersionId());
+//				interface1 = UcmdbServiceProvider.getInstance().getInvNodeInterfaceService().findByNodeIdAndVersionId(link.getNodeInterface2Id(), getSelectedVersionId());
+//			}
+//			LambdaRouteHop signalHop = createHop(lastInterface, interface1, true, false);
+//			signalHop.setIndexOnRoute(hopIndex);
+//			hops.put(hopIndex++, signalHop);
+//			LambdaRouteHop linkHop = createHop(interface1, interface2, false, true);
+//			linkHop.setIndexOnRoute(hopIndex);
+//			hops.put(hopIndex++, linkHop);
+//			lastInterface = interface2;
+//		}
+//		InvNodeInterface lastLineInterface = lineInterface2Combo.getValue();
+//		LambdaRouteHop linkHop = createHop(lastInterface, lastLineInterface, true, false);
+//		linkHop.setIndexOnRoute(hopIndex);
+//		hops.put(hopIndex++, linkHop);
+//		return hops;
+//	}
+//	
+//	private LambdaRouteHop createHop(InvNodeInterface interface1, InvNodeInterface interface2, boolean isDefected, boolean isHopLink) {
+//		LambdaRouteHop hop = new LambdaRouteHop();
+////		hop.setNode1Id(interface1.getNode().getID_NPT());
+////		hop.setInterface1Key(interface1.getKey());
+////		hop.setNode2Id(interface2.getNode().getID_NPT());
+////		hop.setInterface2Key(interface2.getKey());
+//		hop.setIsHopDefected(isDefected);
+//		hop.setDirection(LambdaDirection.Main);
+//		hop.setIsHopLink(isHopLink);
+//		return hop;
+//	}
+	
+	private LambdaRoute getInverseRoute(LambdaRoute route) {
+		LambdaRoute reverseRoute = new LambdaRoute();
+		int hopIndex = 1;
+		List<LambdaRouteHop> hops = new ArrayList<LambdaRouteHop>(route.getMainRouteHops().values());
+		Collections.reverse(hops);
+		for (LambdaRouteHop hop : hops)
+		{
+			LambdaRouteHop newHop = new LambdaRouteHop();
+			newHop.setNode1Id(hop.getNode2Id());
+			newHop.setNode2Id(hop.getNode1Id());
+			newHop.setInterface1Key(hop.getInterface2Key());
+			newHop.setInterface2Key(hop.getInterface1Key());
+			newHop.setIndexOnRoute(hopIndex);
+			newHop.setDirection(LambdaDirection.Reverse);
+			newHop.setIsHopLink(hop.getIsHopLink());
+			newHop.setLambdaPossibilityId(hop.getLambdaPossibilityId());
+			newHop.setIsHopDefected(hop.getIsHopDefected());
+			reverseRoute.getMainRouteHops().put(hopIndex++, newHop);
+		}
+		return reverseRoute;
+	}
+	
+}

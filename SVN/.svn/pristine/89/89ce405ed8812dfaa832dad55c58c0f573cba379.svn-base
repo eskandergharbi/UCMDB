@@ -1,0 +1,32 @@
+package com.nettom.ace.ucmdb.ui.views.container.focable;
+
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFOCable;
+import com.nettom.ace.ucmdb.ui.common.AbstractTabComponent;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.router.ParentLayout;
+
+@ParentLayout(FoCablePage.class)
+public class FoCableDetailsView extends AbstractTabComponent<InvFOCable>{
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -3967516182388865571L;
+	
+	public FoCableDetailsView() {
+		super(UcmdbServiceProvider.getInstance().getInvFoCableService());
+	}
+	
+	@Override
+	protected void createTabs() {
+		super.createTabs();
+
+		createTab(ELEMENT, FoCableEditContainer.class);
+		
+		tabs.setWidthFull();
+		this.tabsContainer.removeAll();
+		this.tabsContainer.add(tabs);
+	}
+	
+
+}

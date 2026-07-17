@@ -1,0 +1,110 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.service.view.InvOdfService;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.checkbox.Checkbox;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+public class CopyFiberDistributionFrameDialog extends Dialog {
+
+    private final InvFiberDistributionFrame source;
+    private Grid<InvFiberDistributionFrame> grid;
+    private Checkbox selectAll;
+    private boolean copySuccess = false;
+
+    public CopyFiberDistributionFrameDialog(InvFiberDistributionFrame source, List<InvFiberDistributionFrame> targets) {
+        this.source = source;
+
+        setHeaderTitle("Copier la configuration depuis : " + source.getName());
+        setWidth("1000px");
+        setHeight("80vh");
+        setResizable(true);
+
+        VerticalLayout content = new VerticalLayout();
+        content.setSizeFull();
+
+        content.add(new H3("Sélectionnez les cibles (Fiber Distribution Frames vides)"));
+
+        selectAll = new Checkbox("Tout sélectionner");
+        selectAll.addValueChangeListener(e -> {
+            if (e.getValue()) grid.selectAll(); else grid.deselectAll();
+        });
+        content.add(selectAll);
+
+        TextField filter = new TextField("Filtrer par nom ou code...");
+        filter.setWidthFull();
+        content.add(filter);
+
+        grid = new Grid<>();
+        grid.setItems(targets);
+        grid.setSelectionMode(Grid.SelectionMode.MULTI);
+        grid.addColumn(InvFiberDistributionFrame::getName).setHeader("Nom").setAutoWidth(true);
+        grid.addColumn(InvFiberDistributionFrame::getCode).setHeader("Code").setAutoWidth(true);
+
+        filter.addValueChangeListener(e -> {
+            String val = e.getValue().toLowerCase().trim();
+            grid.setItems(targets.stream()
+                .filter(t -> (t.getName() != null && t.getName().toLowerCase().contains(val)) ||
+                             (t.getCode() != null && t.getCode().toLowerCase().contains(val)))
+                .collect(Collectors.toList()));
+        });
+
+        content.add(grid);
+
+        Button copyBtn = new Button("Copier la configuration");
+        copyBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_SUCCESS);
+        copyBtn.addClickListener(ev -> performCopy());
+
+        Button cancelBtn = new Button("Annuler");
+        cancelBtn.addClickListener(ev -> close());
+
+        HorizontalLayout buttons = new HorizontalLayout(copyBtn, cancelBtn);
+        buttons.setWidthFull();
+        buttons.setJustifyContentMode(com.vaadin.flow.component.orderedlayout.FlexComponent.JustifyContentMode.END);
+        content.add(buttons);
+
+        add(content);
+    }
+
+    private void performCopy() {
+        Set<InvFiberDistributionFrame> selected = grid.getSelectedItems();
+        if (selected.isEmpty()) {
+            Notification.show("Aucune cible sélectionnée", 4000, Notification.Position.MIDDLE);
+            return;
+        }
+
+        try {
+            List<String> targetIds = selected.stream()
+                .map(InvFiberDistributionFrame::getObjectId)
+                .collect(Collectors.toList());
+
+            // Appel au service
+            UcmdbServices.getInstance().getInvOdfService()
+                .copyFiberDistributionFrameConfiguration(source.getObjectId(), targetIds, source.getVersionId());
+
+            copySuccess = true;
+            close();
+
+        } catch (Exception e) {
+            Notification.show("Erreur lors de la copie : " + e.getMessage(), 6000, Notification.Position.MIDDLE)
+                    .addThemeVariants(NotificationVariant.LUMO_ERROR);
+        }
+    }
+
+    public boolean isCopySuccess() {
+        return copySuccess;
+    }
+}

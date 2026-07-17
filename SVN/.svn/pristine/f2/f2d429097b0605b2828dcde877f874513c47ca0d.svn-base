@@ -1,0 +1,77 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import java.util.List;
+
+import org.locationtech.jts.geom.Envelope;
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.geometries.EntityGeometryProvider;
+import com.nettom.ace.gis.spi.geometries.MultiLineStringFromSpatialGeometryProvider;
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.AbstractEntityFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.common.GeoQuery;
+import com.nettom.ace.gis.support.geojson.Feature;
+import com.nettom.ace.gis.support.geojson.querydsl.PropertiesExpression;
+import com.nettom.ace.ucmdb.domain.model.dwdm.FoCable;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QFoCable;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QFoCableToOspPathwayMapping;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QOspPathway;
+import com.nettom.ace.ucmdb.domain.service.dwdm.FoCableService;
+import com.nettom.ace.ucmdb.domain.service.dwdm.OspPathwayService;
+import com.querydsl.core.types.Predicate;
+
+@Service
+public class FoCableLayerService extends AbstractEntityFeatureService<FoCable> {
+
+	public static final String FoCable_LAYERID = "FoCable";
+	
+	final EntityGeometryProvider entityGeometryProvider;
+	
+	public FoCableLayerService(FoCableService foCableService, 
+			OspPathwayService ospPathwayService, 
+			GeoLayerService featureLayerService) {
+		super(
+				FoCable_LAYERID, 
+				new GeoEntityType(FoCable.class),
+				QFoCable.foCable.id, 
+				foCableService, 
+				featureLayerService, 
+				QFoCable.foCable.name,
+				QFoCable.foCable.versionId);
+		
+		QFoCableToOspPathwayMapping mappingExp = QFoCableToOspPathwayMapping.foCableToOspPathwayMapping;
+		QFoCable cableExp = QFoCable.foCable;
+		QOspPathway ospExp = QOspPathway.ospPathway;
+		
+		this.entityGeometryProvider = new MultiLineStringFromSpatialGeometryProvider(
+				getGeoEntityType(),
+				cableExp.id, 
+				foCableService, 
+				
+				ospExp, 
+				ospExp.id, 
+				QOspPathway.ospPathway.geometry,
+				ospPathwayService,
+				
+				mappingExp, 
+				mappingExp.foCable, 
+				mappingExp.ospPathway, 
+				mappingExp.index);
+	}
+	
+	@Override
+	public List<Feature> fetchGeometries(GeoQuery geoQuery, Predicate filter, PropertiesExpression propertiesExp) {
+		return entityGeometryProvider.fetchGeometries(geoQuery, filter, propertiesExp);
+	}
+	
+	
+	@Override
+	public Envelope fetchBounds(Predicate filter) {
+		return entityGeometryProvider.fetchBounds(filter);
+	}
+	
+	
+	
+}
+

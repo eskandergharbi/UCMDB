@@ -1,0 +1,4 @@
+menu.addItem(
+						"Create New Passive Node",
+		                e -> UcmdbUIUtils.navigateToCreatePassiveNode(siteBean.getObjectId())
+	            );

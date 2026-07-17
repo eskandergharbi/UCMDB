@@ -1,0 +1,60 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.odf.OdfPort;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+public class FiberDistributionFrameMatrixView extends VerticalLayout {
+
+    public FiberDistributionFrameMatrixView(String nodeObjectId) {
+        setSizeFull();
+        setPadding(false);
+
+        Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+        String vId = (selectedVersion != null) ? selectedVersion.getIdVersion() : null;
+
+        // On récupère la largeur une seule fois
+        int maxCols = UcmdbServices.getInstance()
+                .getUcmdbDataProvider()
+                .getMaxColumns(nodeObjectId, vId);
+
+        Grid<Integer> grid = new Grid<>();
+        grid.setHeightFull();
+        
+        // Utilisation du DataProvider optimisé
+        grid.setDataProvider(UcmdbServices.getInstance()
+                .getUcmdbDataProvider()
+                .fetchOdfMatrixDataProvider(vId, nodeObjectId));
+
+        // Colonne d'index des lignes
+        grid.addColumn(i -> "Row " + i).setHeader("Row").setFrozen(true).setWidth("80px").setFlexGrow(0);
+
+        // Colonnes de ports (Lazy loaded)
+        for (int c = 1; c <= maxCols; c++) {
+            final int colIdx = c;
+            grid.addComponentColumn(rowIndex -> {
+                // Appel au service pour récupérer le port spécifique (NPT_ID sera résolu dans le service)
+                OdfPort port = UcmdbServiceProvider.getInstance().getOdfPortService()
+                        .getOdfPortByKey(nodeObjectId, rowIndex + "-" + colIdx, vId);
+                return (port != null) ? createPortComponent(port) : new Div();
+            }).setHeader(String.valueOf(c)).setTextAlign(ColumnTextAlign.CENTER);
+        }
+
+        add(grid);
+    }
+
+    private Div createPortComponent(OdfPort port) {
+        Div d = new Div();
+        d.addClassName("port-cell");
+        d.add(new Span(port.getKey())); // Simple exemple, réutilise ton createPortComponent précédent
+        return d;
+    }
+}

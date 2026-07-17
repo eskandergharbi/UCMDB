@@ -1,0 +1,7 @@
+INDEX VERSION 1.4+C:\Repos\UCMDB\WS\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+2166586596.index
+988619351.index
+1173475929.index
+456152667.index
+3555519978.index
+285110362.index

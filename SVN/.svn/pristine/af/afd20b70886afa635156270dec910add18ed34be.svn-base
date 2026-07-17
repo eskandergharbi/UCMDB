@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.threeg.AtmSwitch;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvAtmSwitch;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvAtmSwitch;
+import com.nettom.ace.ucmdb.domain.service.view.InvAtmSwitchService;
+
+@Service
+public class AtmSwitchLayerService extends EmbededLatLngGeometryFeatureService<InvAtmSwitch> {
+
+	public static final String ATMSWITCH_LAYERID = "AtmSwitch";
+	
+	static final QInvAtmSwitch qfeature = QInvAtmSwitch.invAtmSwitch;
+	
+	public AtmSwitchLayerService(InvAtmSwitchService invAtmSwitchService, GeoLayerService layerService) {
+		super(
+				ATMSWITCH_LAYERID,
+				new GeoEntityType(AtmSwitch.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invAtmSwitchService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

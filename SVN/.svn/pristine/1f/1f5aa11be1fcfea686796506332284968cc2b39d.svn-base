@@ -1,0 +1,156 @@
+package com.nettom.ace.ucmdb.ui.views.container.rancontroller;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType;
+import com.nettom.ace.ucmdb.domain.model.network.pointtemplate.PointTemplateElements.PointElementType;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvBsc;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvRnc;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvSRanController;
+import com.nettom.ace.ucmdb.ui.common.AbstractAceElementEditComponent;
+import com.nettom.ace.ucmdb.ui.config.UcmdbI18NProvider;
+import com.nettom.ace.ucmdb.ui.form.networking.BscNetworkingForm;
+import com.nettom.ace.ucmdb.ui.form.networking.RncNetworkingForm;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.tabs.Tab;
+import com.vaadin.flow.component.tabs.Tabs;
+import com.vaadin.flow.component.tabs.Tabs.Orientation;
+import com.vaadin.flow.data.binder.Binder;
+
+public class SRanNetworkingForm extends AbstractAceElementEditComponent<InvSRanController> {
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private Set<String> selectedTechnologies = new HashSet<>();
+	private InvBsc role2G;
+	private InvRnc role3G;
+	
+	public static String getTranslation(String key) {
+		return UcmdbI18NProvider.getInstance().getTranslation(key, UI.getCurrent().getLocale());
+	}
+	
+	public SRanNetworkingForm(String elementObjectId,PossibleNodeType possibleNodeType) {
+		super(UcmdbServices.getInstance().getInvSRanControllerService(),elementObjectId,possibleNodeType);
+
+		if (this.editedElement.getId() != null) {
+			role2G = UcmdbServices.getInstance().getInvBscService().findByRoleContainer(this.editedElement.getId(),
+					getSelectedVersionId());
+			role3G = UcmdbServices.getInstance().getInvRncService().findByRoleContainer(this.editedElement.getId(),
+					getSelectedVersionId());
+		}
+		
+		loadElement(elementObjectId);
+		setWidthFull();
+		VerticalLayout dimensioningTable = buildRanNetworking();
+		add(dimensioningTable);
+	}
+	
+
+	protected InvSRanController loadElement(String elementObjectId) {
+
+		if (elementObjectId != null) {
+			editedElement = UcmdbServices.getInstance().getInvSRanControllerService().findByObjectIdAndVersionId(elementObjectId,getSelectedVersionId());
+		}
+		invElementBinder = new Binder<InvSRanController>();
+		invElementBinder.setBean(editedElement);
+		return editedElement;
+	}
+	
+	protected VerticalLayout buildRanNetworking() {
+	    VerticalLayout dimensioning = new VerticalLayout();
+	    VerticalLayout dimContent = new VerticalLayout();
+	    dimensioning.setSpacing(false);
+	    dimensioning.setWidthFull();
+	    dimContent.setWidthFull();
+	    dimContent.setMargin(false);
+	    dimensioning.setPadding(isTemplateMapped());
+	    
+	    Tabs dimensioningTabs = new Tabs();
+	    dimensioningTabs.setOrientation(Orientation.HORIZONTAL);
+
+	    List<Tab> techTabs = new ArrayList<>();
+
+	    if (role2G != null) {
+	        Tab tab2G = new Tab("2G");
+	        techTabs.add(tab2G);
+	    }
+	    if (role3G != null) {
+	        Tab tab3G = new Tab("3G");
+	        techTabs.add(tab3G);
+	    }
+
+	    dimensioningTabs.add(techTabs.toArray(new Tab[0]));
+
+	    dimensioningTabs.addSelectedChangeListener(event -> {
+	        if (event.getSelectedTab() != null) {
+	            dimContent.removeAll();
+	            String selectedTabLabel = event.getSelectedTab().getLabel();
+	            if ("2G".equals(selectedTabLabel)) {
+	                dimContent.add(add2GNetworkingFields());
+	            } else if ("3G".equals(selectedTabLabel)) {
+	                dimContent.add(add3GNetworkingFields());
+	            }
+	        }
+	    });
+
+	    if (!techTabs.isEmpty()) {
+	        dimensioningTabs.setSelectedIndex(0);
+	        String firstTabLabel = techTabs.get(0).getLabel();
+	        if ("2G".equals(firstTabLabel)) {
+	            dimContent.add(add2GNetworkingFields());
+	        } else if ("3G".equals(firstTabLabel)) {
+	            dimContent.add(add3GNetworkingFields());
+	    }
+	    }
+
+	    elementDetailsLayout.add(dimensioningTabs,dimContent);
+	    return dimensioning;
+	}
+
+
+	
+	private Component add2GNetworkingFields() {
+		BscNetworkingForm dimensioningForm = new BscNetworkingForm(this.editedElement.getObjectId(),
+				PossibleNodeType.SRanController);
+		return dimensioningForm;
+	}
+	
+	private Component add3GNetworkingFields() {
+		RncNetworkingForm dimensioningForm = new RncNetworkingForm(this.editedElement.getObjectId(),
+				PossibleNodeType.SRanController);
+		return dimensioningForm;
+	}
+	
+	public Set<String> getSelectedTechnologies() {
+		return selectedTechnologies;
+	}
+
+	public void setSelectedTechnologies(Set<String> selectedTechnologies) {
+		this.selectedTechnologies = selectedTechnologies;
+	}
+
+	@Override
+	protected PointElementType getPointElementType() {
+		return PointElementType.SRAN_Controllor;
+	}
+
+	@Override
+	protected void saveAction() throws UcmdbException {
+		
+	}
+
+	@Override
+	public boolean includeMap() {
+		return false;
+	}
+	
+}

@@ -1,0 +1,135 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.domain.model.network.Odf;
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.odf.OdfPort;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class FiberDistributionFrameMatrixView extends VerticalLayout {
+
+    public FiberDistributionFrameMatrixView(String nodeObjectId) {
+        addClassName("odf-matrix-view-container");
+        setSizeFull();
+        setPadding(true);
+        setSpacing(false);
+        setJustifyContentMode(JustifyContentMode.START);
+
+        if (nodeObjectId != null && !nodeObjectId.isEmpty()) {
+            initView(nodeObjectId);
+        }
+    }
+
+    private void initView(String nodeObjectId) {
+        try {
+            Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+            String versionId = (selectedVersion != null) ? selectedVersion.getIdVersion() : null;
+
+            Odf odf = UcmdbServiceProvider.getInstance().getOdfService()
+                    .findByObjectIdAndVersionId(nodeObjectId, versionId);
+
+            if (odf == null) {
+                add(new Span("ODF non trouvé."));
+                return;
+            }
+
+            List<OdfPort> ports = UcmdbServiceProvider.getInstance()
+                    .getOdfPortService().findByNodeId(odf.getId(), odf.getVersionId());
+
+            if (ports != null && !ports.isEmpty()) {
+                buildPerformanceGrid(ports);
+            } else {
+                add(new Span("Aucun port disponible."));
+            }
+        } catch (Exception e) {
+            add(new Span("Erreur d'initialisation : " + e.getMessage()));
+        }
+    }
+
+    private void buildPerformanceGrid(List<OdfPort> ports) {
+        Map<Integer, List<OdfPort>> portsByRow = ports.stream()
+                .collect(Collectors.groupingBy(OdfPort::getRowIndex));
+
+        int maxCols = ports.stream().mapToInt(OdfPort::getColumnIndex).max().orElse(0);
+
+        Grid<Integer> grid = new Grid<>();
+        grid.addClassName("odf-custom-grid");
+        grid.setItems(portsByRow.keySet().stream().sorted().collect(Collectors.toList()));
+        grid.setHeightFull();
+
+        // Colonne des numéros de LIGNES (Header "Row")
+        grid.addComponentColumn(rowIndex -> {
+            Span rowLabel = new Span(String.valueOf(rowIndex));
+            rowLabel.addClassName("row-index-label");
+            return rowLabel;
+        }).setHeader("Row").setFlexGrow(0).setWidth("70px").setTextAlign(ColumnTextAlign.CENTER);
+
+        // Colonnes des numéros de COLONNES (Header 1, 2, 3...)
+        for (int colIdx = 1; colIdx <= maxCols; colIdx++) {
+            final int currentCol = colIdx;
+            grid.addComponentColumn(rowIndex -> {
+                List<OdfPort> rowPorts = portsByRow.get(rowIndex);
+                if (rowPorts == null) return new Div();
+
+                return rowPorts.stream()
+                        .filter(p -> p.getColumnIndex() == currentCol)
+                        .findFirst()
+                        .map(this::createPortComponent)
+                        .orElse(new Div());
+            })
+            .setHeader(String.valueOf(colIdx))
+            .setTextAlign(ColumnTextAlign.CENTER)
+            .setAutoWidth(true);
+        }
+
+        add(grid);
+    }
+
+    private Div createPortComponent(OdfPort port) {
+        Div slot = new Div();
+        slot.addClassName("odf-port-slot");
+
+        Div circles = new Div();
+        circles.addClassName("circles-container");
+
+        // Cercle B
+        Span back = new Span("B");
+        back.addClassName("port-circle");
+        back.addClassName("circle-back");
+        if (port.getBackEndPortName() != null && !port.getBackEndPortName().isEmpty()) {
+            back.addClassName("connected-back");
+        }
+
+        // Cercle F
+        Span front = new Span("F");
+        front.addClassName("port-circle");
+        front.addClassName("circle-front");
+        if (port.getFrontEndPortName() != null && !port.getFrontEndPortName().isEmpty()) {
+            front.addClassName("connected-front");
+        }
+
+        // L'ordre d'ajout définit le z-index visuel (B est en dessous, F au dessus)
+        circles.add(back, front);
+        
+        Span label = new Span(port.getKey());
+        label.addClassName("port-label");
+
+        slot.add(circles, label);
+        
+        // Infobulle (Tooltip)
+        slot.getElement().setAttribute("title", "Port: " + port.getKey() 
+            + "\nBack: " + (port.getBackEndPortName() != null ? port.getBackEndPortName() : "N/C")
+            + "\nFront: " + (port.getFrontEndPortName() != null ? port.getFrontEndPortName() : "N/C"));
+            
+        return slot;
+    }
+}

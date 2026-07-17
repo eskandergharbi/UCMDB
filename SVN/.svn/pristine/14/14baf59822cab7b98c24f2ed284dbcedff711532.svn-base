@@ -1,0 +1,3 @@
+CREATE OR REPLACE VIEW SITE_PRIORITY_VW AS 
+SELECT priorityId,priorityName
+    FROM SitePriority;

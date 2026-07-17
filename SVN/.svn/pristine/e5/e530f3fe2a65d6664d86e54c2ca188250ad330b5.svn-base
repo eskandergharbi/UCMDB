@@ -1,0 +1,12 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.model.view.network.InvTransmissionLinkType;
+import com.nettom.ace.ucmdb.domain.repository.view.InvTransmissionLinkTypeRepository;
+import com.nettom.ace.ucmdb.domain.service.UcmdbGenericEntityService;
+
+@Service
+public class InvTransmissionLinkTypeService extends UcmdbGenericEntityService<InvTransmissionLinkType, String, InvTransmissionLinkTypeRepository> {
+	
+}

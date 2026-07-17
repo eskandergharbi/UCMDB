@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.MultiTechnologyAccess;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvMultiTechnologyAccess;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvMultiTechnologyAccess;
+import com.nettom.ace.ucmdb.domain.service.view.InvMultiTechnologyAccessService;
+
+@Service
+public class MtaLayerService extends EmbededLatLngGeometryFeatureService<InvMultiTechnologyAccess> {
+
+	public static final String MTA_LAYERID = "MTA";
+	
+	static final QInvMultiTechnologyAccess qfeature = QInvMultiTechnologyAccess.invMultiTechnologyAccess;
+	
+	public MtaLayerService(InvMultiTechnologyAccessService invMultiTechnologyAccessService, GeoLayerService layerService) {
+		super(
+				MTA_LAYERID,
+				new GeoEntityType(MultiTechnologyAccess.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invMultiTechnologyAccessService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

@@ -1,0 +1,154 @@
+package com.nettom.ace.ucmdb.domain.model.dto;
+
+import java.io.Serializable;
+import java.util.Objects;
+
+import com.nettom.ace.ucmdb.domain.model.dwdm.lambda.LambdaPossibility.LambdaDirection;
+
+public class LambdaRouteHopMapDTO implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	private final Integer indexOnRoute;
+	private final LambdaDirection lambdaDirection;
+	private final String startSiteName;
+	private final String startSiteObjectId;
+	private final Double startSiteLat;
+	private final Double startSiteLong;
+	private final String endSiteName;
+	private final String endSiteObjectId;
+	private final Double endSiteLat;
+	private final Double endSiteLong;
+	private final String node1Name;
+	private final String node1ObjectId;
+	private final String node2Name;
+	private final String node2ObjectId;
+	private final String transmissionLinkName;
+
+	public LambdaRouteHopMapDTO(
+			Integer indexOnRoute,
+			LambdaDirection lambdaDirection,
+			String startSiteName,
+			String startSiteObjectId,
+			Double startSiteLat,
+			Double startSiteLong,
+			String endSiteName,
+			String endSiteObjectId,
+			Double endSiteLat,
+			Double endSiteLong,
+			String node1Name,
+			String node1ObjectId,
+			String node2Name,
+			String node2ObjectId,
+			String transmissionLinkName) {
+		this.indexOnRoute = indexOnRoute;
+		this.lambdaDirection = lambdaDirection != null ? lambdaDirection : LambdaDirection.Main;
+		this.startSiteName = startSiteName;
+		this.startSiteObjectId = startSiteObjectId;
+		this.startSiteLat = startSiteLat;
+		this.startSiteLong = startSiteLong;
+		this.endSiteName = endSiteName;
+		this.endSiteObjectId = endSiteObjectId;
+		this.endSiteLat = endSiteLat;
+		this.endSiteLong = endSiteLong;
+		this.node1Name = node1Name;
+		this.node1ObjectId = node1ObjectId;
+		this.node2Name = node2Name;
+		this.node2ObjectId = node2ObjectId;
+		this.transmissionLinkName = transmissionLinkName;
+	}
+
+	public Integer getIndexOnRoute() {
+		return indexOnRoute;
+	}
+
+	public LambdaDirection getLambdaDirection() {
+		return lambdaDirection;
+	}
+
+	public String getStartSiteName() {
+		return startSiteName;
+	}
+
+	public String getStartSiteObjectId() {
+		return startSiteObjectId;
+	}
+
+	public Double getStartSiteLat() {
+		return startSiteLat;
+	}
+
+	public Double getStartSiteLong() {
+		return startSiteLong;
+	}
+
+	public String getEndSiteName() {
+		return endSiteName;
+	}
+
+	public String getEndSiteObjectId() {
+		return endSiteObjectId;
+	}
+
+	public Double getEndSiteLat() {
+		return endSiteLat;
+	}
+
+	public Double getEndSiteLong() {
+		return endSiteLong;
+	}
+
+	public String getNode1Name() {
+		return node1Name;
+	}
+
+	public String getNode1ObjectId() {
+		return node1ObjectId;
+	}
+
+	public String getNode2Name() {
+		return node2Name;
+	}
+
+	public String getNode2ObjectId() {
+		return node2ObjectId;
+	}
+
+	public String getTransmissionLinkName() {
+		return transmissionLinkName;
+	}
+
+	public boolean hasValidStartCoordinates() {
+		return startSiteName != null && startSiteLat != null && startSiteLong != null;
+	}
+
+	public boolean hasValidEndCoordinates() {
+		return endSiteName != null && endSiteLat != null && endSiteLong != null;
+	}
+
+	public boolean hasAnyValidCoordinates() {
+		return hasValidStartCoordinates() || hasValidEndCoordinates();
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (o == null || getClass() != o.getClass()) return false;
+		LambdaRouteHopMapDTO that = (LambdaRouteHopMapDTO) o;
+		return Objects.equals(indexOnRoute, that.indexOnRoute)
+				&& lambdaDirection == that.lambdaDirection
+				&& Objects.equals(startSiteName, that.startSiteName)
+				&& Objects.equals(endSiteName, that.endSiteName);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(indexOnRoute, lambdaDirection, startSiteName, endSiteName);
+	}
+
+	@Override
+	public String toString() {
+		return String.format("LambdaRouteHopMapDTO[index=%d, direction=%s, start=%s, end=%s]",
+				indexOnRoute, lambdaDirection, startSiteName, endSiteName);
+	}
+}

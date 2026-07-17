@@ -1,0 +1,5 @@
+package com.nettom.ace.ucmdb.ui.views.container.fiberdistributionframe;
+
+public class InvFiberDistributionFrameMatrixConnectionContainer {
+
+}

@@ -1,0 +1,53 @@
+package com.nettom.ace.ucmdb.ui.views.container.fiberdistributionframe;
+
+package com.nettom.ace.ucmdb.ui.views.container.fiberdistributionframe;
+
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame; // ou ton modèle spécifique si différent
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.explorer.views.MatrixConnectionView; // ← classe vue à créer
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.views.container.ContentContainer;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.FIBER_DISTRIBUTION_MATRIX_CONNECTION_CONFIGURE_ODF,
+       layout = FiberDistributionFrameDetailsView.class)
+public class InvFiberDistributionFrameMatrixConnectionContainer 
+        extends ContentContainer<InvFiberDistributionFrame> {
+
+    private static final long serialVersionUID = 1L; // change si tu veux un nouveau UID
+
+    // Service dédié (à créer ou réutiliser un service existant)
+    private MatrixConnectionService matrixService; // ← à définir / injecter
+
+    // La vue qui contient la grille / matrice / composants
+    private MatrixConnectionView view;
+
+    /**
+     * Constructeur avec injection du service
+     */
+    public InvFiberDistributionFrameMatrixConnectionContainer(MatrixConnectionService service) {
+        this.matrixService = service;
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
+        super.beforeEnter(event);
+
+        // Instanciation de la vue spécifique à cet onglet
+        // On passe l'elementObjectId (ID du Fiber Distribution Frame courant)
+        view = new MatrixConnectionView(matrixService, elementObjectId);
+
+        // Ajout de la vue dans le container
+        add(view);
+    }
+
+    @Override
+    protected boolean canActivate() {
+        // Permission spécifique à cet onglet
+        // Ajoute cette constante dans UcmdbActionConst si elle n'existe pas encore
+        return SecurityUtils.isAccessGranted(
+                UcmdbActionConst.FIBER_DISTRIBUTION_FRAME_MATRIX_CONNECTION);
+    }
+}

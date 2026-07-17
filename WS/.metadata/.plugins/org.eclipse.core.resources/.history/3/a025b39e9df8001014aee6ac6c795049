@@ -1,0 +1,57 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.network.Mdf;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvCopperDistributionFrame;
+import com.nettom.ace.ucmdb.domain.repository.view.InvCopperDistributionFrameRepository;
+import com.nettom.ace.ucmdb.domain.service.NetworkElementService;
+import com.nettom.ace.ucmdb.domain.service.network.MdfService;
+
+@Service
+public class InvCopperDistributionFrameService
+		extends NetworkElementService<InvCopperDistributionFrame, String, InvCopperDistributionFrameRepository> {
+	
+	@Autowired
+	private MdfService mdfService;
+	@Override
+	public void delete(InvCopperDistributionFrame invCopperDistributionFrame) {
+		try {
+			mdfService.deleteMdf(invCopperDistributionFrame);
+		}catch (UcmdbException msg) {
+			getLogger().error(msg.getMessage());
+		}
+	}
+	// Méthode ajoutée
+    public List<InvCopperDistributionFrame> findAllByVersion(String versionId) {
+        if (versionId == null || versionId.trim().isEmpty()) {
+            return Collections.emptyList();
+        }
+        return getRepository().findAllByVersionId(versionId);
+    }
+    public void copyConfiguration(InvCopperDistributionFrame src, Set<InvCopperDistributionFrame> targets) throws UcmdbException {
+        // Transformation des cibles en objets Mdf attendus par le service
+        List<Mdf> targetMdfs = targets.stream()
+                .map(target -> {
+                    com.nettom.ace.ucmdb.domain.model.network.Mdf mdf = new com.nettom.ace.ucmdb.domain.model.network.Mdf();
+                    // On utilise l'ID métier (souvent objectId ou ID_NPT selon votre mapping)
+                    mdf.setId(target.getObjectId()); 
+                    mdf.setName(target.getName());
+                    return mdf;
+                })
+                .collect(java.util.stream.Collectors.toList());
+
+        // Appel du service avec les bons types
+        mdfService.copyMdfCabinetAndMagazineCfg(
+                src.getObjectId(), // ID de la source
+                targetMdfs,        // Liste de Mdf (et non de String)
+                src.getVersionId() // ID de la version
+        );
+    }
+}

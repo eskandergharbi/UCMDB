@@ -1,0 +1,36 @@
+package com.nettom.ace.ucmdb.ui.views.container.nodeb;
+
+import com.nettom.ace.gis.ui.googlemap.vaadin.views.map.GMapOverlay;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvNodeB;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.views.container.ContentContainer;
+import com.nettom.ace.ucmdb.ui.views.networkelement.NodeBEditComponent;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.QueryParameters;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.NODEB_GENERAL, layout = NodeBDetailsView.class)
+public class NodeBEditContainer extends ContentContainer<InvNodeB> {
+
+	private static final long serialVersionUID = -2846084491331362156L;
+
+	protected GMapOverlay googleMapOverlay;
+
+	public NodeBEditContainer(GMapOverlay googleMapOverlay) {
+		this.googleMapOverlay = googleMapOverlay;
+	}
+
+	@Override
+	public void beforeEnter(BeforeEnterEvent event) {
+		super.beforeEnter(event);
+		QueryParameters queryParameters = event.getLocation().getQueryParameters();
+		setContent(new NodeBEditComponent(elementObjectId, googleMapOverlay, queryParameters));
+	}
+
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.EDIT_NODEB);
+	}
+}

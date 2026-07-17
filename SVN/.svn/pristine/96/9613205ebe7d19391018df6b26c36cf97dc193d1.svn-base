@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.threeg.Router;
+import com.nettom.ace.ucmdb.domain.model.view.network.threeg.InvRouter;
+import com.nettom.ace.ucmdb.domain.model.view.network.threeg.QInvRouter;
+import com.nettom.ace.ucmdb.domain.service.view.InvRouterService;
+
+@Service
+public class RouterLayerService extends EmbededLatLngGeometryFeatureService<InvRouter> {
+
+	public static final String ROUTER_LAYERID = "ROUTER";
+	
+	static final QInvRouter qfeature = QInvRouter.invRouter;
+	
+	public RouterLayerService(InvRouterService invRouterService, GeoLayerService layerService) {
+		super(
+				ROUTER_LAYERID,
+				new GeoEntityType(Router.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invRouterService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

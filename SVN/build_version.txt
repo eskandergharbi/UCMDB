@@ -1,0 +1,3 @@
+Build Version: 4.0.0.13
+SVN Revision: 136521
+SVN URL: http://svn.mobinets.local/svn/NEP/PRODUCT/projects/nep-cloud-native/nep-ucmdb/trunk/ucmdb-projects

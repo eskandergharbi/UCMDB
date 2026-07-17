@@ -1,0 +1,189 @@
+package com.nettom.ace.ucmdb.domain.model.history;
+
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
+
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.Id;
+import javax.persistence.Inheritance;
+import javax.persistence.InheritanceType;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "NEP_CHANGE_LOG")
+@Inheritance(strategy = InheritanceType.JOINED)
+public class ChangeLog implements java.io.Serializable {
+
+	private static final long serialVersionUID = 570743365435548799L;
+
+	// Fields
+
+	private Long changeid;
+	private String username;
+	private Date changetime;
+	private String actionid;
+	private String elementid;
+	private String elementStatus;
+	private String elementName;
+	private String elementtype;
+	private String elementTypeCategory;
+	private String businessid;
+	private String versionid;
+	private String changetype;
+	private Set<ChangeLogEntry> nepChangeRecords = new HashSet<ChangeLogEntry>(0);
+
+	// Constructors
+
+	/** default constructor */
+	public ChangeLog() {
+		changetime = new Date(System.currentTimeMillis());
+	}
+
+	/** minimal constructor */
+	public ChangeLog(Long changeid, String username) {
+		this();
+		this.changeid = changeid;
+		this.username = username;
+	}
+
+	/** full constructor */
+	public ChangeLog(Long changeid, String username, String actionid, String elementid, String elementtype,
+			String elementName, String elementStatus, String businessid, String versionid, String changetype,
+			String elementTypeCategory) {
+		this(changeid, username);
+		this.actionid = actionid;
+		this.elementid = elementid;
+		this.elementtype = elementtype;
+		this.businessid = businessid;
+		this.versionid = versionid;
+		this.changetype = changetype;
+		this.elementName = elementName;
+		this.elementStatus = elementStatus;
+		this.elementTypeCategory = elementTypeCategory;
+	}
+
+	// Property accessors
+	@Id
+	@Column(name = "CHANGEID", unique = true, nullable = false, length = 100)
+	public Long getChangeid() {
+		return this.changeid;
+	}
+
+	public void setChangeid(Long changeid) {
+		this.changeid = changeid;
+	}
+
+	@Column(name = "USERNAME", nullable = false, length = 100)
+	public String getUsername() {
+		return this.username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	@Column(name = "CHANGETIME", length = 7)
+	public Date getChangetime() {
+		return this.changetime;
+	}
+
+	public void setChangetime(Date changetime) {
+		this.changetime = changetime;
+	}
+
+	@Column(name = "ACTIONID", length = 100)
+	public String getActionid() {
+		return this.actionid;
+	}
+
+	public void setActionid(String actionid) {
+		this.actionid = actionid;
+	}
+
+	@Column(name = "ELEMENTID", length = 100)
+	public String getElementid() {
+		return this.elementid;
+	}
+
+	public void setElementid(String elementid) {
+		this.elementid = elementid;
+	}
+
+	@Column(name = "ELEMENTTYPE", length = 100)
+	public String getElementtype() {
+		return this.elementtype;
+	}
+
+	public void setElementtype(String elementtype) {
+		this.elementtype = elementtype;
+	}
+
+	@Column(name = "TYPE_CATEGORY")
+	public String getElementTypeCategory() {
+		return elementTypeCategory;
+	}
+
+	public void setElementTypeCategory(String elementTypeCategory) {
+		this.elementTypeCategory = elementTypeCategory;
+	}
+
+	@Column(name = "ELEMENT_STATUS")
+	public String getElementStatus() {
+		return elementStatus;
+	}
+
+	public void setElementStatus(String elementStatus) {
+		this.elementStatus = elementStatus;
+	}
+
+	@Column(name = "ELEMENT_NAME")
+	public String getElementName() {
+		return elementName;
+	}
+
+	public void setElementName(String elementName) {
+		this.elementName = elementName;
+	}
+
+	@Column(name = "BUSINESSID", length = 100)
+	public String getBusinessid() {
+		return this.businessid;
+	}
+
+	public void setBusinessid(String businessid) {
+		this.businessid = businessid;
+	}
+
+	@Column(name = "VERSIONID", length = 100)
+	public String getVersionid() {
+		return this.versionid;
+	}
+
+	public void setVersionid(String versionid) {
+		this.versionid = versionid;
+	}
+
+	@Column(name = "CHANGETYPE", length = 100)
+	public String getChangetype() {
+		return this.changetype;
+	}
+
+	public void setChangetype(String changetype) {
+		this.changetype = changetype;
+	}
+
+	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "nepChangeLog")
+	public Set<ChangeLogEntry> getNepChangeRecords() {
+		return this.nepChangeRecords;
+	}
+
+	public void setNepChangeRecords(Set<ChangeLogEntry> nepChangeRecords) {
+		this.nepChangeRecords = nepChangeRecords;
+	}
+
+}

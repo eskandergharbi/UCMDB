@@ -1,0 +1,27 @@
+package com.nettom.ace.ucmdb.ui.views.container.fiberdistributionframe;
+
+import com.nettom.ace.ucmdb.domain.model.network.Odf;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.explorer.views.FiberDistributionFrameMatrixView;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.views.container.ContentContainer;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.FIBER_DISTRIBUTION_MATRIX_CONNECTION_CONFIGURE_ODF, layout = FiberDistributionFrameDetailsView.class)
+public class InvFiberDistributionFrameMatrixConnectionContainer extends ContentContainer<Odf> {
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
+        super.beforeEnter(event);
+        this.removeAll();
+        // elementObjectId est hérité de ContentContainer et contient l'ID de l'ODF
+        add(new FiberDistributionFrameMatrixView(elementObjectId));
+    }
+
+    @Override
+    protected boolean canActivate() {
+        return SecurityUtils.isAccessGranted(UcmdbActionConst.FIBER_DISTRIBUTION_FRAME_ELEMENT);
+    }
+}

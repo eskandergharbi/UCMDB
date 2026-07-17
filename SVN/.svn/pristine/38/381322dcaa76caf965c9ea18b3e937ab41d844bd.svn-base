@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.threeg.EthernetSwitch;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvEthernetSwitch;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvEthernetSwitch;
+import com.nettom.ace.ucmdb.domain.service.view.InvEthernetSwitchService;
+
+@Service
+public class EthernetSwitchLayerService extends EmbededLatLngGeometryFeatureService<InvEthernetSwitch> {
+
+	public static final String EthernetSwitch_LAYERID = "EthernetSwitch";
+	
+	static final QInvEthernetSwitch qfeature = QInvEthernetSwitch.invEthernetSwitch;
+	
+	public EthernetSwitchLayerService(InvEthernetSwitchService invEthernetSwitchService, GeoLayerService layerService) {
+		super(
+				EthernetSwitch_LAYERID,
+				new GeoEntityType(EthernetSwitch.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invEthernetSwitchService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

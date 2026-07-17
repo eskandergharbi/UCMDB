@@ -1,0 +1,2140 @@
+
+exception.node.name.less.characters={0} Name should be less than 100 characters.
+exception.node.id.less.characters={0} Id should be less than 100 characters.
+exception.node.fillNameAndId=Name and ID should be filled
+exception.name.already.exist=Name already exist
+exception.id.already.exist=Object Id already exist
+exception.nodeBType.undefined.nodeb=NodeB Type is undefined
+exception.btsType.undefined.bts=BTS Type is undefined
+exception.existing.node.not.found=Existing {0} node is not found
+ucmdb.exception.existing.node.not.found=Existing {0} node is not found
+ucmdb.general.exception.missing.input=Missing input {0}
+ucmdb.general.exception.error.deleting=Error while deleting {0}
+message.fixedline.serviceprofile.dialog.comparaison.up-stream={0} value upstream minimum rate must be less than to the maximum rate. {1}
+message.fixedline.serviceprofile.dialog.comparaison.down-stream={0} value downstream minimum rate must be less than to the maximum rate. {1}
+ucmdb.general.exception.missing.mandatory=Missing mandatory field {0}
+general.exception.error.deactive=Error deactive {0}
+general.exception.duplicate={0} already in use
+ucmdb.general.exception.error.saving=Error while saving {0}
+general.exception.error.duplicate=Duplicate {0}
+exception.repeater.name.less.characters=Repeater Name should be less than 100 characters.
+exception.repeater.id.less.characters=Repeater ID should be less than 100 characters.
+exception.no.type.defined.repeater=No type defined for Repeater:{0}
+exception.repeater.undefined.type=Type is undefined for Repeater : {1}.
+exception.could.not.delete.magazine=Could not delete magazine {0} as it's connected to one or more node! {1} {2}
+exception.start.row.index.magazine=Start row index {0} shall be greater than or equal to {1}
+exception.start.column.index.magazine=Start column index {0} shall be greater than or equal to {1}
+exception.row.size.cabinet=Row size should be a positive number
+exception.column.size.cabinet=Column size should be a positive number
+exception.new.size.cabinet=New size is not sufficient to hold current magazines!
+exception.not.allowed.cabinet=Not allowed to change cabinet {0} row/column starting index as it contains magazines!
+exception.same.name.cabinet=A cabinet with the same name already exists : {0}
+exception.not.exist.cabinet=The cabinet {0} doesn't exist!
+exception.row.size.magazine=Row size {0} shall be positive number!
+exception.column.size.magazine=Column size {0} shall be positive number!
+exception.new.size.magazine=New size is not sufficient to hold current connected ports!
+exception.start.column.index.size.magazine={0} (magazine start column index + magazine column size) must be smaller than or equal to cabinet column size!
+exception.start.row.index.size.magazine={0} magazine start row index + magazine row size) must be smaller than or equal to cabinet row size!
+exception.wrong.position.size.index.magazine={0} wrong position size/index: no free space!
+exception.same.name.magazine=A magazine with the same name already exist in the {0}
+exception.invalid.parameters.magazine=Invalid parameters: no field must be null.
+exception.error.saving = Error while saving Site Warehouse Association
+exception.mandatory.field.is.missing= save operation could not be completed: {0} is Missing
+exception.site.parentHubSite = Site {0} isn't a hub site for site: {1} 
+exception.parenthubsite.id.notfound=Parent HubSite Id {0} not found for Site: {1} .
+exception.nodeType.undefined={0} Type is undefined
+exception.enodebType.undefined.enodeb=ENodeB Type is undefined
+exception.rncType.undefined.rnc=Rnc Type is undefined
+ucmdb.exception.node.address.less.characters={0} Address should be less than 255 characters.
+exception.node.fillName=Name should be filled
+exception.node.objectId=Object ID should be filled
+ucmdb.invValidRoutingTable.exception.service.routingTable.duplicate.routingTableRecord=Duplicated Network IP/Mask/Next Hop IP in routing table
+message.netStatus.provisionedDate.mandatory=The provisioned date is mandatory for net status {0}.
+message.netStatus.error=Selected Nep Status {0} is no longer assigned to {1}.
+exception.message.exchangeCode=Site {0} / {1} : exchange code ' {2} ' is used for another site
+exception.npsZone.shapeLayerPref=Shape Name Should be Filed in the Preferences
+exception.npsZone.shapeName=Shape Name Should be Filed in the Preferences
+exception.npsZone.zoneLabel=City Attribute Should be Filed in the Preferences
+exception.npsZone.areaAttribute=Area Attribute Should be Filed in the Preferences
+exception.npsZone.layer.detect=Could not detect {0} in Layer {1}
+exception.npsZone.notFound=Could not find {0}  {1}  in NEP"
+exception.site.shouldbe.selected= should be selected
+ucmdb.exception.dot1QVLan.exist=Dot1QVlan cannot be null
+ucmdb.exception.dot1QVLan.serviceType=Service Type is required
+ucmdb.exception.dot1QVLan.customerVlan =Customer VLAN is required
+ucmdb.exception.dot1QVLan.customer=Customer is required
+ucmdb.exception.dot1QVLan.bandwidth=Bandwidth is required
+ucmdb.exception.dot1QVLan.vlanStatus = VLAN Status is required
+ucmdb.exception.dot1QVLan.vlanCreatedDate = VLAN Create Date is required
+ucmdb.exception.dot1QVLan.doesnotexist={0} does not exist any more
+ucmdb.view.edit.invDot1QVlan.edit=Edit Dot1Q VLAN
+ucmdb.view.edit.invDot1QVlan.new=New DotQ VLAN
+ucmdb.view.save.error.message=Error while saving : 
+ucmdb.view.delete-item=Are you sure you want to delete this item ? This action cannot be undone.
+ucmdb.view.delete-item-confirm=Delete
+ucmdb.ucmdb.deleting.compeleted.successfully=Deleting completed successfully
+ucmdb.ucmdb.delete-valid-routing-table=Delete this Routing
+ucmdb.ucmdb.delete-vrf-routing-table=Delete this VRF
+ucmdb.view.delete-item-cancel=Cancel
+ucmdb.view.edit-item=Edit element
+ucmdb.exception.dhcpip.exist=DHCP IP cannot be null
+ucmdb.exception.dhcpip.invalid={0} is invalid
+ucmdb.exception.dhcpip.duplicate={0} already exists
+ucmdb.exception.dhcpip.maxsize={0} exceeds the maximum allowed size of {1} characters
+ucmdb.exception.publicIpPrefix.exist=Public IP Prefix cannot be null
+ucmdb.exception.publicIpPrefix.missing.mandator=Missing mandatory field {0}
+ucmdb.exception.publicIpPrefix.duplicate={0} already exists
+ucmdb.exception.ill.exist=Ill cannot be null
+ucmdb.exception.ill.missing.mandator=Missing mandatory field {0}
+ucmdb.exception.ill.duplicate={0} already exists
+ucmdb.exception.adsl.exist=ADSL cannot be null
+ucmdb.exception.adsl.duplicate={0} already exists
+ucmdb.exception.ngooss.invalid=invalid {0}
+ucmdb.exception.ngooss.servicevlan.warning=Service VLAN Should be between 0 - 4049
+ucmdb.exception.ngooss.innervlan.warning=Inner VLAN Should be between 0 - 4049
+ucmdb.exception.ngooss.missing.input=Ill cannot be null
+ucmdb.exception.ngooss.missing.mandatory=Missing mandatory field {0}
+ucmdb.exception.ipaddress.wrongFormat=[IP address {0}] wrong format
+ucmdb.exception.couldnt.beused=127.0.0.1 couldn''t be used
+ucmdb.exception.subnetMask.wrongFormat=[Subnet Mask address {0}] wrong format
+ucmdb.exception.subnetmask.available=[Subnet Mask] 0 @ available
+ucmdb.exception.lowest.subnetmask=Lowest subnet mask is 255.0.0.0
+ucmdb.exception.IPData.missing.mandatory=Missing mandatory field {0}
+ucmdb.exception.IPDataV6.NotNull=IP address must be not null.
+ucmdb.exception.IPDataV6.prefix.NotNull=Prefix must be not null.
+ucmdb.exception.IPDataV6.exist=IP Address V6 cannot be null
+ucmdb.exception.ipaddress.wrongFormat=IP address {0} wrong format.
+ucmdb.exception.IPDataV6.prefix.wrongentry=Prefix wrong entry.
+ucmdb.exception.IPDataV6.gateway.wrongFormat=Gateway IP has wrong format {0}
+ucmdb.exception.linkLocalAddress.wrongFormat=Link local address wrong entry.
+ucmdb.exception.IPDataV6.exist=IP Range cannot be null.
+ucmdb.exception.IPRange.Requester.NotNull=Requester cannot be empty.
+ucmdb.exception.IPRange.AssignedBy.NotNull=AssignedBy cannot be empty.
+ucmdb.exception.IPRange.cantbeequal=From IP and To IP cannot be equal.
+ucmdb.exception.IPRange.wrongRangeFromGreaterTo=Wrong Range (FromAddress Greater than ToAddress)
+ucmdb.exception.IPRange.wrongRamgeOnlyOneAddress=Wrong Range (Range should contain more than one address)
+ucmdb.exception.IPRange.wrongRangeMatchMask=Wrong Range (FromAdress or ToAddress not match mask)
+ucmdb.exception.IPRange.UIField.validation='To' IP must be greater than 'From' IP
+ucmdb.exception.IPRange.InvalidIP=Invalid IP address
+ucmdb.exception.IPRange.InvalidMask=Invalid Mask
+ucmdb.exception.IPRange.EmptyFromIP=From IP is empty
+ucmdb.exception.IPRange.EmptyToIP=To IP is empty
+ucmdb.exception.IPRange.EmptyMask=Mask is empty
+ucmdb.error.handler.site.managerNotFound=Site manager '{0}' not found
+ucmdb.error.handler.site.priorityNotFound=Site priority '{0}' not found
+ucmdb.error.handler.site.categoryNotFound=Site category '{0}' not found
+ucmdb.error.handler.site.statusNotFound=Site status '{0}' not found
+ucmdb.error.handler.site.invalidDate.onAir=Invalid On Air date format: {0}
+ucmdb.error.handler.site.invalidDate.provisioned=Invalid Provisioned date format: {0}
+
+
+ucmdb.exception.admType.undefined.adm=Adm Type: {0} is undefined for Adm: {1}.
+
+ucmdb.exception.name.exist=Name must be unique!
+ucmdb.exception.name.max.length=name should be less than 100 characters
+ucmdb.exception.name.validator=Name must not be empty
+ucmdb.exception.mtaType.undefined.mta=MTA Type: {0} is undefined for MTA : {1}.
+ucmdb.exception.edit.node.transmissionLinkAlreadyConnected=You Can not change the elements type as transmission links are already connected to it.
+ucmdb.exception.mduType.undefined.mdu=MDU Type: {0} is undefined for MDU : {1}.
+ucmdb.exception.object.does.not.exist=Object does not exist anymore
+ucmdb.exception.foCable.installdate.less.characters=FO Cable install date should be less than 100 characters.
+ucmdb.exception.foCable.operator.less.characters=FO Cable operator should be less than 100 characters.
+ucmdb.exception.foCable.type.connected=Fo Cable Connected.
+ucmdb.exception.ospPathway.samename.exist=OSP Pathway with the same name exists.
+ucmdb.exception.ospPathway.missing.data=OSP Pathway {0} missing data....\n
+ucmdb.exception.node.fillNameAndId=Name and ID should be filled
+ucmdb.exception.ospPathway.name.less.characters=Osp Pathway Name should be less than 100 characters
+ucmdb.exception.buffer.tube.name.less.characters=FO Buffer Tube Name should be less than 100 characters.
+ucmdb.exception.strand.name.less.characters=FO Strand Name should be less than 100 characters.
+ucmdb.exception.site.notFound=Site not found
+ucmd.exception.existing.node.not.found=Object does not exist anymore
+ucmdb.exception.dwd.load.xml.sourcefile=xml file does not exist.
+ucmdb.npt.conf.load.configuration=error load
+ucmdb.exception.foCable.missing.data=Fo Cable {0} missing data....
+ucmdb.exception.node.fillNameAndId=Name and ID should be filled
+ucmdb.exception.foCable.samename.exist=Fo Cable with the same name exists.
+ucmdb.exception.foCable.name.less.characters=Fo Cable Name should be less than 100 characters.
+ucmdb.exception.copperCable.missing.data=Copper Cable {0} missing data....\n
+ucmdb.exception.copperCable.samename.exist=Copper Cable with the same name exists.
+ucmdb.exception.copperCable.name.less.characters=Copper Cable Name should be less than 100 characters.
+ucmdb.exception.coaxCable.name.less.characters=Coax Cable Name should be less than 100 characters.
+ucmdb.exception.coaxCable.samename.exist=Coax Cable with the same name exists.
+ucmdb.exception.coaxCable.missing.data=Coax Cable {0} missing data....\n
+ucmdb.exception.CopperCable.maxdistanceexceeded=Copper Cable Max Distance Exceeded 
+ucmdb.exception.CoaxCable.maxdistanceexceeded=Coax Cable Max Distance Exceeded 
+ucmdb.view.customer.add-buttom=New Customer
+ucmdb.view.new.network.service.provisioning.add-buttom=New Network Service Provisioning
+ucmdb.view.new.network.service.provisioning.generate-wo=Generate Wo
+ucmdb.view.service.provisioning.generate-wo-success=Generate Wo Success
+ucmdb.view.service.provisioning.edit=Edit Network Service Provisioning
+ucmdb.view.service.provisioning.new=Add Network Service Provisioning
+ucmdb.view.service-profile.add-buttom=New Service Profile
+ucmdb.view.edit.service-profile.edit=Edit Fixed Line Service
+ucmdb.view.edit.service-profile.new=Add Fixed Line Service
+exception.customer.email.format=You must respect the correct email format.
+exception.customer.phone.format=Invalid phone number. Must start with '+' or contain only digits.
+ucmdb.view.bts.add-buttom=New Bts
+exception.element.does.not.exist=Element does not exist
+ucmdb.exception.cannot.delete.2grac.gsm.cell=An item cannot be deleted if it contains a GSM Cell list.
+ucmdb.exception.cannot.delete.3grac.gsm.cell=An item cannot be deleted if it contains a ThreeG Cell list.
+ucmdb.exception.cannot.delete.3grac.service.area=An item cannot be deleted if it contains a Service Area list.
+ucmdb.exception.cannot.delete.3grac.registration.area=An item cannot be deleted if it contains a Registration Area list.
+ucmdb.exception.existing.element.not.found=Existing {0} is not found
+exception.site.cannot.converted.holds.nodes=\n Site cannot be converted to {0} because it holds {1} node(s)\!
+ucmdb.exception.name.less.characters=Name should be less than 100 characters.
+ucmdb.exception.id.less.characters=Id should be less than 100 characters.
+ucmdb.exception.site.notFound=Site not found
+exception.site.missing.data=site data is missing:
+exception.node.fillNameAndId=fill name and id
+error.handler.site.alreadyExist=site already exist
+exception.site.name.less.characters=site name is too long
+exception.site.id.less.characters=site object id is too long
+exception.site.osp=An OSP Pathways is related to this site
+exception.site.delete.sub.element=It's not allowed to delete the site {0} , it has sub-elements .
+ucmdb.exception.logical.config.fields={0} must be greater than or equal to 0.
+exception.node.id.not.found={0} Id is null.
+ucmdb.validation.dimensioning.higher_or_equal_zero={0} must be greater than or equal to 0.
+ucmdb.exception.sgsn.missing.data=SGSN\: {0}  donn\u00E9es manquantes...\n
+ucmdb.exception.sgsn.same.nameOrId=GGSN with the same object id or name exists.
+ucmdb.exception.sgsn.name.less.characters=Sgsn Name should be less than 100 characters.
+ucmdb.exception.sgsn.id.less.characters=Sgsn Id should be less than 100 characters.
+ucmdb.exception.sgw.id.less.characters=Sgw Id should be less than 100 characters.
+ucmdb.exception.sgw.name.less.characters=Sgw Name should be less than 100 characters.
+ucmdb.exception.sgw.same.nameOrId=Sgw with the same object id or name exists.
+ucmdb.exception.sgw.missing.data=Sgw\: {0}  donn\u00E9es manquantes...\n
+
+ucmdb.exception.mfs.missing.data=MFS\: {0}  donn\u00E9es manquantes...\n
+ucmdb.exception.mfs.same.nameOrId=Mfs with the same object id or name exists.
+ucmdb.exception.mfs.name.less.characters=Mfs Name should be less than 100 characters.
+ucmdb.exception.mfs.id.less.characters=Mfs Id should be less than 100 characters.
+
+ucmdb.exception.mss.missing.data=Mss\: {0}  donn\u00E9es manquantes...\n
+ucmdb.exception.mss.same.nameOrId=Mss with the same object id or name exists.
+ucmdb.exception.mss.name.less.characters=Mss Name should be less than 100 characters.
+ucmdb.exception.mss.id.less.characters=Mss Id should be less than 100 characters.
+
+ucmdb.exception.nodeb.missing.data=NodeB\: {0}  donn\u00E9es manquantes...\n
+ucmdb.exception.nodeb.same.nameOrId=NodeB with the same object id or name exists.
+ucmdb.exception.nodeb.name.less.characters=NodeB Name should be less than 100 characters.
+ucmdb.exception.nodeb.id.less.characters=NodeB Id should be less than 100 characters.
+
+ucmdb.exception.ggsn.missing.data=GGSN\: {0}  donn\u00E9es manquantes...\n
+ucmdb.exception.ggsn.same.nameOrId=GGSN with the same object id or name exists.
+ucmdb.exception.ggsn.name.less.characters=Sgsn Name should be less than 100 characters.
+ucmdb.exception.ggsn.id.less.characters=Sgsn Id should be less than 100 characters.
+
+exception.ethernetSwitchType.undefined.ethernetSwitch=Ethernet Switch Type is Undefined.
+ucmdb.exception.ipclkType.undefined.ipclk=Ipclk Type is Undefined.
+ucmdb.exception.trauType.undefined.trau=Trau Type is undefined
+ucmdb.exception.node.notFound=Element not found
+ucmdb.exception.dxxType.undefined.dxx=Dxx Type is undefined
+ucmdb.exception.iduType.undefined.idu=Idu Type is undefined
+exception.idu.neid.unsupported=IDU cannot support NE ID field
+exception.xpic.ability.could.not.be.removed.xpic.configuration.exists=Could not remove xpic ability for node {0}, it has configured xpic boards.
+ucmdb.exception.mfsType.undefined.mfs=Mfs Type: {0} is undefined for Mfs: {1}.
+ucmdb.exception.xdslBoxType.undefined.xdslBox=Xdsl Box Type: {0} is undefined for Xdsl Box: {1}.
+ucmdb.exception.cannot.delete.tac.lte.cell=An item cannot be deleted if it contains a Lte Cell list.
+ucmdb.exception.cannot.delete.zone.point=An item cannot be deleted if it contains a Zone Point list.
+exception.ran.interface.same.name=Interface ({0}) with the same name, type, technology, source or destination exists.\n
+exception.no.type.defined.interface=No type is defined for Interface:{0}
+exception.ran.interface.undefined.type=Type: {0} is undefined for Interface : {1}.
+exception.ran.interface.undefined.source=Source is undefined for Interface : {0}.
+exception.no.technology.defined.interface=No technology is defined for Interface:{0}
+exception.ran.interface.undefined.technology=Technology: {0} is undefined for Interface : {1}.
+exception.ran.interface.name.less.characters=Interface Name should be less than 100 characters.
+ucmdb.exception.node.fillSignalingProtocol=Signaling Protocol should be filled
+ucmdb.exception.node.fillCEID=CE ID should be filled
+ucmdb.exception.node.fillRange=Range should be filled
+ucmdb.exception.node.fillDefaultOffset=Default Offset should be filled
+ucmdb.exception.node.fillVsiId=VSI should be filled
+ucmdb.exception.node.fillPeerIpAddress=Peer IP Address should be filled
+ucmdb.exception.node.fillColor=Color attribute in Diffserv-mode should be filled
+ucmdb.exception.node.fillCos=Cos attribute in Diffserv-mode should be filled
+ucmdb.exception.vpn.rtExportfield.wrongFormat=RT Export should be a string of 2 numbers separated by '':''.
+ucmdb.exception.deleteIpInterfaceProtocolByVpn.vpnId.notNull =VPN Id must be not null.
+ucmdb.exception.vpn.notFound=Vpn not found!
+ucmdb.exception.vpn.rdfield.less.characters=RD field should be less than 50 characters.
+ucmdb.exception.vpn.rdfield.wrongFormat=RD field should be a string of 2 numbers separated by '':''.
+ucmdb.exception.vpn.rtImportfield.less.characters=RT Import should be less than 4000 characters.
+ucmdb.exception.vpn.rtImportfield.wrongFormat=RT Import should be a string of 2 numbers separated by '':''.
+ucmdb.exception.vpn.rtExportfield.less.characters=RT Export field should be less than 4000 characters.
+ucmdb.exception.router.couldNotBe.removed.vrf.isUsed=Router {0} could not be removed from VPN it has VRF {1} configured on interface {2}
+ucmdb.exception.vpn.idInput.empty=Vpn id input is empty!
+ucmdb.exception.object.notFound=Object not found!
+ucmdb.exception.destination.node.notFound=Destination node not found
+ucmdb.exception.subnetmask.wrongentry=[Subnet Mask] wrong entry.
+ucmdb.exception.ipData.validrange=Valid range:{0}-{1}
+ucmdb.exception.passive.node.name.required=Passive Node name shall not be empty!
+ucmdb.exception.passive.node.name.exist=Passive Node name {0} already used!
+ucmdb.exception.passive.node.category.exist=Passive Node shall have a valide category!
+ucmdb.exception.passive.node.site.exist=Passive Node shall have a valide site
+ucmdb.exception.passive.node.catalog.exist=Passive Node shall have a valide catalog 
+ucmdb.exception.passive.node.status.exist=Passive Node shall have a valide status
+ucmdb.exception.passive.catalog.name.exist=Passive Catalog name {0} already used!
+
+
+ucmdb.networkservice.request.requestfrom=Request From
+ucmdb.networkservice.request.refno=Ref No
+ucmdb.networkservice.request.requestdate=Request Date
+ucmdb.networkservice.request.letterReg=Letter Reg No
+ucmdb.networkservice.request.subject=Subject
+ucmdb.networkservice.request.wostatus=WO Status
+ucmdb.networkservice.request.createdby=Created By
+ucmdb.networkservice.request.createdate=Creation Date
+ucmdb.networkservice.request.modifiedby=Last Modified By
+ucmdb.networkservice.request.modifydate=Modification Date
+ucmdb.networkservice.details.servicetype=Service Type
+ucmdb.networkservice.details.backtobackconn=Back-to-Back Connection
+ucmdb.networkservice.details.serviceaccountno=Service Account No
+ucmdb.networkservice.details.externalcircuitid=External Circuit ID
+ucmdb.networkservice.details.externalbearerid= External Bearer ID
+ucmdb.networkservice.details.remark=Remark
+ucmdb.networkservice.details.customername=Customer Name
+ucmdb.networkservice.details.bandwidth=Bandwidth
+ucmdb.networkservice.details.sitename=Site Name
+ucmdb.networkservice.details.sitecomment=Site Comment
+
+ucmdb.networkservice.request.details.title=Request Details
+ucmdb.networkservice.service.details.title=Service Details
+ucmdb.networkservice.service.trafficplan.title=Connection Details
+ucmdb.networkservice.generateWo.msg=IF THIS CCT IS NOT USED WITHIN THREE WEEKS FROM CREATION DATE, IT WILL BE CANCELLED
+ucmdb.networkservice.provisioning.title=Network Service Provisioning
+ucmdb.commisionningReport.bom.title=BoM
+ucmdb.commisionningReport.customerservice.title=Customer Service
+ucmdb.commisionningReport.report.topology.title=Topology
+ucmdb.commisionningReport.report.metInfo.title=Meta Information
+ucmdb.view.trLink.physical.cable=This transmission link is mapped to physical  cable
+ucmdb.view.following.node.use=Les noeuds suivants utilisent {0}\:\n
+ucmdb.view.following.lambda.use=Les lambdas suivants utilisent {0}\:\n
+ucmdb.view.clock.assigned=clock assigned\n
+ucmdb.transmissionLink.site.not.found=Site\: {0} not found for Transmission Link\: {1}.
+ucmdb.transmissionLink.id.less200.characters=Transmission Link ID should be less than 200 characters.
+ucmdb.transmissionLink.linkName.isNull=Transmission link name is null
+ucmdb.transmissionLink.name.less400.characters=Transmission Link Name should be less than 400 characters.
+ucmdb.transmissionLink.interfaces.notspecified=Transmission Link interfaces are not specified.
+ucmdb.transmissionLink.boards.configMismatching=Transmission Link boards and configuration are mismatching.
+ucmdb.transmissionLink.interfaces.notcompatible=Transmission Link interfaces are not compatible For transmission link:{0} node 1: {1}, node 2: {2}
+ucmdb.transmissionLink.routes.will.be.deleted=Routes on transmission link will be deleted.ucmdb.internalLink.id.less200.characters
+ucmdb.internalLink.id.less200.characters=Internal Link ID should be less than 200 characters.
+ucmdb.transmissionLink.same.nameOrId=Transmission Link ({0}) with the same object id  exists.\n
+ucmdb.transmissionLink.shouldhave.2sites=Transmission Link ({0}) should have two sites.\n
+ucmdb.transmissionLink.fromsite.notExists=Transmission Link site from ({0}) not exists.\n
+ucmdb.transmissionLink.tosite.notExists=Transmission Link site to ({0}) not exists.\n
+ucmdb.transmissionLink.site1site2.identical=Transmission Link site 1 and site 2 are identical.\n
+ucmdb.internalLink.same.nameOrId=Internal Link ({0}) with the same object id  exists.\n
+ucmdb.transmissionLink.site.not.found=Site\: {0} not found for Transmission Link\: {1}.
+ucmdb.transmissionLink.interfaces.samenode=Transmission Link could not exist on the same node For transmission link\:{0} node 1\: {1}, node 2\: {2}
+ucmdb.transmissionLink.interfaces.noneInternalLinkType=Transmission Link type {0} is not compatible as internal link between node 1\: {1} port {2}, node 2\: {3} port {4}.
+ucmdb.transmissionLink.frequencyGrid.type = frequency Grid and transmission link type are mismatched!
+ucmdb.transmissionLink.frequencyGrid.lambda = the frequency Grid cannot be changed, some lambdas on link will be lost!
+ucmdb.transmissionLink.UsableLambda.lambda = the Usable lambda cannot be changed, some lambdas on link will be lost!
+ucmdb.transmissionLink.error=for transmission link\: {0}
+ucmdb.transmissionLink.linkType=Link {0} : Link type not found:  {1}
+ucmdb.transmissionLink.notAllowed.type=It's not allowed to change the type of E1 cable.
+ucmdb.transmissionLink.permission.type=It's not allowed to change the type of Transmission Link.
+ucmdb.transmissionLink.node1.empty=Node1 not specified!
+ucmdb.transmissionLink.node2.empty=Node2 not specified
+ucmdb.transmissionLink.metric.number=Metric should be a number
+ucmdb.transmissionLink.equipment=The TransmissionLinkType doesn't have a corresponding Microwave equipment!
+ucmdb.transmissionLink.selectLinkProperties=Please choose a Link Property
+ucmdb.transmissionLink.node1AndNode2ShouldBeDifferent=Node 1 and Node 2 should be different
+ucmdb.transmissionLink.xpicBoardsShouldBeUsedOnTwoNodes=Could not create link with one XPIC board, XPIC boards should be used on the two nodes.
+ucmdb.transmissionLink.multimode="It's not allowed to create a trlink between monomode and multimode interfaces.
+ucmdb.transmissionLink.interfaces.mode = The SFP mode for the two interfaces are not compatible. Do you want to Continue?
+ucmdb.transmissionLink.capacityparameter.paramMustBeGreaterorEqual= Capacity parameter should be a real greater or equal to 0
+ucmdb.transmissionLink.port.homogeneity=Port Homogeneity
+ucmdb.ddf.piece.name.less200.characters=DDF piece Name should be less than 200 characters.
+ucmdb.node.fillNameAndId=Name and ID should be filled
+ucmdb.internalLink.same.nameOrId=Internal Link ({0}) with the same object id  exists.\n
+ucmdb.site.missing=site Missing
+ucmdb.transmissionLink.pathMw.configuration.error1=Error: Trlink {0} could not be saved with 1+1 configuration: PathMw associated has 1+0 configuration
+ucmdb.transmissionLink.pathMw.configuration.error2=Error: Trlink {0} could not be saved with 1+0 configuration: PathMw associated has 1+1 configuration
+ucmdb.transmissionLink.xpicLink.board="Could not build link: {0} :Board for the selected Node: {1} :is not found
+ucmdb.transmissionLink.board.site=Could not build link: {0} : could not use XPIC board on one side for Board {1}
+ucmdb.name.max.length=name should be less than 100 characters
+ucmdb.name.validator=Name must not be empty
+ucmdb.object.id.max.length=Object Id should be less than 100 characters
+ucmdb.object.id.validator=Object Id must not be empty
+ucmdb.exception.dwdmException.ospPathway.notFound=OSP Pathway: {0} not found.
+ucmdb.exception.dwdmException.foCablesaving.global= Error Saving Fo Cable {0}
+ucmdb.exception.dwdmException.ospPathway.notConnected=FO Cable: {0} OSP Pathways are not connected.
+ucmdb.exception.dwdmException.foCable.missingName= FO Cable name is Empty
+ucmdb.exception.dwdmException.foCable.missingType= FO Cable {0} type is Empty
+ucmdb.exception.dwdmException.foCable.missingPathways=Missing data for FO Cable: {0}, cannot find OSP Pathways
+ucmdb.exception.dwdmException.foCable.typeNotFound=FO Cable: {0} type: {1} not found
+ucmdb.exception.xdsl_splitter.shouldhave.site=Site: {0} not found for xDSL Splitter: {1}.
+ucmdb.exception.type.undefined.xdsl_splitter=xDSL Splitter type: {0} is undefined for xDSL Splitter: {1}.
+ucmdb.exception.xdsl_box.shouldhave.site=Site: {0} not found for xDSL Box: {1}.
+ucmdb.exception.type.undefined.xdsl_box=xDSL Box type: {0} is undefined for xDSL Box: {1}.
+ucmdb.exception.xdsl_box.same.nameOrId=xDSL Box with the same object id {0} or name {1} exists.
+ucmdb.error.handler.xdsl_box.successfullyAdded=xDSL Box {0} has been added successfully.
+ucmdb.error.handler.xdsl_splitter.successfullyAdded=xDSL Splitter {0} has been added successfully.
+ucmdb.clientCsvHandler.missingData=Missing data at line 
+ucmdb.clientCsvHandler.noColumnAffected=No column is affected for the parameter 
+ucmdb.clientCsvHandler.alreadyExists= already exists!
+ucmdb.exception.dwdmException.coaxCable.typeNotFound=Coax Cable: {0} type: {1} not found
+
+ucmdb.opticalsplitter.import.missing_mandatory_attribute=Missing mandatory attribute {0} for {1}
+ucmdb.exchange.mandatory=Missing Exchange code for {0} {1}
+ucmdb.opticalsplitter.import.exchange.notexisting=Exchange {0} not found for {1}
+ucmdb.opticalsplitter.import.parentName.missing=Parent Name is missing for {0}
+ucmdb.opticalsplitter.import.parentType.missing=Parent Type is missing for {0}
+ucmdb.opticalsplitter.import.parenttype.notmatching={0} is not matching with possible parent types (Exchange,ODF or AP) for {1}
+ucmdb.opticalsplitter.import.missing.parent={0} parent {1} not found for {2}
+ucmdb.handler.couldnotFound.site=Could not find site: {0} for {1} {2}
+ucmdb.type.empty=Missing type: for {0} {1}
+ucmdb.type.not_found=Type {0} for {1} not found
+ucmdb.node.fillNameAndId=Name and ID should be filled
+ucmdb.opticalSplitter.name.less.characters=Optical Splitter Name should be less than 100 characters.
+ucmdb.opticalSplitter.id.less.characters=Optical Splitter Id should be less than 100 characters.
+ucmdb.csv.attribute.bts.id=BTS ID
+ucmdb.csv.attribute.bts.type=BTS Type
+ucmdb.csv.attribute.bts.name=BTS Name
+ucmdb.csv.attribute.osp-pathway.from.site=From Site
+ucmdb.csv.attribute.osp-pathway.to.site=To Site
+ucmdb.csv.attribute.osp-pathway=OSP Pathway
+ucmdb.csv.attribute.osp-pathway.coordinate=Coordinate
+ucmdb.csv.attribute.osp-pathway.fo.cable=FO Cable
+ucmdb.csv.attribute.osp-pathway.fo.cable.type=FO Cable type
+ucmdb.csv.attribute.osp-pathways=OSP Pathways
+ucmdb.csv.attribute.coax.cable=Coax Cable
+ucmdb.csv.attribute.xdsl.box.id=XDSL Box ID
+ucmdb.csv.attribute.xdsl.box.name=XDSL Box Name
+ucmdb.csv.attribute.xdsl.box.type=XDSL Box Type
+ucmdb.csv.attribute.xdsl.splitter.id=XDSL Splitter ID
+ucmdb.csv.attribute.xdsl.splitter.name=XDSL Splitter Name
+ucmdb.csv.attribute.xdsl.splitter.type=XDSL Splitter Type
+ucmdb.csv.attribute.id=ID
+ucmdb.csv.attribute.name=Name
+ucmdb.csv.attribute.fiber.distriution.frame.parent=Parent
+ucmdb.csv.attribute.fiber.distriution.frame.parent.name=Parent Name
+ucmdb.csv.attribute.fiber.distriution.frame.parent.type=Parent Type
+ucmdb.csv.attribute.fiber.distriution.frame.changedBy=changed By
+ucmdb.csv.attribute.fiber.distriution.frame.work.area=Work Area
+ucmdb.csv.attribute.fiber.distriution.frame.work=Work
+ucmdb.csv.attribute.fiber.distriution.frame.work.by=Work By
+ucmdb.csv.attribute.fiber.code=Code
+ucmdb.csv.attribute.fiber.code2=Code 2
+ucmdb.csv.attribute.exchange=Exchange
+ucmdb.csv.attribute.copper.cable=Copper Cable
+ucmdb.csv.attribute.mdu.id=MDU ID
+ucmdb.csv.attribute.mdu.name=MDU Name
+ucmdb.csv.attribute.mdu.type=MDU Type
+ucmdb.csv.attribute.type=Type
+ucmdb.csv.attribute.site.id=Site ID
+ucmdb.exception.type.null.mdu.type=The Mdu Type {0}: is not exist.
+ucmdb.exception.type.null.site=The Site with Object Id {0}: is not exist.
+general.exception.error.invalid.mdf.type=invalid Mdf Type{0}
+exception.exchange.notFound=Exchange is not found {0} for {1} {2}
+exception.ne.same.nameOrId={0} with the same object id {1} or name {2} exists.
+exception.ne.shouldhave.site=Site: {0} not found for {1}: {2}.
+
+ucmdb.ont.shouldhave.site=Site: {0} not found for ONT: {1}.
+ucmdb.ont.should.have.name=ONT Box {0} should have name.
+ucmdb.ont.same.nameOrId=xDSL Box with the same object id {0} or name {1} exists.
+ucmdb.ont.shouldhave.type=ONT: {0} should have valid type.
+ucmdb.ont.import.error= ONT Import error: {0}
+ucmdb.ont.shouldhave.id = "ONT ID missing"
+
+ucmdb.exception.dwdmException.site1 = Missing data for Dwdm link: {0}, cannot find Site1: {1}
+ucmdb.exception.dwdmException.site2 = Missing data for Dwdm link: {0}, cannot find Site2: {1}
+ucmdb.exception.dwdmException.site.notexist = Site : {0} Does not exist
+ucmdb.exception.dwdmException.type.empty= Missing data for Dwdm link: {0}, type is empty.
+exception.dwdmException.type.notFound= Missing data for Dwdm link: {0}, type is not found: {1}.
+ucmdb.exception.dwdmException.wrong.coordinate=Wrong intermediate Sites coordinate for Osp pathway : {0}
+ucmdb.exception.dwdmException.foCableTyoe.doesNotExist=FO Cable Type : {0} does Not Exist
+ucmdb.exception.dwdmException.savingFocable=Error while saving
+
+ucmdb.exception.multiTechnologyAccess.shouldhave.site=Multi Technology Access should have a site.
+ucmdb.exception.multiTechnologyAccess.importerror= Multi Technology Access import error: {0}
+ucmdb.error.handler.multiTechnologyAccess.alrt= error id: {0} name: {1}
+ucmdb.exception.multiTechnologyAccess.missing.data=Multi Technology Access\: {0} missing data...\n
+ucmdb.exception.node.fillNameAndId=Name and ID should be filled
+ucmdb.exception.multiTechnologyAccess.same.nameOrId=Multi Technology Access with the same object id or name exists.
+ucmdb.exception.multiTechnologyAccess.name.less.characters=Multi Technology Access Name should be less than 100 characters.
+ucmdb.exception.multiTechnologyAccess.id.less.characters=Multi Technology Access Id should be less than 100 characters.
+
+ucmdb.exception.error.while.parsing.line=Error while parsing line: 
+ucmdb.exception.fiber.distribution.frame=Fiber Distribution Frame
+ucmdb.exception.error.fiber.distribution.frame.type.category=The type category of Fiber Distribution Frame is allowed to have parent, at Line {0}
+ucmdb.exception.error.parent.is.not.odf=Parent: {0} is not of type ODF, at Line {1}
+ucmdb.exception.error.invalid.odf=Invalid ODF parent: {0}, at Line {1}
+ucmdb.exception.error.invalid.optical.splitter=Invalid OpticalSplitter parent: {0}, at Line {1}
+ucmdb.exception.error.invalid.exchange.parent=Invalid Exchange Parent Site: {0}, at Line {1}
+ucmdb.exception.error.invalid.parent.type=Invalid Parent type: {0}, at Line {1}
+ucmdb.exception.parent.should.be.filled=Parent should be filled for {0}: {1}.
+ucmdb.exception.error.invalid.odf.type=Invalid ODF type: {0}, at Line {1}
+ucmdb.exception.item.already.exist=The item {0} is already exist
+ucmdb.exception.coax.cable.missing.name=Coax Cable Missing Name
+ucmdb.exception.missing.coax.cable.type=Missing Coax Cable Type {0}
+ucmdb.exception.missing.coax.cable.type.for.cable=Missing Coax Cable Type {0} for cable {1}
+ucmdb.exception.missing.osp.pathway.coax.cable=Missing OSP Pathways for Coax Cable {0}
+ucmdb.exception.coax.cable.type.not.found=Coax Cable Type Not Found {0}
+ucmdb.exception.copper.cable.missing.name=Copper Cable Missing Name
+ucmdb.exception.missing.copper.cable.type=Missing Copper Cable Type {0}
+ucmdb.exception.missing.copper.cable.type.for.cable=Missing Copper Cable Type {0} for cable {1}
+ucmdb.exception.missing.osp.pathway.copper.cable=Missing OSP Pathways for Copper Cable {0}
+ucmdb.exception.copper.cable.type.not.found=Copper Cable Type Not Found {0}
+ucmdb.exception.ont.missing.id=ONT ID missing at line : 
+ucmdb.exception.copper.distribution.frame=Copper Distribution Frame
+ucmdb.exception.unknown.parent.type=Unknown parent type 
+ucmdb.exception.parent.not.found=Parent not found 
+ucmdb.exception.parent.should.be.filled.for.dp=Parent should be filled for DP: 
+ucmdb.exception.invalid.parent.for.dp=Invalid Parent for DP: 
+
+ucmdb.exception.mdu.error = MDU import error: {0}
+ucmdb.exception.dwdmException.foCable.missingName=Missing MDF Object Id for MDF Cabinet {0}
+
+ucmdb.exception.mdfCabinetException.mdf.notfound=MDF {0} not found for MDF cabinet {1}
+ucmdb.exception.mdfCabinetException.name.missing=Missing Cabinet Name
+ucmdb.exception.mdfCabinetException.rowsize.missing=Missing Cabinet Rows Size for Cabinet: {0} /MDF: {1}
+ucmdb.exception.mdfCabinetException.rowsize.wrongformat=Wrong Cabinet Rows Size format for Cabinet: {0} /MDF: {1} 
+ucmdb.exception.mdfCabinetException.columssize.missing=Missing Cabinet Columns Size for Cabinet: {0} /MDF: {1}
+ucmdb.exception.mdfCabinetException.columnssize.wrongformat=Wrong Cabinet Columns Size format for Cabinet: {0} /MDF: {1} 
+ucmdb.exception.mdfCabinetException.rowstarting.wrongformat=Wrong Cabinet Row Starting format for Cabinet: {0} /MDF: {1} 
+ucmdb.exception.mdfCabinetException.columnstarting.wrongformat=Wrong Cabinet Column Starting format for Cabinet: {0} /MDF: {1} 
+ucmdb.exception.mdfCabinetException.importerror=Cabinet: " {0} /MDF: {1}: {2}
+
+
+ucmdb.exception.mdfMagazine.name.missing=Missing Magazine Name
+ucmdb.exception.mdfMagazine.mdfid.missing=Missing Copper Distribution Frame Id
+ucmdb.exception.mdfMagazine.mdf.notFound=Missing MDF for magazine: {0}
+ucmdb.exception.mdfMagazine.magazinetype.missing=Missing Magazine Type for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.magazinetype.undefined=Undefined Magazine Type for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.interfacetype.undefined=Unknown Interface Type  for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.startrow.missing=Missing Start Row Index for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.startcolumn.missing=Missing Start Column Index for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.startrow.wrongformat=Wrong format for Start Row Index for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.startcolumn.wrongformat=Wrong format for Start column Index for magazine: {0}  for MDF {1}
+
+ucmdb.exception.mdfMagazine.rowssize.missing=Missing Rows Size for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.columnssize.missing=Missing Columns Size for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.rowssize.wrongformat=Wrong format for Rows Size for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.columnssize.wrongformat=Wrong format for Columns Size for magazine: {0}  for MDF {1}
+
+ucmdb.exception.mdfMagazine.cabinet.notfound=Cabinet not found for magazine: {0}  for MDF {1}
+ucmdb.exception.mdfMagazine.importerror= Magazine error: {0}
+ucmdb.exception.idu.site.not.found=Site\: {0} not found for Idu\: {1}.
+ucmdb.error.handler.idu.exist=The IDU : ({0}, {1}) already exists!
+ucmdb.general.exception.missing.input=Missing input Docket No for idu {0}.
+ucmdb.exception.idu.docketNo.format=Docket No should be 4 digits for idu {0}.
+ucmdb.general.exception.duplicate={0} already in use
+ucmdb.docket.no=Docket No 
+ucmdb.for.idu= for idu 
+ucmdb.error.handler.idu.successfullyAdded.withUndefinedType=IDU {0} has been added successfully with undefined type
+ucmdb.error.handler.idu.successfullyAdded=IDU {0} has been added successfully.
+ucmdb.idu.message.exception=IDU {0} / {1} : {2}.
+ucmdb.sgsn.message.exception=IDU {0} / {1} : {2}.
+
+ucmdb.csv.attribute.ne.id=NE ID
+ucmdb.csv.attribute.exchange.code=Exchange Code
+ucmdb.csv.attribute.cabinet.name=Cabinet Name
+ucmdb.csv.attribute.rows.size=Rows Size
+ucmdb.csv.attribute.column.size=Column Size
+ucmdb.csv.attribute.copper.distribution.frame.id=Copper Distribution Frame Id
+ucmdb.csv.attribute.row.start.index=Row Start Index
+ucmdb.csv.attribute.column.start.index=Column Start Index
+ucmdb.csv.attribute.magazine.name=Magazine Name
+ucmdb.csv.attribute.magazine.type=Magazine Type
+ucmdb.csv.attribute.node.interface.type=Node Interface Type
+ucmdb.csv.attribute.start.row=Start Row
+ucmdb.csv.attribute.start.column=Start Column
+ucmdb.csv.attribute.impedance=Impedance
+ucmdb.csv.attribute.subscriber=Subscriber
+ucmdb.csv.attribute.has.routing.table=Has Routing Table
+ucmdb.csv.attribute.has.static.protocol=Has Static Protocol
+ucmdb.csv.attribute.has.ospf.protocol=Has OSPF Protocol
+ucmdb.csv.attribute.has.isis.protocol=Has ISIS Protocol
+ucmdb.csv.attribute.has.xpic=Has XPIC
+ucmdb.csv.attribute.is.tunnel.node=Is TunnelNode
+ucmdb.csv.attribute.far.end.site=Far End Site
+ucmdb.csv.attribute.satelite.category=Satelite Category
+ucmdb.csv.attribute.docket.no=Docket No
+
+ucmdb.exception.type.undefined.idu=Idu Type: {0} is undefined for Idu: {1}.
+
+
+ucmdb.exception.odfcabinet.odfid.missing=Missing Fiber Distribution Frame Id for ODF Cabinet {0}
+ucmdb.exception.odfcabinet.odfid.notfound=Distribution Frame {0} not found for ODF Cabinet {1}
+ucmdb.exception.odfcabinet.name.missing=Missing Cabinet Name for ODF Cabinet {0}
+ucmdb.exception.odfcabinet.rowssize.missing=Missing Cabinet Rows Size for Cabinet: {0} /ODF: {1}
+ucmdb.exception.odfcabinet.rowssize.wrongformat=Wrong Cabinet Rows Size format for Cabinet: {0} /ODF: {1}
+ucmdb.exception.odfcabinet.columnssize.missing=Missing Cabinet Columns Size for Cabinet: {0} /ODF: {1}
+ucmdb.exception.odfcabinet.columnssize.wrongformat=Wrong Cabinet Columns Size format for Cabinet: {0} /ODF: {1}
+ucmdb.exception.odfcabinet.rowstarting.wrongformat=Wrong Cabinet Row Starting index format for Cabinet: {0} /ODF: {1}
+ucmdb.exception.odfcabinet.columnstarting.wrongformat=Wrong Cabinet Column Starting index format for Cabinet: {0} /ODF: {1}
+ucmdb.exception.odfcabinet.importerror= Odf Cabinet error: {0}
+
+ucmdb.exception.odfMagazine.name.missing=Missing Magazine Name
+ucmdb.exception.odfMagazine.odfid.missing=Missing Fiber Distribution Frame Id
+ucmdb.exception.odfMagazine.odf.notFound=Missing ODF for magazine: {0}
+ucmdb.exception.odfMagazine.magazinetype.missing=Missing Magazine Type for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.magazinetype.undefined=Undefined Magazine Type for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.interfacetype.undefined=Unknown Interface Type  for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.startrow.missing=Missing Start Row Index for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.startcolumn.missing=Missing Start Column Index for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.startrow.wrongformat=Wrong format for Start Row Index for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.startcolumn.wrongformat=Wrong format for Start column Index for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.rowssize.missing=Missing Rows Size for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.columnssize.missing=Missing Columns Size for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.rowssize.wrongformat=Wrong format for Rows Size for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.columnssize.wrongformat=Wrong format for Columns Size for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.cabinet.notfound=Cabinet not found for magazine: {0}  for ODF {1}
+ucmdb.exception.odfMagazine.importerror= Magazine error: {0}
+
+ucmdb.csv.attribute.routing.table=Has Routing Table
+ucmdb.csv.attribute.static.protocol=Has Static Protocol
+ucmdb.csv.attribute.ospf.protocol=Has OSPF Protocol
+ucmdb.csv.attribute.isis.protocol=Has ISIS Protocol
+ucmdb.csv.attribute.isTunnelNode=Is TunnelNode
+
+ucmdb.exception.adm.missing.data=ADM\: {0} missing data...\n
+ucmbd.exception.adm.same.nameOrId=ADM with the same object id or name exists.
+ucmdb.exception.adm.name.less.characters=Adm Name should be less than 100 characters.
+ucmdb.exception.adm.id.less.characters=Adm Id should be less than 100 characters.
+
+ucmdb.exception.adm.site.missing=Missing Site Id
+ucmdb.exception.adm.importerror= Adm import error: {0}
+ucmdb.error.handler.adm.exist=The Adm : ({0}, {1}) already exists!
+ucmdb.error.handler.adm.successfullyAdded.withUndefinedType=Adm {0} has been added successfully with undefined type
+
+ucmdb.exception.smartExtension.site.not.found=Site\: {0} not found for Smart Extension\: {1}.
+ucmdb.exception.smartExtension.importerror=Import Error: {0}
+ucmdb.error.handler.smartExtension.alreadyExist= Smart Extension: ({0}, {1}) already exists!
+ucmdb.exception.smartExtension.missing.data=Smart Extension\: {0} missing data...\n
+ucmdb.exception.smartExtension.same.nameOrId=Smart Extension with the same object id or name exists.
+ucmdb.exception.smartExtension.name.less.characters=Smart Extension Name should be less than 100 characters.
+ucmdb.exception.smartExtension.id.less.characters=Smart Extension Name should be less than 100 characters.
+
+ucmdb.exception.wdm.site.not.found=Site\: {0} not found for WDM\: {1}.
+ucmdb.exception.wdm.importerror=Import Error: {0}
+ucmdb.error.handler.wdm.exist=The WDM \: ({0}, {1}) already exists\!
+ucmdb.exception.wdm.missing.data=WDM\: {0} missing data...\n
+ucmdb.exception.wdm.same.nameOrId=WDM with the same object id or name exists.
+ucmdb.exception.wdm.name.less.characters=WDM Name should be less than 100 characters.
+ucmdb.exception.wdm.id.less.characters=WDM Id should be less than 100 characters
+
+ucmdb.exception.ethernetSwitch.site.not.found=Site\: {0} not found for Ethernet Switch\: {1}.
+ucmdb.exception.ethernetSwitch.importerror=Import Error: {0}
+ucmdb.error.handler.ethernetSwitch.exist=The Ethernet Switch : ({0}, {1}) already exists!
+ucmdb.exception.powerThreshold.wrongFormat=Power threshold: Wrong format
+ucmdb.exception.totalPower.wrongFormat=Total power: Wrong format
+ucmdb.exception.ethernet.switch.id.less.characters=Ethernet Switch Id should be less than 100 characters.
+ucmdb.exception.ethernet.switch.name.less.characters=Ethernet Switch Name should be less than 100 characters.
+ucmdb.exception.ethernetSwitch.same.nameOrId=EthernetSwitch with the same object id or name exists.
+ucmdb.exception.ethernetSwitch.missing.data=EthernetSwitch\: {0} missing data...\n
+
+ucmdb.exception.router.site.not.found=Site\: {0} not found for Router\: {1}.
+ucmdb.exception.router.importerror=Import Error: {0}
+ucmdb.error.handler.router.alreadyExist=The Router : ({0},{1}) already exists!
+ucmdb.exception.router.missing.data=Router\: {0} missing data...\n
+ucmdb.exception.router.same.nameOrId=Router with the same object id or name exists.
+ucmdb.exception.router.name.less.characters=Router Name should be less than 100 characters.
+ucmdb.exception.router.id.less.characters=Router Id should be less than 100 characters.
+
+
+ucmdb.exception.atmSwitch.site.not.found=Site\: {0} not found for Atm\: {1}.
+ucmdb.exception.atmSwitch.importerror=Import Error: {0}
+ucmdb.error.handler.atmSwitch.exist=The Atm Switch : ({0}, {1}) already exists!
+ucmdb.exception.atm.missing.data=ATM\: {0} missing data...\n
+ucmdb.exception.atm.same.nameOrId=ATM with the same object id or name exists.
+ucmdb.exception.atm.name.less.characters=ATM piece Name should be less than 100 characters.
+ucmdb.exception.atm.id.less.characters=ATM piece Id should be less than 100 characters.
+
+ucmdb.exception.dxx.site.not.found=Site\: {0} not found for Dxx\: {1}.
+ucmdb.exception.dxx.importerror=Import Error: {0}
+ucmdb.error.handler.dxx.exist=The Dxx : ({0}, {1}) already exists!
+ucmdb.exception.dxx.name.less.characters=Dxx Name should be less than 100 characters.
+ucmdb.exception.dxx.id.less.characters=Dxx Id should be less than 100 characters.
+ucmdb.exception.dxx.missing.data=DXX\: {0} missing data...\n
+ucmdb.exception.dxx.same.nameOrId=DXX with the same object id or name exists.
+
+ucmdb.exception.miscTraffic.site.not.found=Site\: {0} not found for Misc Traffic\: {1}.
+ucmdb.exception.miscTraffic.importerror=Import Error: {0}
+ucmdb.error.handler.miscTraffic.exist=The Misc Traffic : ({0}, {1}) already exists!
+ucmdb.exception.misc.missing.data=Misc\: {0} missing data...\n
+ucmdb.exception.misc.same.nameOrId=Misc with the same object id or name exists.
+ucmdb.exception.misc.traffic.name.less.characters=Misc Traffic Name should be less than 100 characters.
+ucmdb.exception.misc.traffic.id.less.characters=Misc Traffic Id should be less than 100 characters.
+
+ucmdb.exception.unexpectedError.redimension=Unexpected Error in Redimension
+
+window.importTributariesConfigurationFromCsvAction.transmission.link=Transmission Link
+window.importTributariesConfigurationFromCsvAction.traffic.name=Traffic Name
+window.importTributariesConfigurationFromCsvAction.tributary=Tributary
+window.importTributariesConfigurationFromCsvAction.port.type=Port Type
+
+npt.conf.zone.name=Name
+npt.conf.zone.parentName=Parent Zone Name
+npt.conf.import.zoneList.zoneType=Zone Type
+npt.conf.zone.zoneCategory= Zone Category
+npt.conf.node.status= Node Status
+
+
+ucmdb.exception.zonelist.importerror=Import Error: {0}
+ucmdb.general.exception.error.saving.exist={0} already exist
+ucmdb.general.exception.error.invalid=invalid {0}
+
+npt.conf.import.area=Area
+npt.conf.import.exc=Code
+npt.conf.import.name=Name
+npt.conf.import.exchType=Type
+npt.conf.import.system=System
+npt.conf.import.capacity=Capacity
+npt.conf.import.slmc=MSAN
+npt.conf.import.section=Division
+npt.conf.import.warea=Work Area
+npt.conf.import.note=Note 1
+npt.conf.import.note2=Note 2
+npt.conf.import.note3=Note 3
+npt.conf.import.note4=Note 4
+npt.conf.import.note5=Note 5
+npt.conf.import.net=Network Order
+npt.conf.import.singord=Single Order
+npt.conf.import.motherExc=Mother Exchange
+npt.conf.import.exchLoc=Location
+npt.conf.import.exchRegion=Region
+npt.conf.import.g3eFid=G3EFID
+npt.conf.import.gfname=GFNAME
+npt.conf.import.featureType=Feature Type
+npt.conf.import.gdis=Gdis
+npt.conf.import.site=Site ID
+
+ucmdb.exception.exchange.missing.mandatoryFields=Missing mandatory field: {0}
+ucmdb.general.exception.site.notexist=Site {0} does not exist
+ucmdb.exception.exchange.capacity.invalid=Capacity should be a number {0}
+ucmdb.exception.exchange.installationdate.invalid=wrong installation date format {0}
+ucmdb.exception.exchange.sinord.invalid=wrong single order value {0}: allowed values ('Y','N')
+ucmdb.exception.exchange.netord.invalid=wrong network order value {0}: allowed values ('Y','N')
+ucmdb.exception.exchange.status.invalid=wrong status value {0}
+ucmdb.exception.exchange.importerror=Import Error: {0}
+ucmdb.exception.missing.fields=Missing fields!
+ucmdb.exception.exchange.code.already.used=The exchange code {0} is already in use.
+ucmdb.exception.exchange.mother.notFound=Mother Exchange is not found {0}
+
+ucmdb.form.zone.zone-area=Zone Area
+
+npt.conf.bsc.objectId=BSC Object ID
+npt.conf.route.objectId=Route Object Id
+npt.conf.route.type.csOrPS=Route Type(CS or PS)
+npt.conf.node.from.defType=Node From Def Type
+npt.conf.node.from.objectId=Node From Object Id
+npt.conf.node.to.defType=Node To Def Type
+npt.conf.node.to.objectId=Node To Object Id
+npt.conf.trLink.objectId=TransLink Object Id
+npt.conf.ps.allocated.pool.ts=PS Allocated Pool (Ts)
+npt.conf.trauBoard.objectId=TRAU Board Object Id
+npt.conf.mfs.objectId=MFS Object Id
+npt.conf.route.specification=Route Specification
+
+ucmdb.exception.node.fillNameAndId.notfilled=Name and Id should be filled
+ucmdb.exception.bsc.site.invalid=Missing site 
+ucmdb.exception.bsc.importerror=Import Error {0}
+ucmdb.error.handler.bsc.role2g.exist=Exist Role2G Controller with same name of BSC: {0}.
+ucmdb.error.handler.bsc.exist=The Bsc : ({0}, {1}) already exists!
+ucmdb.exception.bsc.missing.data=BSC\: {0} missing data...\n
+ucmdb.exception.bsc.same.nameOrId=Bsc with the same object id or name exists.
+ucmdb.exception.bsc.name.less.characters=Bsc Name should be less than 100 characters.
+ucmdb.exception.bsc.id.less.characters=Bsc Id should be less than 100 characters.
+
+ucmdb.exception.rnc.site.invalid=Missing site 
+ucmdb.exception.rnc.importerror=Import Error {0}
+ucmdb.error.handler.rnc.role3g.exist=Exist Role3G Controller with same name of RNC: {0}.
+ucmdb.error.handler.rsc.exist=The Rnc : ({0}, {1}) already exists!
+ucmdb.exception.bsc.missing.data=BSC\: {0} missing data...\n
+ucmdb.exception.bsc.same.nameOrId=Bsc with the same object id or name exists.
+ucmdb.exception.bsc.name.less.characters=Bsc Name should be less than 100 characters.
+ucmdb.exception.bsc.id.less.characters=Bsc Id should be less than 100 characters.
+
+ucmdb.conf.rnc.id=RNC ID
+ucmdb.conf.ran.rnc.maxnbofNodebs=Maximum # of NodeBs
+ucmdb.conf.ran.rnc.maxnbofcells=Maximum # of cells
+ucmdb.conf.ran.rnc.maxnbearlangs=Maximum # of Erlangs
+ucmdb.conf.ran.rnc.maxnbusers=Maximum # of Simultaneous users
+ucmdb.conf.ran.rnc.maxCsDLTrput=Max CS DL throughput (kps)
+ucmdb.conf.ran.rnc.maxPsDLTrput=Max PS DL throughput (kps)
+ucmdb.conf.ran.rnc.maxDLTrput=Max DL throughput (kps)
+ucmdb.conf.ran.rnc.maxCsULTrput=Max CS UL throughput (kps)
+ucmdb.conf.ran.rnc.maxPsULTrput=Max PS UL throughput (kps)
+ucmdb.conf.ran.rnc.maxULTrput=Max UL throughput (kps)
+ucmdb.conf.ran.rnc.availablechanelementsdownlink= Available Channel elements in DownLink
+ucmdb.conf.ran.rnc.availablechanelementsuplink=Available Channel elements in UpLink
+ucmdb.conf.ran.rnc.maxiublicense=Max Iub Throughput per License (Mpbs)
+ucmdb.conf.ran.rnc.maxIubTrputPerES=Max Iub Throughput per ES (Mpbs)
+ucmdb.conf.ran.rnc.maxIubTrputPerMS= Max Iub Throughput per MS (Mpbs)
+ucmdb.conf.ran.rnc.spusForRnc.mainSpu= Main Spu
+ucmdb.conf.ran.rnc.spusForRnc.slot= Slot
+ucmdb.conf.ran.rnc.spusForRnc.bhca=BHCA
+ucmdb.conf.ran.rnc.spusForRnc.spuType=SpuType
+ucmdb.conf.rnc.object-id=Object ID
+ucmdb.conf.rnc.name=RNC Name
+ucmdb.conf.rnc.site-id=Site ID
+ucmdb.conf.rnc.type=RNC Type
+ucmdb.conf.rnc.operator=Operator
+ucmdb.conf.rnc.eth-vc-mapping=ETH_VC_Mapping
+
+ucmdb.exception.mdfport.mdf.missing=Missing MDF Object Id  for MDF port {0}
+ucmdb.exception.mdfport.mdf.notfound=No MDF with object ID {0} for MDF port {1}
+ucmdb.exception.mdfport.cabinetname.missing=Missing MDF Cabinet Name for MDF port {0} on MDF {1}
+ucmdb.exception.mdfport.cabinet.notfound=No MDF cabinet found with name {0} MDF port {1} on MDF {2}
+ucmdb.exception.mdfport.oldport.notfound=No Port found with index {0}-{1} on Cabinet {2} on Copper Distribution Frame {3}
+
+ucmdb.exception.odfport.odf.missing=Missing ODF Object Id  for ODF port {0}
+ucmdb.exception.odfport.odf.notfound=No ODF with object ID {0} for ODF port {1}
+ucmdb.exception.odfport.cabinetname.missing=Missing ODF Cabinet Name for ODF port {0} on ODF {1}
+ucmdb.exception.odfport.cabinet.notfound=No ODF cabinet found with name {0} ODF port {1} on ODF {2}
+ucmdb.exception.odfport.oldport.notfound=No Port found with index {0}-{1} on Cabinet {2} on Copper Distribution Frame {3}
+
+ucmdb.exception.bts.site.notfound=Bts: Site not found
+ucmdb.exception.bts.importerror=Bts import error: {0}
+ucmdb.error.handler.bts.role2g.exist=Exist Role2G with same name of Bts: {0}.
+ucmdb.exception.bts.bscparent.missing= missing parent Bsc for Bts
+ucmdb.exception.bts.missing.data=BTS\: {0} missing data...\n
+ucmdb.exception.bts.same.nameOrId=BTS with the same object id or name exists.
+ucmdb.exception.bts.name.less.characters=Bts Name should be less than 100 characters.
+ucmdb.exception.bts.id.less.characters=Bts Id should be less than 100 characters.
+
+ucmdb.exception.BtsConfiguration.MaxnumAssignedPdch=Max Nb Assigned Pdch of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxnumPdch4eachcellMax=Max Nb Assigned Pdch for each cell of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxnumCells=Max # Cells of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxnumTRXs=Max # TRXs of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxnumTRX4eachcell=Max # TRXs for each cell of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxnumOutgoingPorts=Max # outgoing ports of {0} {1}
+ucmdb.exception.BtsConfiguration.nbpcmchannels4bts=OML bandwidth(Kbps) of {0} {1}
+ucmdb.exception.BtsConfiguration.nbpcmchannels4trx=LAPD bandwidth(Kbps) of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxGprsDl=Max DL throughput (kbps) of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxGprsDl4EachCell=Max DL throughput (kbps) for each Cell of {0} {1}
+ucmdb.exception.BtsConfiguration.maxULThroughput4eachcell=Max UL throughput for each cell (kbps) of {0} {1}
+ucmdb.exception.BtsConfiguration.maxULThroughput=Max UL throughput (kbps) of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxnumErlangs=Max # of Erlangs of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxnumErlangs4eachcell=Max # of Erlangs for each cell of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxassignedPDCHUplink=Max # assigned PDCH in Uplink of {0} {1}
+ucmdb.exception.BtsConfiguration.MaxassignedPDCHforCellUplink=Max # assigned PDCH for each cell in Uplink of {0} {1}
+
+ucmdb.exception.enodeb.site.not.found=Site\: {0} not found for ENodeBs\: {1}.
+ucmdb.exception.sgsn.site.not.found=Site\: {0} not found for Sgsn\: {1}.
+ucmdb.exception.ggsn.site.not.found=Site\: {0} not found for Ggsn\: {1}.
+ucmdb.exception.sgw.site.not.found=Site\: {0} not found for Sgw\: {1}.
+ucmdb.exception.mgw.site.not.found=Site\: {0} not found for Sgw\: {1}.
+ucmdb.exception.mfs.site.not.found=Site\: {0} not found for Mfs\: {1}.
+ucmdb.exception.mss.site.not.found=Site\: {0} not found for Mss\: {1}.
+ucmdb.exception.ranbs.site.not.found=Site\: {0} not found for SRAN-BS\: {1}.
+ucmdb.exception.nodeb.site.not.found=Site\: {0} not found for NodeB\: {1}.
+ucmdb.error.handler.mss.exist=The Mss : ({0}, {1}) already exists!
+ucmdb.exception.mss.importerror=Mss Import Error: {0}
+
+
+ucmdb.exception.sgw.type.undefined=Sgw Type\: {0} is undefined for Sgw\: {1}.
+ucmdb.error.handler.ggsn.exist=The Ggsn : ({0}, {1}) already exists!
+ucmdb.error.handler.sgsn.exist=The Sgsn : ({0}, {1}) already exists!
+ucmdb.error.handler.mfs.exist=The Mfs : ({0}, {1}) already exists!
+ucmdb.error.handler.ranbs.exist=The RanBs : ({0}, {1}) already exists!
+ucmdb.exception.site.siteState=The Site {0} and all belonged elements are not allowed to be modified because it was in modify state.
+ucmdb.error.handler.enodeB.role4g.exist=Exist Role4G with same name of ENodeB: {0}.
+ucmdb.error.handler.enodeb.exist=The ENodeB : ({0}, {1}) already exists!
+ucmdb.exception.enodeb.importerror=ENodeB Import Error: {0}
+ucmdb.exception.sgsn.importerror=Sgsn Import Error: {0}
+ucmdb.exception.ggsn.importerror=Ggsn Import Error: {0}
+ucmdb.exception.mfs.importerror=Mfs Import Error: {0}
+ucmdb.exception.EnodeBConfiguration.MaxnbofusersSupp=Max # Users Supported of {0} {1}
+ucmdb.exception.EnodeBConfiguration.MaxnbOutgoingsPorts=Max # Outgoing Ports {0} {1}
+ucmdb.exception.EnodeBConfiguration.UplinkPeakThroughput=Uplink Peak Throughput {0} {1}
+ucmdb.exception.EnodeBConfiguration.DownlinkPeakThroughput=DownlinkPeakThroughput {0} {1} 
+exception.enodeB.missing.data=ENodeB\: {0} missing data...\n
+ucmdb.exception.enodeB.same.nameOrId=ENodeB with the same object id or name exists.
+ucmdb.exception.enodeB.name.less.characters=ENodeB Name should be less than 100 characters.
+ucmdb.exception.enodeb.id.less.characters=ENodeB Id should be less than 100 characters.
+ucmdb.error.handler.sgw.exist=The Sgw : ({0}, {1}) already exists!
+ucmdb.error.handler.mgw.exist=The Mgw : ({0}, {1}) already exists!
+ucmdb.error.handler.nodeb.exist=The NodeB : ({0}, {1}) already exists!
+ucmdb.exception.sgw.importerror=Sgw Import Error: {0}
+ucmdb.exception.mgw.importerror=Mgw Import Error: {0}
+ucmdb.exception.ranbs.importerror=RanBs Import Error: {0}
+ucmdb.exception.nodeb.importerror=NodeB Import Error: {0}
+
+
+ucmdb.exception.coreelement.site.notfound=[Core Elemet: {0}] - Site not found: {1}
+ucmdb.exception.coreelement.type.notfound=[Core Elemet: {0}] - type not found: {1}
+ucmdb.exception.coreelement.role.notfound=[Core Elemet: {0}] - Role not found: {1} 
+ucmdb.exception.coreelement.importerror=CoreElement Import error {0}
+
+ucmdb.exception.msc.site.not.found=Site\: {0} not found for Msc\: {1}.
+ucmdb.exception.msc.importerror=Msc Import Error: {0}
+ucmdb.exception.msc.site.not.found=Site\: {0} not found for Msc\: {1}.
+exception.msc.same.nameOrId=Msc with the same object id or name exists.
+
+ucmdb.exception.msc.name.less.characters=Msc Name should be less than 100 characters.
+ucmdb.exception.msc.id.less.characters=Msc Id should be less than 100 characters.
+
+ucmdb.error.handler.site.alreadyExist=The Site Object ID ''{0}'' or Name ''{1}'' already exists
+ucmdb.error.handler.site.msutHave.coordinates=Site {0} must have coordinates.
+ucmdb.error.handler.site.not.existThe Site {0} does not exist !!
+ucmdb.exception.site.mustHave.location=Site must have a location.
+ucmdb.exception.site.missing.data=Site\: {0} missing data...
+ucmdb.exception.site.name.less.characters=Site Name should be less than 100 characters.
+ucmdb.exception.site.id.less.characters=Site Id should be less than 100 characters.
+ucmdb.exception.site.notFound=Site not found!
+ucmdb.exception.node.fillNameAndId=Name or Id should be filled
+ucmdb.exception.wrong.zone=Site {0}, The imported ({1}) is not available within the NEP list of predefined Zones.
+ucmdb.exception.missingdata.line.for.site=Missing data at line {0}\:{1} for site {2}
+ucmdb.exception.unspecified.zone=Site {0}, Zone name Unspecified.
+
+ucmdb.conf.import.pgw.mtaid=Multi Technology Access ID
+ucmdb.conf.import.pgw.mtaname=Multi Technology Access Name
+ucmdb.conf.import.pgw.siteid=Site ID
+ucmdb.conf.import.pgw.mtatype=Multi Technology Access Type
+ucmdb.conf.import.pgw.exchangecode=Exchange Code
+ucmdb.conf.import.pgw.objectid=Object ID
+ucmdb.conf.import.pgw.pgwname=PGW Name
+ucmdb.conf.import.pgw.pgwid=PGW ID
+ucmdb.conf.import.pgw.pgw-type=PGW Type
+ucmdb.conf.import.pgw.max-throughput=Max Throughput (Kbps)
+ucmdb.conf.import.pgw.activeinactivestatus=Active_InActive_Status
+ucmdb.conf.import.pgw.instockdate=In Stock Date
+ucmdb.conf.import.pgw.dateofmanuf=Date Of Manufacture
+ucmdb.conf.import.pgw.desc=Description
+ucmdb.conf.import.pgw.decommissiondate=Decommission Date
+ucmdb.conf.import.pgw.lastauditdate=Last Audit Date
+ucmdb.conf.import.pgw.residualvalue=Residual Value
+ucmdb.conf.import.pgw.unitprice=Unit Price
+ucmdb.conf.import.pgw.servicecost=Service Cost
+ucmdb.conf.import.pgw.relocationstatus=Relocation Status
+ucmdb.conf.import.pgw.endoflifedate=End Of Life Date
+ucmdb.conf.import.pgw.netbookvalue=Net Book Value
+ucmdb.conf.import.pgw.revisionnumber=Revision Number
+ucmdb.conf.import.pgw.maxthroughput=Max Throughput(Kbps)
+ucmdb.exception.pgw.site.not.found=Site\: {0} not found for Pgw\: {1} {2}.
+
+ucmdb.conf.import.ipclk.objectId=Object ID
+ucmdb.conf.import.ipclk.name=Clock Name
+ucmdb.conf.import.ipclk.clockId=Clock ID
+ucmdb.conf.import.ipclk.siteId=Site ID
+ucmdb.conf.import.ipclk.type=Clock Type
+
+ucmdb.exception.site.ipclk.doesntExist=The Site ''{0}'' of IPCLK ''{1}'' doesn't exist.
+ucmdb.error.handler.ipclk.exist=The IPCLK : ({0}, {1}) already exists!
+ucmdb.exception.errorsaving=Error saving IPCLK named: ''{0}''.
+ucmdb.exception.ipclk.same.nameOrId=IPCLK ({0}) with the same id or name exists.
+ucmdb.exception.ipclk.name.less.characters=IPCLK Name should be less than 100 characters.
+ucmdb.exception.ipclk.id.less.characters=IPCLK ID should be less than 100 characters.
+
+ucmdb.csv.attribute.site.name=Site Name
+ucmdb.csv.attribute.site.longitude=Longitude
+ucmdb.csv.attribute.site.latitude=Latitude
+ucmdb.csv.attribute.site.address=Address
+ucmdb.csv.attribute.site.city=City
+ucmdb.csv.attribute.site.ishubsite=Is Hub Site
+ucmdb.csv.attribute.site.parenthubsiteid=Parent HubSite ID
+ucmdb.csv.attribute.site.managedby=Managed By
+ucmdb.csv.attribute.site.sitepriority=Site Priority
+ucmdb.csv.attribute.site.onairdate=On Air Date
+ucmdb.csv.attribute.site.sitecategory=Site Category
+ucmdb.csv.attribute.site.status=Status
+ucmdb.csv.attribute.site.provsioneddate=Provisioned Date
+ucmdb.csv.attribute.site.exchangecode=Exchange Code
+
+ucmdb.conf.import.sgsn.objectId=Object ID
+ucmdb.conf.import.sgsn.name=SGSN Name
+ucmdb.conf.import.sgsn.maxAttachedSubscribers=Max number of attached subscribers
+ucmdb.conf.import.sgsn.maxNb2gCells=Max # 2G Cells
+ucmdb.conf.import.sgsn.maxNb2gPsSubscribers=Max # 2G PS Subscribers
+ucmdb.conf.import.sgsn.maxNb2gThroughput=Max # 2G Throughput
+ucmdb.conf.import.sgsn.maxNb3gCells=Max # 3G Cells
+ucmdb.conf.import.sgsn.maxNb3gPsSubscribers=Max # 3G PS Subscribers
+ucmdb.conf.import.sgsn.maxNb3gThroughput=Max # 3G Throughput (Kbps)
+ucmdb.conf.import.sgsn.maxNbAssignedPdch=Max # Assigned PDCH
+ucmdb.conf.import.sgsn.maxNbAssignedPdch4eachRA=# Assigned PDCH for each Routing Area
+ucmdb.conf.import.sgsn.maxNbBcchSdcch=Max # BCCH/SDCCH
+ucmdb.conf.import.sgsn.maxNbBcchSdcch4eachRA=# BCCH/SDCCH for each routing area
+ucmdb.conf.import.sgsn.maxNbCells4each2GRA=Max # 2G Cells for each routing area
+ucmdb.conf.import.sgsn.maxNbCells4each3GRA=Max # 3G Cells for each routing area
+ucmdb.conf.import.sgsn.maxNbOfBscs=Max # of BSCs
+ucmdb.conf.import.sgsn.maxNbOfRncs=Max # of RNCs
+ucmdb.conf.import.sgsn.maxNbPsSubscribers4each2GRA=Max # 2G PS Subscribers for each routing area
+ucmdb.conf.import.sgsn.maxNb3gPsSubscribersForEachRoutingArea=Max # 3G PS Subscribers for each routing area
+ucmdb.conf.import.sgsn.maxNbTrxsForEachRoutingArea=Max # TRXs for each Routing Area
+ucmdb.conf.import.sgsn.maxNbTrxs=Max # TRXs
+ucmdb.conf.import.sgsn.maxThroughput=Max Throughput (Kbps)
+ucmdb.conf.import.sgsn.maxTrputKbps4each2GRA=\# 2G Throughput for each Routing Area (Kbps)
+ucmdb.conf.import.sgsn.maxNb3gThroughputForEachRoutingArea=Max # 3G Throughput for each Routing Area (Kbps)
+ucmdb.conf.import.sgsn.maxPagingCapacity=Max paging capacity
+ucmdb.conf.import.sgsn.site.id=Site ID
+ucmdb.conf.import.sgsn.type=SGSN Type
+ucmdb.conf.import.ggsn.objectId=Object ID
+ucmdb.conf.import.ggsn.name=GGSN Name
+ucmdb.conf.import.ggsn.id=GGSN ID
+ucmdb.conf.import.ggsn.maxNbThroughput=Max # Throughput (Kbps)
+ucmdb.conf.import.ggsn.site.id=Site ID
+ucmdb.conf.import.ggsn.type=SGSN Type
+
+ucmdb.conf.import.sgw.objectId=Object ID
+ucmdb.conf.import.sgw.name=SGW Name
+ucmdb.conf.import.sgw.maxNbThroughput=Max Throughput (Kbps)
+ucmdb.conf.import.sgw.site.id=Site ID
+ucmdb.conf.import.sgw.type=SGW Type
+ucmdb.conf.import.sgw.operator=Operator
+ucmdb.conf.import.sgw.eth.vc.mapping=ETH_VC_Mapping
+
+ucmdb.conf.import.mgw.objectId=Object ID
+ucmdb.conf.import.mgw.name=MGW Name
+ucmdb.conf.import.mgw.bhca=MGW BHCA
+ucmdb.conf.import.mgw.simultaneous.calls.per=Simultaneous Calls Per MGW
+ucmdb.conf.import.mgw.max.erlangs=Max # Erlangs
+ucmdb.conf.import.mgw.site.id=Site ID
+ucmdb.conf.import.mgw.type=MGW Type
+ucmdb.conf.import.mgw.software.version=Software Version
+
+ucmdb.conf.import.mfs.objectId=Object ID
+ucmdb.conf.import.mfs.name=MFS Name
+ucmdb.conf.import.mfs.site.id=Site ID
+ucmdb.conf.import.mfs.type=MFS Type
+
+ucmdb.conf.import.mss.objectId=Object ID
+ucmdb.conf.import.mss.name=Mss Name
+ucmdb.conf.import.mss.max2GCells=Max 2G Cells 
+ucmdb.conf.import.mss.max2GCells4EachLocArea=Max 2G Cells for Each Location Area 
+ucmdb.conf.import.mss.max2GErlangs=Max 2G Erlangs 
+ucmdb.conf.import.mss.max2GErlangs4EachLocArea=Max 2G Erlangs for Each Location Area 
+ucmdb.conf.import.mss.max2GSubscribers=Max 2G Subscribers 
+ucmdb.conf.import.mss.max2GSubscribers4EachLocArea=Max 2G Subscribers for Each Location Area 
+ucmdb.conf.import.mss.max3GCells=Max 3G Cells 
+ucmdb.conf.import.mss.max3GCells4EachLocArea=Max 3G Cells for Each Location Area 
+ucmdb.conf.import.mss.max3GErlangs=Max 3G Erlangs 
+ucmdb.conf.import.mss.max3GErlangs4EachLocArea=Max 3G Erlangs for Each Location Area 
+ucmdb.conf.import.mss.max3GSubscribers=Max 3G Subscribers
+ucmdb.conf.import.mss.max3GSubscribers4EachLocArea=Max 3G Subscribers for Each Location Area 
+ucmdb.conf.import.mss.maxBcchSdcch=Max Bcch/Sdcch
+ucmdb.conf.import.mss.maxBcchSdcch4EachLocArea=Max Bcch/Sdcch for Each Location Area 
+ucmdb.conf.import.mss.maxTrxs=Max \# of Trxs 
+ucmdb.conf.import.mss.maxTrxs4EachLocArea=Max Trxs for Each Location Area 
+ucmdb.conf.import.mss.maxBscs=Max # of BSCs
+ucmdb.conf.import.mss.maxE1PerBoard=Max # E1 per board
+ucmdb.conf.import.mss.maxErlangs=Max # of Erlangs
+ucmdb.conf.import.mss.maxInterfaceCards=Max # of Interface cards
+ucmdb.conf.import.mss.maxLinksInterfaceBoard=Max links per interface board
+ucmdb.conf.import.mss.maxLinksSignalingBoard=Max links per signaling board
+ucmdb.conf.import.mss.maxPagingCap=Max paging capacity
+ucmdb.conf.import.mss.maxRncs=Max # of RNCs
+ucmdb.conf.import.mss.maxSignalLinksPerBoard=Max # Signaling links per board
+ucmdb.conf.import.mss.maxSignalingCards=Max # of signaling cards
+ucmdb.conf.import.mss.maxStmPerBoard=Max # STM per board
+ucmdb.conf.import.mss.maxSubscribers=Max # of Subscribers
+ucmdb.conf.import.mss.mssBhca=MSS BHCA
+ucmdb.conf.import.mss.site.id=Site ID
+ucmdb.conf.import.mss.type=MSS Type
+
+ucmdb.conf.import.ran-bs.objectId=Object ID
+ucmdb.conf.import.ran-bs.name=SRAN-BS Name
+ucmdb.conf.import.ran-bs.siteId=Site ID
+ucmdb.conf.import.ran-bs.type=SRAN-BS Type
+ucmdb.conf.import.ran-bs.softwareVersion=Software Version
+ucmdb.conf.import.ran-bs.technologySupported=Technology Supported
+ucmdb.conf.import.ran-bs.additionalInformation=Additional Information
+
+ucmdb.conf.import.hss.objectId=Object Id
+ucmdb.conf.import.hss.hssName=HSS Name
+ucmdb.conf.import.hss.HssId=HSS Id
+ucmdb.conf.import.hss.siteId=Site Id
+ucmdb.conf.import.hss.hssType=HSS Type
+ucmdb.conf.import.hss.maxNbOfSubscribers=Max # of Subscribers
+
+ucmdb.conf.import.hlr.objectId=Object Id
+ucmdb.conf.import.hlr.hlrName=HLR Name
+ucmdb.conf.import.hlr.hlrId=HLR Id
+ucmdb.conf.import.hlr.siteId=Site Id
+ucmdb.conf.import.hlr.hlrType=HLR Type
+ucmdb.conf.import.hlr.maxNbOfSubscribers=Max # of Subscribers
+
+ucmdb.conf.import.nodeb.objectId=Object Id
+ucmdb.conf.import.nodeb.name=NodeB Name
+ucmdb.conf.import.nodeb.siteId=Site ID
+ucmdb.conf.import.nodeb.type=NodeB Type
+ucmdb.conf.import.nodeb.maxnbofcells=Maximum # of cells
+ucmdb.conf.import.nodeb.maxnbearlangs=Maximum # of Erlangs
+ucmdb.conf.import.nodeb.maxnbofpsusers=Maximum # of PS users supported
+ucmdb.conf.import.nodeb.maxnbofcsusers=Maximum # of CS users supported
+ucmdb.conf.import.nodeb.maxCsDLTrput=Max CS DL throughput (kbps)
+ucmdb.conf.import.nodeb.maxCsULTrput=Max CS UL throughput (kbps)
+ucmdb.conf.import.nodeb.maxPsDLTrput=Max PS DL throughput (kbps)
+ucmdb.conf.import.nodeb.maxPsULTrput=Max PS UL throughput (kbps)
+ucmdb.conf.import.nodeb.maxDLTrput=Max DL throughput (kbps)
+ucmdb.conf.import.nodeb.availablechannelelementsDownlink=Available Channel elements in Downlink
+ucmdb.conf.import.nodeb.availablechannelelementsUplink=Available Channel elements in Uplink
+
+ucmdb.conf.import.nodeb.availableCesPerCellinDownLink=Available CEs per cell in Downlink
+ucmdb.conf.import.nodeb.availableCesPerCellinUpLink=Available CEs per cell in Uplink
+ucmdb.conf.import.nodeb.maxTransmitPowerPerCell=Max Transmit Power per cell
+ucmdb.conf.import.nodeb.maxRtwpPerCell=Max RTWP per Cell
+ucmdb.conf.import.nodeb.maxTransmitPower=Max Transmit Power
+ucmdb.conf.import.nodeb.operator=Operator
+ucmdb.conf.import.nodeb.parentRnc=Parent RNC
+ucmdb.conf.import.ethVcMapping=ETH_VC_Mapping
+
+ucmdb.exception.ran-bs.site.not.found=Site\: {0} not found for Ran-BS\: {1}.
+ucmdb.exception.ran-bs.shouldhave.site=SRAN-BS should have a site.
+ucmdb.exception.ranBsType.undefined.ranBs=SRanBs Type: {0} is undefined for SRanBs: {1}.
+ucmdb.exception.ranBsType.type.should.have.capability= SRanBs Type: {0} should have at least one of the Capabilities(2G,3G,4G)
+ucmdb.exception.ran-bs.shouldhave.type=SRAN-BS {0} should have a type.
+ucmdb.exception.missing.element= The field ''{0}'' of element {1} was discarded because it does not fit with any element in the network.
+
+ucmdb.conf.import.enodeb.objectId=ENodeB Object ID
+ucmdb.conf.import.enodeb.name=ENodeB Name
+ucmdb.conf.import.enodeb.maxnbofcells=ENodeB Maximum # of cells
+
+ucmdb.exception.enodeB.missing.data=ENodeB\: {0} missing data...\n
+ucmdb.exception.enodeB.same.nameOrId=ENodeB with the same object id or name exists.
+ucmdb.exception.enodeB.name.less.characters=ENodeB Name should be less than 100 characters.
+ucmdb.exception.enodeBType.undefined.enodeB=ENodeB Type\: {0} is undefined for ENodeB\: {1}.
+message.graphicalPortDemandsForIduPanel.PowerBoard=This equipment does not contain a power board
+message.maxcabinet.number.reached=The maximum number of cabinets is reached
+
+ucmdb.exception.mme.missing.data=MME\: {0} missing data...\n
+ucmdb.exception.mme.same.nameOrId=MME with the same object id or name exists.
+ucmdb.exception.mme.name.less.characters=MME Name should be less than 100 characters.
+ucmdb.exception.mme.id.less.characters={0} Id should be less than 100 characters.
+ucmdb.exception.mme.type.undefined=Mme Type\: {0} is undefined for Mme.
+ucmdb.exception.mme.importerror=MME Import Error: {0}
+ucmdb.error.handler.mme.exist=The MME : ({0}, {1}) already exists!
+ucmdb.exception.mme.importerror=MME Import Error: {0}
+ucmdb.exception.mme.site.not.found=Site\: {0} not found for MME\: {1}.
+
+ucmdb.conf.import.mme.objectId=Object ID
+ucmdb.conf.import.mme.name=MME Name
+ucmdb.conf.import.mme.site.id=Site ID
+ucmdb.conf.import.mme.type=MME Type
+
+ucmdb.exception.trau.missing.data=Trau\: {0} missing data...\n
+ucmdb.exception.trau.same.nameOrId=Trau with the same object id or name exists.
+ucmdb.exception.trau.name.less.characters=Trau Name should be less than 100 characters.
+ucmdb.exception.trau.id.less.characters={0} Id should be less than 100 characters.
+ucmdb.error.handler.trau.exist=The Trau : ({0}, {1}) already exists!
+ucmdb.exception.trau.importerror=Trau Import Error: {0}
+ucmdb.exception.trau.site.not.found=Site\: {0} not found for Trau\: {1}.
+
+ucmdb.conf.import.trau.objectId=Object ID
+ucmdb.conf.import.trau.name=Trau Name
+ucmdb.conf.import.trau.site.id=Site ID
+ucmdb.conf.import.trau.type=Trau Type
+
+ucmdb.error.handler.sranc.successfullyAdded=SRanController {0} has been added successfully.
+ucmdb.error.handler.sranc.exist=The SRanController : ({0}, {1}) already exists!
+ucmdb.exception.sranc.site.notFound=SRanController site not found.
+ucmdb.item.sran.controller=SRan Controller
+ucmdb.exception.sran.controller.fillNameAndId.notfilled=SRan Controller Name and Id should be filled at line {0}.
+ucmdb.exception.sranc.site.notFound.at.line=SRanController site {0} is not found at line {1}.
+ucmdb.exception.sranc.shouldhave.site.at.line=SRanController should have a site at line{0}.
+ucmdb.exception.sranc.type.undefined.at.line=SRanController Type: {0} is undefined for SRanController: {1} at line {2}.
+ucmdb.exception.sranc.type.should.have.capability.at.line= SRanController Type: {0} should have at least one of the Capabilities(2G,3G) at line {1}.
+ucmdb.exception.sranc.shouldhave.type.at.line=SRanController {0} should have a type at line {1}.
+ucmdb.exception.nodes.atleastOne.sranc.shouldBefilled=No Logical Role  associated to SRan Controller : {0}.
+ucmdb.item.sran.controller.2g.capability=SRanController 2G capability
+ucmdb.item.sran.controller.3g.capability=SRanController 3G capability
+ucmdb.exception.srancontroller.oamip.invalid=Invalid OAM IP ({0}) for SranController {1}.
+ucmdb.exception.missing.element=The field {0} of element {1} was discarded because it does not fit with any element in the network.
+
+ucmdb.csv.attribute.port.name=Port Name
+ucmdb.csv.attribute.row.index=Row Index
+ucmdb.csv.attribute.column.index=Column Index
+ucmdb.csv.attribute.description=Description
+ucmdb.csv.attribute.color=Color
+ucmdb.csv.attribute.bsw=BSW
+ucmdb.csv.attribute.bsw.pair=BSW Pair
+ucmdb.csv.attribute.atb.name=ATB name
+ucmdb.csv.attribute.atb.longitude=ATB Longitude
+ucmdb.csv.attribute.atb.latitude=ATB Latitude
+ucmdb.csv.attribute.atb.size=ATB Size
+ucmdb.csv.attribute.bsc.objectId=BSC Object ID
+ucmdb.csv.attribute.route.objectId=Route Object Id
+
+ucmdb.conf.import.ip-data.ip-address=IP Address
+ucmdb.conf.import.ip-data.node-type=Node Type
+ucmdb.conf.import.ip-data.interface-name=Interface Name
+ucmdb.conf.import.ip-data.subinterface-index=SubInterface Index
+ucmdb.conf.import.ip-data.subnet-mask=Subnet Mask
+ucmdb.conf.import.ip-data.gateway=Gateway
+ucmdb.conf.import.ip-data.ip-status=IP Status
+ucmdb.conf.import.ip-data.description=Description
+ucmdb.conf.import.ip-data.requester=Requester
+ucmdb.conf.import.ip-data.assigned-by=Assigned By
+ucmdb.conf.import.ip-data.zone=Zone
+ucmdb.conf.import.ip-data.date=Date
+ucmdb.conf.import.ip-data.site=Site
+
+ucmdb.exception.ip-data.site.not.found=Site\: {0} not found for Trau\: {1}.
+ucmdb.error.handler.ip-data.exist=The IP Data : ({0}, {1}) already exists!
+ucmdb.exception.ip-data.importerror=IP Data Import Error: {0}
+ucmdb.exception.ip-data.missing.data=IP Data\: {0} missing data...\n
+ucmdb.exception.subInterfaceIndex.wrongFormat=SubInterface Index wrong format.
+ucmdb.conf.import.ip-data-v6.node-type=Node Type
+ucmdb.conf.import.ip-data-v6.interface-name=Interface Name
+ucmdb.conf.import.ip-data-v6.subinterface-index=SubInterface Index
+ucmdb.conf.import.ip-data-v6.ip-address=IPV6 Address
+ucmdb.conf.import.ip-data-v6.prefix=Prefix
+ucmdb.conf.import.ip-data-v6.gateway=Gateway
+ucmdb.conf.import.ip-data-v6.ip-status=IP Status
+ucmdb.conf.import.ip-data-v6.description=Description
+ucmdb.conf.import.ip-data-v6.requester=Requester
+ucmdb.conf.import.ip-data-v6.assigned-by=Assigned By
+ucmdb.conf.import.ip-data-v6.zone=Zone
+ucmdb.conf.import.ip-data-v6.date=Date
+ucmdb.conf.import.ip-data-v6.site=Site
+
+ucmdb.error.handler.ip-data-v6.exist=The IP Data : ({0}, {1}) already exists!
+ucmdb.exception.ip-data-v6.importerror=IP Data Import Error: {0}
+
+xception.versionId.or.objectId.null=VersionId or ObjectId is null.
+exception.versionId.or.objectId.empty=VersionId or ObjectId is empty.
+ucmdb.exception.trau-board.site.not.found=Site\: {0} not found for Trauboard\: {1}.
+ucmdb.error.handler.trau-board.exist=The Trauboard : ({0}, {1}) already exists!
+ucmdb.exception.trau-board.importerror=Trauboard Import Error: {0}
+
+ucmdb.conf.import.trau-board.objectId=Object ID
+ucmdb.conf.import.trau-board.name=Trau Board Name
+ucmdb.conf.import.trau-board.site.id=Site ID
+ucmdb.conf.import.trau-board.type=Trau Board Type
+ucmdb.conf.import.trau-board.nameWithinParent=Trau Board Within Parent
+ucmdb.conf.import.trau-board.trauName=Trau Name
+ucmdb.conf.import.trau-board.allocatedPool=Allocated Pool
+
+ucmdb.exception.trau-board.missing.data=Trau Board\: {0} missing data...\n
+ucmdb.exception.trau-board.same.nameOrId=Trau Board with the same object id or name exists.
+ucmdb.exception.trau.name.less.characters=Trau Board Name should be less than 100 characters.
+ucmdb.exception.trau-board.id.less.characters={0} Id should be less than 100 characters.
+ucmdb.error.handler.trau-board.exist=The Trau Board : ({0}, {1}) already exists!
+ucmdb.exception.trau-board.shouldhave.trau=TrauBoard should have a trau.
+
+ucmdb.conf.import.board.node-type=Node Type
+ucmdb.conf.import.board.objectId=Object ID
+ucmdb.conf.import.board.cabinet=Cabinet
+ucmdb.conf.import.board.shelf=Shelf
+ucmdb.conf.import.board.slot=Slot
+ucmdb.conf.import.board.index-on-slot=Index On Slot
+ucmdb.conf.import.board.board-type=Board Type
+ucmdb.conf.import.board.caption=Caption
+ucmdb.conf.import.board.terminalId=Terminal ID
+ucmdb.conf.import.board.far-endId=Far End ID
+ucmdb.conf.import.board.board-model=Board Model
+ucmdb.conf.import.board.board-part-number=Board Part Number
+ucmdb.conf.import.board.board-description=Board Description
+ucmdb.conf.import.board.board-manufacturer=Board Manufacturer
+ucmdb.conf.import.board.board-manufacturing-date=Board Manufacturing Date
+ucmdb.conf.import.board.board-serial-number=Board Serial Number
+ucmdb.conf.import.board.board-dump-serial-number=Board DumpsSerial Number
+ucmdb.exception.cabinet.noNodeType=Missing Node Type
+ucmdb.exception.cabinet.noNode=Missing Node
+ucmdb.exception.nodeNotFound=Node {0} not found!
+ucmdb.exception.cabinet.notFound=Cabinet {0} not found at the node {1}
+ucmdb.exception.shelf.notFound=Shelf {0}/{1} not found at the node {2}
+ucmdb.exception.cabinet.noBoardType=Missing Board Type
+ucmdb.exception.board.importerror=Board Import Error: {0}
+ucmdb.exception.slot.notFound=Slot {0}/{1} not found at the node {2}
+ucmdb.exception.board.notFound=Board {0}/{1}/{2}/{3} not found at the node {4}
+ucmdb.conf.import.cabinet.node-type=Node Type
+ucmdb.conf.import.cabinet.objectId=Object ID
+ucmdb.conf.import.cabinet.cabinet-description=Cabinet description
+ucmdb.conf.import.cabinet.cabinet-index=Cabinet
+ucmdb.conf.import.cabinet.cabinet-type=Cabinet Type
+ucmdb.conf.import.cabinet.cabinet-manufacturer=Cabinet Manufacturer
+ucmdb.conf.import.cabinet.cabinet-manufacturing-date=Cabinet Manufacturing Date
+ucmdb.conf.import.cabinet.cabinet-part-number=Cabinet Part Number
+ucmdb.conf.import.cabinet.cabinet-sn=Cabinet SN
+ucmdb.conf.import.cabinet.cabinet-issue-number=Cabinet Issue Number
+ucmdb.conf.import.cabinet.type-category=Type Category
+ucmdb.conf.import.cabinet.siteId=Site ID
+ucmdb.conf.import.cabinet.site-name=Site Name
+ucmdb.exception.cabinet.noCabinetType=Missing Cabinet Type
+ucmdb.exception.cabinet.noCabinetType.notFound=Cabinet type {0} not found
+ucmdb.exception.cabinet.importerror=Cabinet Import Error: {0}
+
+ucmdb.conf.import.vlan.objectId=Object ID
+ucmdb.conf.import.vlan.node.type.model=Node Type Model
+ucmdb.conf.import.s.vlan=S-VLAN
+ucmdb.conf.import.vlan.level=VLan Level
+ucmdb.conf.import.vlan.sub.interface.index=SubInterface Index
+ucmdb.conf.import.vlan.type=VLan Type
+ucmdb.conf.import.vlan.mode=Mode
+ucmdb.conf.import.vlan.encapsulation.type=Encapsulation Type
+
+ucmdb.conf.import.reserved.vlan.node.name=Node Name
+ucmdb.conf.import.reserved.vlan.vlan.tag=Vlan Tag
+ucmdb.conf.import.reserved.vlan.description=Description
+ucmdb.conf.import.reserved.vlan.requester=Requester
+ucmdb.conf.import.reserved.vlan.assigned.by=Assigned By
+ucmdb.conf.import.reserved.vlan.date=Date
+ucmdb.conf.import.reserved.vlan.node.type=Node Type
+ucmdb.conf.import.reserved.vlan.zone=Zone
+ucmdb.exception.vlan.importerror=Vlan import error: {0}
+ucmdb.exception.service.instance.interface.importerror=Service Instance Interface import error: {0}
+
+ucmdb.conf.import.serviceInstance.node=Node
+ucmdb.conf.import.serviceInstance.node.type=Node Type
+ucmdb.conf.import.serviceInstance.physicalinterface=Physical interface
+ucmdb.conf.import.serviceInstance.serviceInstance=Service instance
+ucmdb.conf.import.serviceInstance.type=Type
+ucmdb.conf.import.serviceInstance.bridgedomain=Bridge domain
+ucmdb.conf.import.serviceInstance.encapsulation=Encapsulation
+ucmdb.conf.import.serviceInstance.vid=VID
+ucmdb.conf.import.serviceInstance.state=State
+
+ucmdb.conf.import.subInterface.objectId=Object ID
+ucmdb.conf.import.subInterface.node.type.model=Node Type Model
+ucmdb.conf.import.subInterface.parentInterface.name=Interface Name
+ucmdb.conf.import.subInterface.index=SubInterface Index
+ucmdb.conf.import.subInterface.ipAddress=IP Address
+ucmdb.conf.import.subInterface.subnetMask=SubNet Mask
+ucmdb.conf.import.subInterface.ipAddressV6=IP Address V6
+ucmdb.conf.import.subInterface.prefix=Prefix
+ucmdb.conf.import.subInterface.linkLocal=Link Local Address
+ucmdb.conf.import.subInterface.vlanId=S-VLAN
+ucmdb.conf.import.subInterface.mac=MAC
+ucmdb.conf.import.subInterface.cvlanId=C-VLAN
+ucmdb.conf.import.subInterface.encapsulation.type=Encapsulation Type
+ucmdb.conf.import.subInterface.adminStatus=Admin Status
+ucmdb.conf.import.subInterface.interfaceState=Interface State
+
+ucmdb.exception.shelf.noNodeType=Missing Node Type
+ucmdb.exception.shelf.noNode=Missing Node
+ucmdb.exception.shelfType.notFound=Shelf Type {0} not found.
+ucmdb.exception.shelf.importerror=Shelf Import Error: {0}
+
+ucmdb.conf.import.shelf.node-type=Node Type
+ucmdb.conf.import.shelf.objectId=Object ID
+ucmdb.conf.import.shelf.cabinet-index=Cabinet
+ucmdb.conf.import.shelf.shelf-index=Shelf
+ucmdb.conf.import.shelf.shelf-description=Shelf Description
+ucmdb.conf.import.shelf.shelf-type=Shelf Type
+ucmdb.conf.import.shelf.ru-index=RU Index
+ucmdb.conf.import.shelf.shelf-manufacturer=Shelf Manufacturer
+ucmdb.conf.import.shelf.shelf-manufacturing-date=Shelf Manufacturing Date
+ucmdb.conf.import.shelf.shelf-part-number=Shelf Part Number
+ucmdb.conf.import.shelf.shelf-sn=Shelf SN
+ucmdb.conf.import.shelf.shelf-issue-number=Shelf Issue Number
+ucmdb.conf.import.shelf.type-category=Type Category
+ucmdb.conf.import.shelf.siteId=Site ID
+ucmdb.conf.import.shelf.site-name=Site Name
+ucmdb.exception.physicalConfiguration.unsupportXpicAbility=Board {0} and {1} could not hold XPIC configuration, XPIC ability is unchecked for node {2}  
+ucmdb.exception.physicalConfiguration.xpicBoardWithLink=Board {0} has MW link connected, it can't be considered as XPIC board for {1} for node {2}  
+ucmdb.exception.physicalConfiguration.boardHasXpicBoard=Board {0} could not be XPIC board for {1} it has his own XPIC configuration for node {2}  
+ucmdb.exception.physicalConfiguration.nodeHasNoXpicAbility=Xpic configuration could not be saved on board {0},Node {1} has no XPIC ability  
+ucmdb.exception.physicalConfiguration.xpicBoardCouldNotBeProtection=XPIC board {0} could not be protection board forn board {1} for node {2}  
+ucmdb.exception.physicalConfiguration.protectionBoardCouldNotBeXpic=Protection board {0} could not be XPIC board forn board {1} for node {2}  
+ucmdb.exception.physicalConfiguration.missingXpicBoard=Board XPIC is not found {0} for node {1}  
+ucmdb.exception.physicalConfiguration.xpicBoard.hasManyMainBoards=XPIC Board {0} could not be assigned to two or many main boards for node {1}  
+ucmdb.exception.physicalConfiguration.nodeInterfaceStatus.hasNoConnectionAbility=Connected Interface {0} in node {2} could not use Status {1}. Status doesn't have connection ability.  
+ucmdb.exception.physicalConfiguration.nodeInterfaceStatus.hasNoTrafficAbility=Interface {0} in node {2} holds traffic it could not use Status {1}. Status doesn't have traffic ability.  
+ucmdb.exception.physicalConfiguration.nodeInterfaceStatus.notFound=NodeInterface Status not found for Interface {0} in node {1}
+
+ucmdb.conf.import.port.node-type=Node Type
+ucmdb.conf.import.port.objectId=Object ID
+ucmdb.conf.import.port.cabinet-index=Cabinet
+ucmdb.conf.import.port.shelf-index=Shelf
+ucmdb.conf.import.port.slot=Slot
+ucmdb.conf.import.port.index-on-slot=Index On Slot
+ucmdb.conf.import.port.index-on-board=Index on board
+ucmdb.conf.import.port.interface-name=Interface Name
+ucmdb.conf.import.port.interface-type=Interface Type
+ucmdb.conf.import.port.line-state=Line State
+ucmdb.conf.import.port.s-vlan=S-VLAN
+ucmdb.conf.import.port.c-vlan=C-VLAN
+ucmdb.conf.import.port.vlan-set-trunk=Vlan Set Trunk
+ucmdb.conf.import.port.mac=MAC
+ucmdb.conf.import.port.external-state=External State
+ucmdb.conf.import.port.possible-level=Possible Level
+ucmdb.conf.import.port.interface-status=Interface Status
+ucmdb.conf.import.port.sfp-description=SFP Description
+ucmdb.conf.import.port.admin-state=Admin State
+ucmdb.conf.import.port.station-name=Station Name
+ucmdb.conf.import.port.physical-interface=Physical Interface
+ucmdb.conf.import.port.siteId=Site ID
+ucmdb.conf.import.port.site.name=Site Name
+
+ucmdb.exception.interfaceType.null=Missing Interface type
+ucmdb.exception.board.notFound=Board {0}/{1}/{2}/{3} not found at the node {4}
+
+ucmdb.conf.import.ip-range.from=From
+ucmdb.conf.import.ip-range.to=To
+ucmdb.conf.import.ip-range.mask=Mask
+ucmdb.conf.import.ip-range.status=Status
+ucmdb.conf.import.ip-range.description=Description
+ucmdb.conf.import.ip-range.requester=Requester
+ucmdb.conf.import.ip-range.assigned-by=Assigned By
+ucmdb.conf.import.ip-range.zone=Zone
+ucmdb.conf.import.ip-range.site=Site
+ucmdb.conf.import.ip-range.date=Date
+
+ucmdb.exception.ip-range.importerror=IP Data Import Error: {0}
+ucmdb.exception.ipaddress.wrongFormat=IP address {0} wrong format
+message.physicalConfigurationPanel.SelectBoard=Select a Board First.
+
+ucmdb.conf.import.idu.idu-id=IDU ID
+ucmdb.conf.import.idu.idu-name=IDU Name
+ucmdb.conf.import.idu.site-id=Site ID
+ucmdb.conf.import.idu.idu-type=IDU Type
+ucmdb.conf.import.idu.ne-id=NE ID
+ucmdb.conf.import.idu.has-routing-table=Has Routing Table
+ucmdb.conf.import.idu.has-static-protocol=Has Static Protocol
+ucmdb.conf.import.idu.has-ospf-protocol=Has OSPF Protocol
+ucmdb.conf.import.idu.has-isis-protocol=Has ISIS Protocol
+ucmdb.conf.import.idu.has-xpic=Has XPIC
+ucmdb.conf.import.idu.is-tunnel-node=Is TunnelNode
+ucmdb.conf.import.idu.far-end-site=Far End Site
+ucmdb.conf.import.idu.satellite-category=Satellite Category
+ucmdb.conf.import.idu.docket-no=Docket No
+
+ucmdb.exception.sub.interface.importerror=Sub Interface import error: {0}
+ucmdb.exception.node.not.found=Node not found : {0}
+ucmdb.exception.node.interface.not.found.on.node=Node interface not found : {0} on node : {1}
+
+ucmdb.exception.type.not.found={0} type at line {1} not found
+ucmdb.exception.required.attribute=Attribute field should be filled at line {0}
+ucmdb.exception.required.value=Value field should be filled at line {0}
+ucmdb.exception.require.permission=You don't have permission to modify {0} at {1}
+ucmdb.exception.object.withId.not.found=Object with ID {0} not found
+
+ucmdb.exception.passive-element.importerror=Passive Element Import Error: {0}
+message.physicalConfigurationPanel.uniqueTemplateName=Another physical configuration have the same name, please choose another one.
+message.physicalConfigurationPanel.equipmentModel=Select an equipment model
+message.physicalConfigurationPanel.empty=The physical configuration Should be EMPTY, to use template
+
+ucmdb.conf.import.additional.info.object.id=Object Id
+ucmdb.conf.import.additional.info.object.type=Object Type
+ucmdb.conf.import.additional.info.attribute=Attribute
+ucmdb.conf.import.additional.info.value=Value
+ucmdb.conf.import.additional.info.category=Category
+ucmdb.conf.import.additional.info.note=Note
+
+ucmdb.conf.import.region.name=Region Name
+ucmdb.conf.import.region.abbreviation=Abbreviation
+ucmdb.conf.import.region.level=Level
+ucmdb.conf.import.region.parent=Parent Region
+
+ucmdb.exception.import.csv.region.highestLevel=Highest level should not have parent name {0}
+ucmdb.exception.import.csv.region.parentLevel={0} could note be parent of Region {1}
+ucmdb.exception.import.csv.region.parent.update=Cannot update the level because it's already connected to another region {0}
+ucmdb.general.exception.error.invalid.level.at.line=invalid Level {0} At Line {1}
+ucmdb.general.exception.error.saving.name.exist.at.line=Name already exist At line {1}
+ucmdb.error.general.import.max.region.name.at.line=Region Name Field Should Be Less Than 255 Characters At line {0}
+ucmdb.error.while.loading.area.levels=Error while loading area levels
+ucmdb.general.exception.error.invalid.parent.name=invalid Parent Name {0}
+
+ucmdb.conf.import.zone.id=ID
+ucmdb.conf.import.zone.name=Name
+ucmdb.conf.import.zone.type=Type
+ucmdb.conf.import.zone.parent.id=Parent Id
+ucmdb.conf.import.zone.parent.name=Parent Name
+ucmdb.conf.import.zone.area=Area
+ucmdb.conf.import.zone.x=X
+ucmdb.conf.import.zone.y=Y
+ucmdb.conf.import.zone.order=Order
+ucmdb.conf.import.zone.boundary.type=Boundary Type
+ucmdb.conf.import.zone.zone.category=Zone Category
+
+ucmdb.error.handler.zone.coordination=Invalid coordination : {0}
+ucmdb.error.handler.zone.missingCoordination=Missing coordination : {0}
+ucmdb.error.handler.zone.order=Invalid order : {0}
+ucmdb.error.handler.zone.category=Invalid Category : {0}
+ucmdb.error.handler.zone.id=Empty Zone id for : {0}
+ucmdb.error.handler.zone.parent=Parent Zone not found for : {0}
+ucmdb.error.handler.zone.area.value=Invalid area value for Zone : {0}
+
+ucmdb.view.node.add-buttom=New Node
+ucmdb.view.edit.passive-category.edit=Edit Catalog
+ucmdb.view.edit.passive-category.new=New Catalog
+ucmdb.view.edit.passive-node.edit=Edit Node
+ucmdb.view.edit.passive-node.new=New Node
+
+ucmdb.conf.import.cc.information.object.id=ObjectId
+ucmdb.conf.import.cc.information.node.type=Node Type
+ucmdb.conf.import.cc.information.cc1=CC1
+ucmdb.conf.import.cc.information.cc2=CC2
+ucmdb.conf.import.cc.information.trib.detail1=Trib Detail1
+ucmdb.conf.import.cc.information.trib.detail2=Trib Detail2
+ucmdb.conf.import.cc.information.transmission.mode=Transmission Mode
+ucmdb.conf.import.cc.information.description=Description
+ucmdb.conf.import.cc.information.bpcc1=Bpcc1
+ucmdb.conf.import.cc.information.bpcc2=Bpcc2
+
+ucmdb.exception.ccInfo.nodeType.shouldBeField = Node type should be field ({0}) at line {1}.
+ucmdb.exception.ccInfo.nodeObjectId.shouldBeField = Node object id should be field ({0}) at line {1}.
+ucmdb.exception.ccInfo.nodeObjectId.notFound =Node object id not found \: ({0}) at line {1}.
+ucmdb.exception.ccInfo.transmissionMode.shouldBeValid = Transmission Mode should be VC4, VC3, VC12, MBPS or E1 at line {0}.
+ucmdb.exception.ccInfo.cc1Cc2.shouldBeField =CC1 and CC2 should be field at line {0}.
+ucmdb.exception.ccInfo.trib1Trib2.shouldBeField =Trib1 and Trib2 should be field at line {0}.
+ucmdb.error.handler.undefinedNode=Undefined Node for ({0}).
+ucmdb.error.handler.invalid.capacity.at.line=Invalid Capacity At Line {0}
+ucmdb.error.handler.invalid.node.type.at.line=Invalid Node Type At Line {0}
+ucmdb.error.handler.invalid.for.configured.ring=Invalid {0} for Configured Ring {1}
+ucmdb.error.handler.has.same.ring={0} and {1} has same Ring Nes
+
+#Configured Ring
+ucmdb.conf.import.ring=Ring
+ucmdb.conf.import.ring.technology=Technology
+ucmdb.conf.import.ring.capacity=Capacity
+ucmdb.conf.import.ring.description=Description
+ucmdb.conf.import.ring.status=Status
+ucmdb.conf.import.ring.status.neId=NE Id
+ucmdb.conf.import.ring.status.isMaster=Is Master
+ucmdb.conf.import.ring.status.isBachUp=Is Backup
+
+#Naming Rules
+ucmdb.conf.import.naming.rules.node.type=Node Type
+ucmdb.conf.import.naming.rules.type=Type
+ucmdb.conf.import.naming.rule=Naming Rule
+
+#Port Connection
+ucmdb.conf.import.portConnection.src.ne.id=Source Node ID
+ucmdb.conf.import.portConnection.src.ne.type=Source Node Type
+ucmdb.conf.import.portConnection.src.ne.port.key=Source Port Key
+ucmdb.conf.import.portConnection.far.ne.id=Far Node ID
+ucmdb.conf.import.portConnection.far.ne.type=Far Node Type
+ucmdb.conf.import.portConnection.far.ne.port.key=Far Port Key
+ucmdb.conf.portConnection.src.node.is.not.found=Source Node is not found
+ucmdb.conf.portConnection.far.node.is.not.found=Far Node is not found
+ucmdb.conf.portConnection.src.port.is.not.found=Source Port is not found
+ucmdb.conf.portConnection.far.port.is.not.found=Far Port is not found
+
+ucmdb.exception.hss.missing.data=HSS\: {0} missing data...\n
+ucmdb.exception.hss.same.nameOrId=HSS with the same object id or name exists.
+ucmdb.exception.hss.name.less.characters=HSS Name should be less than 100 characters.
+ucmdb.exception.hss.id.less.characters=HSS Id should be less than 100 characters.
+
+ucmdb.exception.pgw.missing.data=PGW\: {0} missing data...\n
+ucmdb.exception.pgw.same.nameOrId=PGW with the same object id or name exists.
+ucmdb.exception.pgw.name.less.characters=PGW Name should be less than 100 characters.
+ucmdb.exception.pgw.id.less.characters=PGW Id should be less than 100 characters.
+ucmdb.error.handler.pgw.exist=The Pgw : ({0}, {1}) already exists!
+ucmdb.exception.pgw.importerror=Pgw Import Error: {0}
+
+#SRan Controller
+ucmdb.error.element.serial.number.is.empty=Element {0} serial number is empty
+ucmdb.exception.asset.serialNumber.uniqueness=Asset Uniqueness: Element {0} has Serial Number ({1}) that is already in use for the element {2}.
+ucmdb.conf.import.sran.controller.object.id=Object ID
+ucmdb.conf.import.sran.controller.name=SRanController Name
+ucmdb.conf.import.sran.controller.id=SRanController ID
+ucmdb.conf.import.sran.controller.site.id=Site ID
+ucmdb.conf.import.sran.controller.type=SRanController Type
+ucmdb.conf.import.sran.controller.status=Status
+
+#IP Prefix List in the Router
+ucmdb.exception.mplsService.ipprefixlist.assigned.route.map=IpPrefixList {0} for node {1} is not deleted, it is assigned to RouteMap
+ucmdb.exception.mplsService.name.not.found=Name not found in IpPrefixList for node {0}
+ucmdb.exception.mplsService.sequence.not.found=Sequence not found in {0} for node {1} and identifier {2}
+ucmdb.exception.mplsService.status.not.found=Status not found in {0} for node {1} and identifier {2}
+ucmdb.exception.mplsService.action.not.found=Action not found in {0} for node {1} and identifier {2}
+ucmdb.exception.mplsService.network.ip.not.found=Network IP not found in IpPrefixList for node {0} and name {1}
+ucmdb.exception.mplsService.mask.not.found=Mask not found in IpPrefixList for node {0} and name {1}
+
+#Access List in the Router
+ucmdb.exception.mplsService.accessList.assigned.route.map=AccessList {0} for node {1} is not deleted, it is assigned to RouteMap
+ucmdb.exception.mplsService.identifier.not.found=Identifier not found in AccessList for node {0}
+ucmdb.exception.mplsService.identifier.should.be.integer=Identifier {0} for {1} AccessList should be integer in Node {2}
+ucmdb.exception.mplsService.src.ip.not.found=Source IP not found in AccessList for node {0} and identifier {1}
+ucmdb.exception.mplsService.src.mask.not.found=Source Mask not found in AccessList for node {0} and identifier {1}
+
+#Neighbor Record
+ucmdb.exception.neighboring.record.already.existing=Neighbor Record already exists for Router
+ucmdb.exception.neighboring.local.far.node.should.be.filled=Local Node And Far Node should be filled for Neighbor Record
+ucmdb.exception.neighboring.local.router.doesnt.exist=Local Router doesn't exist for neighbor record
+ucmdb.exception.neighboring.far.router.doesnt.exist=Far Router doesn't exist for neighbor record
+ucmdb.exception.neighboring.local.far.port.should.be.filled=Local Port And Far Port should be filled for Neighbor Record
+ucmdb.exception.neighboring.local.far.portIp.should.be.filled=Local Port IP And Far Port IP should be filled for Neighbor Record
+ucmdb.exception.neighboring.local.port.doesnt.exist=Local Port doesn't exist on node for neighbor record
+ucmdb.exception.neighboring.far.port.doesnt.exist=Far Port doesn't exist on node for neighbor record
+ucmdb.exception.neighboring.neighbor.record.without.status.save.with.planned.status=Neighbor Record will be saved with status planned
+ucmdb.exception.neighboring.record.no.physical=Neighbor Record with logical port has no mapped physical ports
+ucmdb.exception.nothing="Nothing was passed"
+
+#IP Extended in the Access List in the Router
+ucmdb.exception.mplsService.dest.ip.not.found=Destination IP not found in AccessList for node {0} and identifier {1}
+ucmdb.exception.mplsService.dest.mask.not.found=Destination Mask not found in AccessList for node {0} and identifier {1}
+ucmdb.exception.mplsService.protocol.not.found=Protocol not found in AccessList for node {0} and identifier {1}
+
+#Route Policy in the Routing in the Router`
+ucmdb.exception.mplsService.route.map.identifier.not.found=Identifier not found in RouteMap for node {0}
+
+#validate Process Id
+ucmdb.exception.process.id.validator=Process Id must be greater than 0
+ucmdb.exception.process.id.exist=Process Id must be unique!
+
+
+ucmdb.conf.objectId= Object ID
+ucmdb.conf.nodeType=Node type
+ucmdb.conf.loopbackinterface.name=Name
+ucmdb.conf.loopbackinterface.ipAddress=IP address
+ucmdb.conf.loopbackinterface.mask=Subnet mask
+ucmdb.conf.loopbackinterface.gateway=Gateway
+ucmdb.conf.loopbackinterface.vlan=VLan
+ucmdb.conf.loopbackinterface.description=Description
+ucmdb.conf.loopbackinterface.deviceManagement=Is Device Management
+ucmdb.conf.adminStatus= Admin State
+ucmdb.conf.state=Line State
+ucmdb.exception.nodeNotFound=Node {0} not found!
+ucmdb.exception.ipAddress.notEmpty=Empty Ip Address for Interface ({0}) used by Node ''{1}''.
+ucmdb.exception.mask.notEmpty=Empty Mask for Interface ({0}) used by Node ''{1}''.
+ucmdb.exception.loopbackinterface.missing.data=Loopbackinterface\: {0} missing data...\n
+ucmdb.exception.objectId.notNull=ObjectId must be not null.
+ucmdb.exception.objectId.less.characters=ObjectId should be less than 100 characters.
+ucmdb.exception.nodeType.notNull=Object Type must be not null.
+ucmdb.exception.nodeType.less.characters=Object Type should be less than 100 characters.
+ucmdb.exception.type.notFound.objectType=Type {0} is not found!
+ucmdb.exception.nodeInterface.name.notNull=Interface Name must be not null.
+ucmdb.exception.nodeInterface.name.less.characters=Interface Name should be less than 100 characters.
+ucmdb.exception.process.id.exist=Process Id must be unique!=======
+ucmdb.exception.process.id.exist=Process Id must be unique!
+general.exception.missing.input=there is no data related to {0}
+error.osp.multiple_op_found=multiple optical suplitter with exchange code {0} and code {1}
+general.exception.error.saving=Error while saving {0}
+general.exception.error.loading=Error while loading {0}
+general.exception.error.deleting=Error while deleting {0}
+general.exception.error.updating=Error while updating {0}
+exception.missing.fields=Missing fields!
+exception.osplitterType.undefined.osplitter=Optical Splitter Type: {0} is undefined for Optical Splitter: {1}.
+exception.node.fillNameAndId=Name and ID should be filled
+exception.mdu.same.nameOrId=Same Name or Id
+error.osp.multiple_ap_found=Multiple AP found: AP[:{0}] [Exchange{1}]
+
+error.osp.multiple_dp_found==Multiple DP found: [DP: {0}] [Cabinet: {1}] [Exchange {2}]
+error.warehouseAsset.import.cannotUpdate = {0} cannot be updated as Warehouse Asset [{1}] is included in a Asset movement request.
+
+#Gnodeb
+ucmdb.exception.gnodeb.importerror=GNodeB Import Error: {0}
+ucmdb.exception.gnodeb.site.not.found=Site\: {0} not found for Trauboard\: {1}.
+ucmdb.exception.gnodeB.missing.data=GNodeB\: {0} missing data...\n
+ucmdb.exception.gnodeB.same.nameOrId=GNodeB with the same object id or name exists.
+ucmdb.exception.gnodeb.name.less.characters=GNodeB Name should be less than 100 characters.
+ucmdb.exception.gnodeB.id.less.characters=GNodeB Id should be less than 100 characters.
+ucmdb.error.handler.gnodeB.role5g.exist=Exist Role5G with same name of GNodeB: {0}.
+
+ucmdb.conf.import.gnodeb.object.id=Object ID
+ucmdb.conf.import.gnodeb.name=GNodeB Name
+ucmdb.conf.import.gnodeb.site.id=Site ID
+ucmdb.conf.import.gnodeb.type=GNodeB Type
+ucmdb.conf.import.gnodeb.operator=Operator
+ucmdb.conf.import.gnodeb.parent.mme=Parent MMEs
+ucmdb.conf.import.gnodeb.parent.sgw=Parent SGWs
+
+#nodeport
+ucmdb.exception.nodeinterface.importerror=Nodeinterface import error: {0}
+
+#sitecomponent
+ucmdb.conf.import.site-component.node-id=Node ID
+ucmdb.conf.import.site-component.node-type=Node Type
+ucmdb.conf.import.site-component.physical-id=Physical ID
+ucmdb.conf.import.site-component.comments=Comments
+ucmdb.conf.import.site-component.tx-medium=TX medium
+ucmdb.conf.import.site-component.north-bound-tx-type=North Bound Tx Type
+ucmdb.conf.import.site-component.total-number-of-physical-sites-connected=Total Number of Physical Sites connected
+ucmdb.conf.import.site-component.total-number-of-links=Total number of Links
+ucmdb.conf.import.site-component.far-end-site-ids=Far End Site ID's
+ucmdb.conf.import.site-component.no-of-1plus1-links=No of 1+1 Links
+ucmdb.conf.import.site-component.ring-details=Ring Details
+ucmdb.conf.import.site-component.north-bound=North Bound
+ucmdb.conf.import.site-component.msan-gponid=MSAN/GPON ID
+ucmdb.conf.import.site-component.ranid=RAN ID
+ucmdb.conf.import.site-component.power-type=Power type
+ucmdb.conf.import.site-component.battery-backup-status=Battery Backup Status (OK/NOT OK)
+ucmdb.conf.import.site-component.engineer=Engineer
+ucmdb.conf.import.site-component.site-type=Site type
+ucmdb.conf.import.site-component.tower-type=Tower Type
+ucmdb.conf.import.site-component.tower-height=Tower Height (Meters)
+ucmdb.conf.import.site-component.coloc-other-operator=Coloc Other Operator (Site Name)
+ucmdb.conf.import.site-component.indoor-outdoor=Indoor /Outdoor
+ucmdb.conf.import.site-component.access=Access ?
+ucmdb.conf.import.site-component.key-required=Key required ?
+ucmdb.conf.import.site-component.key-location=Key Location ?
+ucmdb.conf.import.site-component.remarks=Remarks
+ucmdb.conf.import.site-component.km-from-hub-location=KM from Hub location
+ucmdb.conf.import.site-component.data-owner=Data Owner
+ucmdb.conf.import.site-component.site-classification=Site Classification
+
+#Rsvp
+ucmdb.conf.rsvp.objectId=Object ID
+ucmdb.conf.rsvp.sourceNode.objectId=Source Object ID
+ucmdb.conf.rsvp.destinationNode.objectId=Destination Object ID
+ucmdb.conf.rsvp.flowType=Flow Type
+ucmdb.conf.rsvp.flowLoad=Flow Load
+
+#Hsrp
+ucmdb.conf.hsrp.objectId=Object ID
+ucmdb.conf.hsrp.nodeType=Node Type
+ucmdb.conf.hsrp.nodeInterfaceName=Interface Name
+ucmdb.conf.hsrp.subInterfaceIndex=SubInterface Index
+ucmdb.conf.hsrp.ipAddress=IP Address
+ucmdb.conf.hsrp.subnetMask=SubNet Mask
+ucmdb.conf.hsrp.gateway=Gateway
+ucmdb.conf.hsrp.hsrpGroup=Group
+ucmdb.conf.hsrp.hsrpPriority=Priority
+ucmdb.conf.hsrp.vlanId=S-VLAN
+ucmdb.conf.hsrp.hsrpType=Protocol
+ucmdb.conf.hsrp.track=Track
+ucmdb.conf.hsrp.reducation=Reduction/Decrement
+ucmdb.conf.hsrp.authentication=Authentication
+
+ucmdb.exception.missingdata.line.noColumn.affected=\nMissing data at line {0}\: No column is affected for the parameter {1}\! \n
+
+#logical configuearion import
+ucmdb.conf.import.logical-configuearion.objectId=Object ID
+ucmdb.conf.import.logical-configuearion.nodeType=NE Type
+ucmdb.exception.logical-configuration.importerror=Logical Configuration import error: {0}
+
+#Neighboard
+ucmdb.exception.local.port.not.exist=Local Port {0} doesn't exist on node {1} for neighbor record
+ucmdb.exception.local.port.not.have.an.ipAddress=Local Port {0} doesn't have an IP address on node {1} for neighbor record
+ucmdb.exception.far.port.not.exist=Far Port {0} doesn't exist on node {1} for neighbor record													
+ucmdb.exception.far.port.not.have.an.ipAddress=Far Port {0} doesn't have an IP address on node {1} for neighbor record			
+ucmdb.conf.neighboring.local.node=Local Node
+ucmdb.conf.neighboring.local.ip=Local IP
+ucmdb.conf.neighboring.far.node=Far Node
+ucmdb.conf.neighboring.far.ip=Far IP
+ucmdb.conf.neighboring.description=Description
+ucmdb.conf.neighboring.hold.time=Hold Time
+ucmdb.conf.neighboring.status=Status
+ucmdb.conf.neighboring.local.port=Local Port
+ucmdb.conf.neighboring.far.port=Far Port
+exception.copperDistributionFrameType.undefined=Copper Distribution Frame Type not found: {0}
+exception.site.does.not.exist=The following Site is not found! {0}
+ucmdb.exception.odfType.exist=odfType doesn't exist {0}
+exception.ont.undefined.type=ontType doesn't exist {0}
+ucmdb.exception.duplicated.data=data already exist {0}
+ucmdb.exception.ont.same.nameOrId=same name or id {0}
+
+ucmdb.exception.address.wrong.latitude=Invalid Latitude Value
+ucmdb.exception.address.wrong.longitude=Invalid Longitude Value
+ucmdb.exception.parenthubsite.id.notfound=parent Hub Site not found {0} {1}
+ucmdb.passiveCatalog.error.msg=Please select a category that has related passive catalog items.
+
+#IP Routing Protocol
+ucmdb.conf.ip.routing.table.objectId=Object ID
+ucmdb.conf.ip.routing.table.nodetypemodel=Node Type Model
+ucmdb.conf.ip.routing.table.routing.Protocol=Routing Protocol
+ucmdb.conf.ip.routing.table.network=Network IP
+ucmdb.conf.ip.routing.table.mask=Mask
+ucmdb.conf.ip.routing.table.next.hop.ip=Next Hope IP
+ucmdb.conf.ip.routing.table.admin.cost=Admin Cost
+ucmdb.conf.ip.routing.table.metric=Metric
+ucmdb.conf.ip.routing.table.local.interface=Local Interface
+ucmdb.conf.ip.routing.table.age=Age
+ucmdb.conf.ip.routing.table.description=Description
+ucmdb.conf.ip.routing.table.status=Status
+
+#Capacity Planning Info
+ucmdb.exception.node.type.should.be.filled=Node type should be field for : {0} 
+ucmdb.exception.node.name.should.be.filled=Node Name should be field for : {0} 
+ucmdb.exception.node.type.is.not.found=Node type is not found for : {0}
+ucmdb.exception.maxvc12.cross.connection.should.be.integer=MaxVc12 Cross Connection should be integer for node : {0}
+ucmdb.exception.maxvc3.cross.connection.should.be.integer=MaxVc3 Cross Connection should be integer for node : {0}
+ucmdb.exception.maxvc4.cross.connection.should.be.integer=MaxVc4 Cross Connection should be integer for node : {0}
+ucmdb.exception.maxvc4.cross.connection.should.be.number=MaxVc4 Cross Connection should be Number for node : {0}
+ucmdb.exception.node.not.found=Node not found for : {0}
+ucmdb.conf.capacity.planning.info.nodeType=Node type
+ucmdb.conf.capacity.planning.info.object.name=Object Name
+ucmdb.conf.capacity.planning.info.maxE1.VC12=Max E1/VC12 Cross Connection
+ucmdb.conf.capacity.planning.info.maxVC3=Max VC3 Cross Connection
+ucmdb.conf.capacity.planning.info.maxVC4=Max VC4 Cross Connection
+ucmdb.conf.capacity.planning.info.max.mbps.switching=Max Mbps Switching
+
+ucmdb.exception.probe.fill.router.id=Router Id should be field for : {0}
+ucmdb.exception.probe.router.id.should.be=Router Id should be ObjectId or Node Name for : {0}
+ucmdb.exception.probe.fill.prob.id=Probe Id should be field for : {0}
+
+#Probe
+ucmdb.conf.import.probe.routerId=Router ID
+ucmdb.conf.import.probe.probeId=Probe ID
+ucmdb.conf.import.probe.probeName=Probe Name
+ucmdb.conf.import.probe.probeType=ProbeType
+ucmdb.conf.import.probe.probeOwner=Probe Owner
+ucmdb.conf.import.probe.routerProbeName=Router Probe Name
+ucmdb.conf.import.probe.destinationIpAddress=Destination Ip Address
+ucmdb.conf.import.probe.destinationHost=Destination Host
+ucmdb.conf.import.probe.frequency=Frequency
+ucmdb.conf.import.probe.numberOfPackets=Number Of Packets
+ucmdb.conf.import.probe.description=Description
+
+#Transmission Link
+ucmdb.exception.link.coudnt.moved.from.existingLink.to.leasedLineCatalogBean=Line {0}: Link {1} could not be moved from {2} to {3}
+ucmdb.exception.link.coudnt.changed.fromTo=Line {0}: Link {1} could not be changed from {2} to {3}
+ucmdb.exception.line.error=Line {0}: {1}
+ucmdb.exception.line.unknown.leased.line.catalog=Line {0}: unknown Leased Line Catalog!
+ucmdb.exception.line.non.filled.leased.line.catalog=Line {0}: non-filled Leased Line Catalog!
+ucmdb.exception.line.unknow.filled.transmission.mode=Line {0}: unknown or non-filled Transmission Mode
+ucmdb.exception.line.unknow.filled.transmission.technology=Line {0}: unknown or non-filled Transmission Technology
+ucmdb.exception.line.unknow.filled.medium.type=Line {0}: unknown or non-filled Medium Type
+ucmdb.exception.line.invalid.link.type.mame=Line {0}: invalid link type name!
+ucmdb.exception.error.while.creating.updating.link=Error while creating/updating link: {0} - {1}
+
+#Service Instance Interface
+ucmdb.exception.serviceInstance.bdi.notExist=Bridging Domain Interface {0} not exists!
+ucmdb.exception.serviceInstance.shouldAssign.to.bdi=Service Instance {0} should assign to a bridge domain.
+ucmdb.exception.serviceInstance.vid.wrongFormat=VID {0} : Wrong format.
+ucmdb.exception.serviceInstance.missing.data=Service Instance Interface: {0} missing data...
+ucmdb.exception.serviceInstance.interface.notNull=Physical interface must be not null.
+ucmdb.exception.serviceInstance.interface.less.characters=Physical interface should be less than 100 characters.
+ucmdb.exception.serviceInstance.name.notNull=Service Instance name must be not null.
+ucmdb.exception.serviceInstance.name.wrongFormat=Wrong ServiceInstance Name format {0}, it should be  'service-instance xxx' / xxx is a number.
+ucmdb.exception.bdInterface.name.wrongFormat=Wrong BDI Name format {0}, it should be  BDIxxx / xxx is a number.
+ucmdb.exception.serviceInstance.type.notNull=Service instance type must be not null;
+ucmdb.exception.serviceInstance.type.notvalid={0} is not a Service Instance Type.
+ucmdb.exception.physicalConfiguration.stateShouldBeFiled=State should be filled
+ucmdb.exception.serviceInstance.stateIncorrect={0}: Service Instance Interface State should be Up or Down
+ucmdb.exception.serviceInstance.encapsulation.notNull=Encapsulation must be not null.
+ucmdb.exception.serviceInstance.encapsulation.incorrect={0}: Service Instance Interface Encapsulation is incorrect
+ucmdb.exception.serviceInstance.vid.shouldFilled=VID must be not null.
+ucmdb.exception.serviceInstance.serviceInsId.notNull=Service Instance Id must be not null.
+ucmdb.exception.serviceInstance.notFoundforNode=Cannot find Service Instance Interface with id: {0} on interface : {1} for Node: {2}
+
+#Logical Interface
+ucmdb.exception.subInterface.notFoundforNode=Cannot find subinterface with index: {0} on interface index: {1} for Node: {2}
+ucmdb.exception.portChannel.associated.to.nodeinterfaces=Port Channel interface {0} could not be deleted it is assoiated to nodeinterfaces
+ucmdb.exception.bdInterface.associated.to.serviceInstanceInterfaces=BD interface {0} could not be deleted it is used by service instance interface(s).
+ucmdb.exception.interface.name.already.exist=Interface Name already exist for this node
+ucmdb.exception.gateway.wrongFormat=Gateway IP has wrong format {0}
+ucmdb.exception.ipandGateway.couldntbe.same=IP and Gateway @ couldn''t be the same
+ucmdb.exception.prefix.wrongentry=[Prefix] wrong entry.
+ucmdb.exception.updateLoopBackInterface.loopBackInterface.notFound=Logical interface not found.
+ucmdb.exception.vpn.reserved=Vrf {0} could not be used it is reserved
+ucmdb.exception.vlanTag.should.be.number=S-VlanTag should be number: {0}
+ucmdb.exception.vlanTag.outside.limit=S-Vlan Tag should be between 0 and 4095
+ucmdb.exception.vlanTag.cannot.use.reserved.vlan=Vlan {0} is Reserved
+ucmdb.exception.ipAddress.notNull=IP address must be not null.
+ucmdb.exception.prefix.notNull=Prefix must be not null.
+ucmdb.exception.ipv6.already.inuse=IP v6 {0} is already in use on {1}
+ucmdb.exception.ipdata.belongs.to.reservedIPRange=Ip Data {0} could not be used, it belongs to a reserved IP Range {1} - {2}
+ucmdb.exception.subInterfaceIndex.notNull=SubInterface Index must be not null.
+ucmdb.exception.mask.notNull=Mask must be not null.
+ucmdb.exception.interface.notFoundforNode=Interface {0} not found for node {1}
+ucmdb.exception.nodeId.notNull=NodeId must be not null.
+ucmdb.exception.ipInterfaceProtocol.nepInterfaceId.notNull=NepInterfaceId must be not null.
+ucmdb.exception.vrfId.notNull=Vrf Id must be not null.
+ucmdb.exception.vrf.notFound=Vrf not found;
+ucmdb.exception.hsrpRecord.notFound=HSRP Protocol not found.
+ucmdb.exception.mplsService.saveIpInterfaceProtocol.wrongEntryOfKey=Wrong entry of key in the map.
+
+ucmdb.exception.asset.rfid.uniqueness=Asset Uniqueness\:Element {0} has RfId ({1}) that is already in use for the element {2}.
+ucmdb.exception.asset.imported.rfid.uniqueness=Asset Uniqueness\:Element {0} has RfId ({1}) tha is already imported.
+ucmdb.exception.asset.tag.uniqueness=Asset Uniqueness\:Element {0} has Tag ({1}) that is already in use for the element {2}.
+ucmdb.successfully.added={0} is successfully added
+
+#EricssonIduTerminalAndFarEndId
+ucmdb.conf.import.ericssonTerminalId.idu=IDU
+ucmdb.conf.import.ericssonTerminalId.slot=Slot
+ucmdb.conf.import.ericsson.terminalId=Terminal ID
+ucmdb.conf.import.ericssonTerminalId.farEndId=Far End ID
+
+#Interface Configuration
+ucmdb.error.missing.ne.type=Missing NE Type
+ucmdb.error.missing.ne.name=Missing NE Name
+ucmdb.error.missing.interface.key=Missing Interface Key: {0} {1}
+ucmdb.error.missing.interface.key=Missing Interface Status: {0} {1} {2}
+ucmdb.error.unknown.ne.type=Unknown NE Type
+ucmdb.error.ne.not.found=NE not found
+ucmdb.error.interface.not.found=Interface not found
+ucmdb.error.interface.status.not.found=Interface Status not found
+ucmdb.conf.import.interface.config.ne.type=NE Type
+ucmdb.conf.import.interface.config.ne.object.id=NE Object ID
+ucmdb.conf.import.interface.config.interface=Interface
+ucmdb.conf.import.interface.config.status=Status
+
+#Site WareHouse Association
+ucmdb.conf.import.sitewarehouseassociation.siteidname=Site Id/Name
+ucmdb.conf.import.sitewarehouseassociation.warehouseidname=Warehouse Id/Name
+
+#Custom NE Association
+ucmdb.conf.import.customNe.NeType=NE Type
+ucmdb.conf.import.customNe.NeID=NE ID
+ucmdb.conf.import.customerNeRelation.customerId=Customer ID
+ucmdb.conf.import.salNeRelation.sla.category=SLA Category
+ucmdb.conf.import.customNe.service.account=Service account
+ucmdb.conf.import.customNe.configured.Ring=Configured Ring
+ucmdb.exception.missing.invalid.field={0} is an invalid value for field {1}
+ucmdb.exception.missing.invalid.ne.id=No {0} has the id {1}
+ucmdb.exception.neRelation.customer.exists=Relation {0} {1} exist For NE Relation for Node: {2}
+ucmdb.exception.missing.invalid.neType.objectId=No {0} with Object Id: {1}
+ucmdb.exception.missing.invalid.value.neRelation.ofNode.associatedToService.account.number={0} has invalid value {1}. For NE Relation of Node: {2} associated to Service account Number: {3}
+
+ucmdb.conf.mux.nodeType = Node Type
+ucmdb.conf.mux.objectId = Object id
+ucmdb.conf.mux.applyMux = Apply mux
+ucmdb.conf.mux.muxMode = Multiplexing Mode
+ucmdb.conf.mux.muxRatio = General Mux Ratio (%)
+ucmdb.conf.mux.af11MuxRatio = AF11 Mux Ratio (%)
+ucmdb.conf.mux.af12MuxRatio = AF12 Mux Ratio (%)
+ucmdb.conf.mux.beRatio = BE Mux Ratio (%)
+ucmdb.conf.mux.muxParam1 = Mux param 1
+ucmdb.conf.mux.muxParam2 = Mux param 2
+ucmdb.view.multiplexing.radio.report =Multiplexing ratio
+ucmdb.view.route.hops.check.report=Route Hops Check
+ucmdb.view.routeView.routeName=Route Name
+ucmdb.view.routeView.sourceNe=Source NE
+ucmdb.view.routeView.destinationNe=Destination NE
+ucmdb.view.routeView.sourceSiteName=Source Site Name
+ucmdb.view.routeView.techno=Techno
+ucmdb.view.routeView.routeType=Route Type
+ucmdb.view.routeView.siteLoop=Site Loop
+ucmdb.view.routeView.neLoop=Ne Loop
+ucmdb.view.routeView.protection=Protection - Main site hops
+ucmdb.view.non.routed.site.report=Non-Routed Sites
+ucmdb.view.nonRoutedSiteView.siteName=Site Name
+ucmdb.view.nonRoutedSiteView.adjSites=#of Adjacent Sites
+ucmdb.view.nonRoutedSiteView.adjRoutedSites=#of Adjacent Routed Sites
+ucmdb.view.nonRoutedSiteView.dependentSites=#of Dependent sites
+ucmdb.view.nonRoutedSiteView.misc=#of Misc
+ucmdb.view.nonRoutedSiteView.ran=#of RAN
+ucmdb.view.nonRoutedSiteView.ranController=#of RAN Controller
+ucmdb.view.nonRoutedSiteView.core=#of Core
+ucmdb.view.virtual.interface.service=Service
+ucmdb.exception.logicalInterface.importerror=Logical Interface Import Errors
+ucmdb.conf.import.objectId=Object ID
+ucmdb.conf.import.nodeType=Node Type
+ucmdb.conf.import.interface=Interface
+ucmdb.conf.import.ipData.ipAddress=IP Address
+ucmdb.conf.import.ipData.subnetMask=SUBNet Mask
+ucmdb.conf.import.ipDataV6.ipAddress=IPV6 Address
+ucmdb.conf.import.ipDataV6.prefix=Prefix
+ucmdb.conf.import.linkLocalAddress=Link Local Address
+ucmdb.conf.import.vrf=VRF
+ucmdb.conf.import.description=Description
+ucmdb.conf.import.vlan.vlanId=S-VLAN
+ucmdb.conf.import.vlan.trunk=Vlan Trunk
+ucmdb.conf.import.interface.physicalAddress=MAC
+ucmdb.conf.import.vlan.cvlanId=C-VLAN
+ucmdb.conf.import.adminStatus=Admin State
+ucmdb.conf.import.state=Line State
+
+ucmdb.exception.objectId.notNull=ObjectId must be not null.
+ucmdb.exception.objectId.less.characters=ObjectId should be less than 100 characters.
+ucmdb.exception.nodeType.notNull=Object Type must be not null.
+ucmdb.exception.nodeType.less.characters=Object Type should be less than 100 characters.
+ucmdb.exception.vlanId.wrongFormat=VLan Id wrong format.
+
+ucmdb.physical-configuration.import.node-type=Node Type
+ucmdb.physical-configuration.import.objectId=Object ID
+ucmdb.physical-configuration.import.cabinet=Cabinet
+ucmdb.physical-configuration.import.shelf=Shelf
+ucmdb.physical-configuration.import.slot=Slot
+ucmdb.physical-configuration.import.index-on-slot=Index On Slot
+ucmdb.physical-configuration.import.board-type=Board Type
+ucmdb.physical-configuration.import.protection-board=Protection board
+ucmdb.physical-configuration.import.merged-board=Merged board
+ucmdb.physical-configuration.import.interface-type=Interface type
+ucmdb.physical-configuration.import.index-on-board=Index on board
+ucmdb.physical-configuration.import.line-state=Line State
+ucmdb.physical-configuration.import.transceiver-description=Transceiver Description
+ucmdb.physical-configuration.import.terminal-id=Terminal Id
+ucmdb.physical-configuration.import.far-end-id=FarEnd Id
+ucmdb.physical-configuration.import.caption=Caption
+ucmdb.physical-configuration.import.admin-state=Admin State
+ucmdb.physical-configuration.import.support-pmp=Support PMP
+ucmdb.physical-configuration.import.support-xpic=Support XPIC
+ucmdb.physical-configuration.import.xpic-board=XPIC Board
+ucmdb.physical-configuration.import.interface-status=Interface Status
+
+ucmdb.exception.physicalConfiguration.missingData={0}\: {1} missing data... \n
+ucmdb.exception.physicalConfiguration.nodeNotFound=Node not found \n
+ucmdb.view.network.vlanInterface=Vlan
+ucmdb.exception.physicalConfiguration.slotShouldBeFilled=Slot index should be filled \n
+ucmdb.exception.physicalConfiguration.indexOnSlot=Index on slot should be filled \n
+ucmdb.exception.physicalConfiguration.slotGreaterThenZero={0}\: Slot index should be greater then 0 \n
+ucmdb.exception.physicalConfiguration.indexOnSlotGreaterThenZero={0}\: Index on slot should be greater then 0 \n
+ucmdb.exception.physicalConfiguration.indexOnBoardGreaterThenZero={0}\: Index on Board should be greater then 0 \n
+ucmdb.exception.physicalConfiguration.indexOnBoardShouldBeNumber={0}\: Index on board should be a number \n
+ucmdb.exception.physicalConfiguration.slotShouldBeNumber={0}\: Slot index should be a number \n
+ucmdb.exception.physicalConfiguration.indexOnSlotShouldBeNumber={0}\: Index on slot should be a number \n
+ucmdb.exception.physicalConfiguration.invalidBoardDictionnary={0}\: is not Board dictionary \n
+ucmdb.exception.physicalConfiguration.invalidInterfaceType={0}\: is not a valid Interface type \n
+ucmdb.exception.physicalConfiguration.stateIncorrect={0}\: Interface State should be Up or Down \n
+ucmdb.exception.physicalConfiguration.cabinetShouldBeFilled=Cabinet index should be filled \n
+ucmdb.exception.physicalConfiguration.cabinetGreaterThenZeroSlot=Cabinet index should be greater then 0 \n
+ucmdb.exception.physicalConfiguration.cabinetShouldBeNumber=Cabinet index should be a number \n
+ucmdb.exception.physicalConfiguration.shelfShouldBeFilled=Shelf index should be filled \n
+ucmdb.exception.physicalConfiguration.shelfImportedShouldHaveShelfIndex=Shelf index is missing for shelf ID : {0} , shelf model : {1} , Object ID : {2} \n
+ucmdb.exception.physicalConfiguration.CabinetImportedShouldHaveCabinetIndex=Cabinet index is missing for Cabinet ID : {0} , Object ID : {1} \n
+ucmdb.exception.physicalConfiguration.SlotImportedShouldHaveSlotIndex=Slot index is missing for Slot ID : {0} , Object ID : {1} \n
+ucmdb.exception.physicalConfiguration.shelfGreaterThenZero=Shelf index should be greater then 0 \n
+ucmdb.exception.physicalConfiguration.shelfShouldBeNumber=Shelf index should be filled \n
+ucmdb.exception.physicalConfiguration.invalidInterfaceTypeShouldBeFiled= Interface type should be field \n
+ucmdb.exception.physicalConfiguration.indexOnBoardShouldBeFiled=Index on board should be field \n
+ucmdb.exception.physicalConfiguration.stateShouldBeFiled=State should be filled \n
+ucmdb.exception.physicalConfiguration.transceiverDescription={0}\: is not a transceiver code \n
+ucmdb.exception.physicalConfiguration.transceiver={0}\: this type is not Transceiver \n
+ucmdb.exception.physicalConfiguration.duplicatedIpAddress=Duplicated IP Address\: {0}\n
+ucmdb.exception.physical-configuration.importerror=Physical Configuration Import Error: {0}
+ucmdb.exception.serviceInstance.encapsulation.incorrect={0}\: Service Instance Interface Encapsulation is incorrect \n
+
+ucmdb.view.network.port.channel=port Channel
+	ucmdb.conf.interface.physicalAddress=MAC
+ucmdb.conf.import.destination=Destination
+ucmdb.conf.import.path=Path
+ucmdb.conf.import.interfaceId=InterfaceId
+ucmdb.conf.import.metric=Metric
+ucmdb.conf.import.protocol=Protocol
+
+#Group
+ucmdb.conf.import.group.name=Group Name
+ucmdb.conf.import.group.color=Group Color
+ucmdb.conf.import.group.lineWidth=Group LineWidth
+ucmdb.conf.import.group.lineStroke=Group LineStroke
+
+#Category
+ucmdb.conf.import.category.name=Category Name
+ucmdb.conf.import.category.description=Category Description
+ucmdb.conf.import.parent.category=Parent Category
+ucmdb.conf.import.category.attribute-name=Attribute Name
+ucmdb.conf.import.category.attribute-type=Attribute Type
+ucmdb.conf.import.category.mandatory=Mandatory
+ucmdb.exception.category.importerror=Category import error: {0}
+
+#Mux Ratio
+ucmdb.conf.import.mux.nodeType = Node Type
+ucmdb.conf.import.mux.objectId = Object Id
+ucmdb.conf.import.mux.applyMux = Apply mux
+ucmdb.conf.import.mux.muxMode = Multiplexing Mode
+ucmdb.conf.import.mux.muxRatio = General Mux Ratio (%)
+ucmdb.conf.import.mux.af11MuxRatio = AF11 Mux Ratio (%)
+ucmdb.conf.import.mux.af12MuxRatio = AF12 Mux Ratio (%)
+ucmdb.conf.import.mux.beRatio = BE Mux Ratio (%)
+ucmdb.conf.import.mux.muxParam1 = Mux param 1
+ucmdb.conf.import.mux.muxParam2 = Mux param 2
+
+ucmdb.conf.import.operator.name=Name
+ucmdb.conf.import.operator.color=Color
+ucmdb.exception.operator.missing.data=Operator missing data...\n
+ucmdb.exception.node.fillNameAndId=Name and ID should be filled
+ucmdb.exception.operator.name.less.characters=Operator Name should be less than 100 characters.
+ucmdb.exception.operator.fillColor=The Color should be filled
+ucmdb.error.handler.operator.exist=The Operator : ({0}) already exists!
+ucmdb.error.handler.operator.successfullyAdded=Operator {0} has been added successfully.
+ucmdb.exception.operator.samename=Operator with the same name exists.\n
+ucmdb.exception.operator.samecolor=Operator with the same color exists.\n
+
+
+
+#Lambda Route Builder
+ucmdb.view.route.builder=Route Builder
+ucmdb.view.route.next.interface=Next Interface
+ucmdb.view.route.btn.add=Add
+ucmdb.view.route.btn.undo=Undo
+ucmdb.view.route.btn.clear=Clear
+ucmdb.view.route.current=Current
+ucmdb.view.route.not.initialized=Not initialized
+ucmdb.view.route.placeholder=Select next interface...
+ucmdb.view.route.reached.target=Reached Target
+
+#Lambda Routes Tab
+ucmdb.view.tab.lambda.routes=Lambda Routes
+
+#Rename
+ucmdb.view.rename.element=Rename Element
+ucmdb.view.rename.lambda.service=Rename Lambda Service
+ucmdb.view.new.name=New Name
+ucmdb.view.rename.success=Renamed successfully
+
+#Lambda Service Exceptions
+exception.lambda.service.not.found=Lambda Service not found
+# Service Account NE Relation - Basic validations
+ucmdb.exception.serviceaccount.missing.node=Node is required to associate a service account
+ucmdb.exception.serviceaccount.missing.versionid=Version ID is required
+ucmdb.exception.serviceaccount.missing.account=Service account is required
+ucmdb.exception.serviceaccount.missing.neid=Node ID is required
+ucmdb.exception.serviceaccount.missing.netype=Node type is required
+ucmdb.exception.serviceaccount.missing.relation=Service account relation is required
+
+# Duplicates / business rules
+ucmdb.exception.serviceaccount.already.exists.for.node=Service account {0} is already associated with node {1}
+ucmdb.exception.serviceaccount.invalid.accountnumber=Invalid or already used service account number: {0}
+ucmdb.exception.serviceaccount.notfound=Service account not found: {0}
+
+# Generic operations (kept for consistency)
+ucmdb.general.exception.error.loading=Error loading {0}
+ucmdb.general.exception.error.saving=Error saving {0}
+ucmdb.general.exception.error.deleting=Error deleting ServiceAccountNeRelations
+
+
+
+ucmdb.exception.transmissionLink.site.not.found=Site\: {0} not found for Transmission Link\: {1}.
+ucmdb.exception.linkException.node1=Missing data for transmission link: {0}, cannot find Node1: {1}
+ucmdb.exception.linkException.node2=Missing data for transmission link: {0}, cannot find Node2: {1}
+ucmdb.exception.linkException.node1BoardType1Interface=Node {0} Port {1} couldn''t be connected to {2} port {3}. Port {1} is not found for link {4} .
+ucmdb.exception.linkException.node2BoardType2Interface=Node {0} Port {1} couldn''t be connected to {2} port {3}. Port {1} is not found for link {4}.
+ucmdb.exception.linkException.typeNotDefinedForLink=Transmission link type is null for link\: {0}
+ucmdb.error.handler.trLink.exist=The Transmission Link : ({0}) already exists!
+ucmdb.exception.linkException.congestionThreshold.isEmpty=congestion Threshold is empty/smaller than limit/not a real for {0} Therefore it is taking value belong to Transmission link type
+ucmdb.exception.linkException.capacity.isEmpty = Capacity is empty {0} Therefore it is taking the default Transmission Link Type value.
+ucmdb.exception.linkException.maxE1Capacity.isEmpty = Max E1 apacity is empty {0} Therefore it is taking the default Transmission Link Type value.
+ucmdb.error.handler.trLink.successfullyAdded=Transmission Link {0} has been added successfully.
+ucmdb.error.handler.trLink.interfaceStatusTurnToUp=Interface {0} is turned from down to up for Transmission Link {1}
+ucmdb.exception.transmissionLink.error=for transmission link\: {0}
+ucmdb.exception.unexpectedError.redimension=Unexpected Error in Redimension
+ucmdb.exception.transmissionLink.site.not.found=Site\: {0} not found for Transmission Link\: {1}.
+ucmdb.exception.linkException.nodeNotFound = Missing data for transmission link: {0}, cannot find Node: {1}
+ucmdb.import.conf.site1=From Site
+ucmdb.import.conf.site2=To Site
+ucmdb.import.conf.node1=Node 1
+ucmdb.import.conf.node1.type=Node 1 Type
+ucmdb.import.conf.node2=Node 2
+ucmdb.import.conf.node2.type=Node 2 Type
+ucmdb.import.conf.board1.type=Board 1 Type
+ucmdb.import.conf.board2.type=Board 2 Type
+ucmdb.import.conf.node.interface1=Node Interface 1
+ucmdb.import.conf.node.interface2=Node Interface 2
+ucmdb.import.conf.link.type=Link type
+ucmdb.import.conf.link.value=Link value
+ucmdb.import.conf.link_date=Link Date
+ucmdb.import.conf.requester=Requester
+ucmdb.import.conf.congestionThredshold=Congestion Threshold
+ucmdb.import.conf.max.e1.links=Max E1 Capacity
+ucmdb.import.conf.capacity =Capacity
+ucmdb.import.conf.enabled_rlag=RLAG N+0/1+1
+ucmdb.import.conf.link.direction=Direction
+ucmdb.import.conf.link.sourceindex=Source Index
+ucmdb.import.conf.link.status=Status
+ucmdb.import.conf.externalCode=ExternalCode
+ucmdb.import.conf.transmission.link.id=Transmission Link ID
+ucmdb.import.conf.from.site=From Site
+ucmdb.import.conf.to.site=To Site
+ucmdb.import.conf.node1.type=Node 1 Type
+ucmdb.import.conf.node1=Node 1
+ucmdb.import.conf.node2.type=Node 2 Type
+ucmdb.import.conf.node2=Node 2
+ucmdb.import.conf.board1.type=Board 1 Type
+ucmdb.import.conf.board2.type=Board 2 Type
+ucmdb.import.node.interface1=Node Interface 1
+ucmdb.import.node.interface2=Node Interface 2
+ucmdb.import.conf.link.type=Link type
+ucmdb.import.conf.linkName=Link Name
+ucmdb.import.conf.link_date=Link Date
+ucmdb.import.conf.requester=Requester
+ucmdb.import.conf.congestionThredshold=Congestion Threshold
+ucmdb.import.conf.max.e1.links=Max E1 Capacity
+ucmdb.import.conf.capacity =Capacity
+ucmdb.import.conf.enabled_rlag=RLAG N+0/1+1
+ucmdb.import.conf.link.direction=Direction
+ucmdb.import.conf.sourceIndex=Source Index
+ucmdb.import.conf.netStatus=Status
+ucmdb.error.saving.physical.configuration=Error while saving Physical Configuration for Node: {0} - {1}
+# Error Messages for MDF Copy
+ucmdb.general.error.invalid_parameters=Invalid parameters provided for the copy operation.
+ucmdb.general.error.mdf_not_found=Source MDF with ID {0} could not be found in the database.
+ucmdb.general.error.no_cabinets_found=No cabinets were found to copy from source MDF: {0}.
+ucmdb.general.error.target_mdf_missing=Target MDF '{0}' does not exist in the current version.
+ucmdb.general.error.copy_operation_failed=The copy operation finished with errors: {0}
+# Clés pour saveOdfMagazineCfg
+# Clés pour saveOdfMagazineCfg
+ucmdb.exception.null.magazine=Magazine should not be null!
+ucmdb.exception.null.cabinet=Cabinet should not be null!
+ucmdb.exception.not.exist.cabinet=The cabinet {0} doesn't exist!
+ucmdb.exception.start.row.index.magazine=Start row index ({0}) shall be greater than or equal to {1}
+ucmdb.exception.start.column.index.magazine=Start column index ({0}) shall be greater than or equal to {1}
+ucmdb.exception.row.size.magazine=Row size ({0}) shall be positive number!
+ucmdb.exception.column.size.magazine=Column size ({0}) shall be positive number!
+ucmdb.exception.error.loading.cabinet=Error loading cabinet: {0}
+ucmdb.exception.error.loading.magazine=Error loading magazine: {0}
+ucmdb.exception.error.saving.magazine=Error saving magazine: {0}
+ucmdb.exception.error.saving.ports=Error saving ports: {0}
+ucmdb.exception.error.save.odf.magazine.cfg=Error in saveOdfMagazineCfg: {0}
+ucmdb.exception.new.size.magazine=Cannot reduce magazine size - existing ports would be lost
+
+# Clé existante mise à jour
+ucmdb.exception.existing.node.not.found={0} not found!
+
+# Pour la méthode validateMagazineName
+ucmdb.exception.duplicate.magazine.name=A magazine with the same name already exists in the ODF: {0}

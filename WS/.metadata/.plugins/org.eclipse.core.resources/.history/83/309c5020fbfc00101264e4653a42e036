@@ -1,0 +1,116 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.config.UcmdbI18nManager;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.checkbox.Checkbox;
+import com.vaadin.flow.component.checkbox.CheckboxGroup;
+import com.vaadin.flow.component.checkbox.CheckboxGroupVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.*;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.provider.*;
+import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.component.ItemLabelGenerator;
+
+import java.util.Set;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
+
+public class GenericCopyConfigDialog<T> extends Dialog {
+
+    private static final long serialVersionUID = 1L;
+
+    private static final String I18N_CONFIRM = "ucmdb.copy.dialog.confirm";
+    private static final String I18N_CANCEL = "ucmdb.copy.dialog.cancel";
+
+    private final CheckboxGroup<T> checkboxGroup;
+    private ConfigurableFilterDataProvider<T, Void, String> filterDataProvider;
+
+    public GenericCopyConfigDialog(
+            String title,
+            DataProvider<T, String> dataProvider,
+            ItemLabelGenerator<T> labelGenerator,
+            Consumer<Set<T>> onSave) {
+
+        // --- HEADER ---
+        H3 headerTitle = new H3(title);
+        headerTitle.addClassName("copy-config-header");
+
+        // --- SEARCH FIELD ---
+        this.filterDataProvider = dataProvider.withConfigurableFilter();
+
+        TextField searchField = new TextField();
+        searchField.setPlaceholder("Search by name...");
+        searchField.setWidthFull();
+        searchField.setClearButtonVisible(true);
+        searchField.setPrefixComponent(VaadinIcon.SEARCH.create());
+        searchField.setValueChangeMode(ValueChangeMode.LAZY);
+        searchField.addValueChangeListener(
+                e -> filterDataProvider.setFilter(e.getValue())
+        );
+
+        // --- CHECKBOX GROUP ---
+        checkboxGroup = new CheckboxGroup<>();
+        checkboxGroup.setDataProvider(filterDataProvider);
+        checkboxGroup.setItemLabelGenerator(labelGenerator);
+        checkboxGroup.addThemeVariants(CheckboxGroupVariant.LUMO_VERTICAL);
+
+        // --- SELECT ALL ---
+        Checkbox selectAllCheckbox = new Checkbox("Select All");
+        selectAllCheckbox.addValueChangeListener(event -> {
+            if (event.getValue()) {
+                Set<T> allItems = filterDataProvider
+                        .fetch(new Query<>())
+                        .collect(Collectors.toSet());
+                checkboxGroup.setValue(allItems);
+            } else {
+                checkboxGroup.deselectAll();
+            }
+        });
+
+        // --- SCROLLER FULL HEIGHT ---
+        Scroller scroller = new Scroller(checkboxGroup);
+        scroller.addClassName("copy-config-scroller");
+
+        // --- BODY ---
+        VerticalLayout body = new VerticalLayout(
+                searchField,
+                selectAllCheckbox,
+                scroller
+        );
+        body.addClassName("copy-config-body");
+
+        // --- FOOTER ---
+        Button saveBtn = new Button(
+                UcmdbI18nManager.getText(I18N_CONFIRM),
+                VaadinIcon.COPY.create(),
+                e -> {
+                    onSave.accept(checkboxGroup.getValue());
+                    close();
+                }
+        );
+        saveBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        Button cancelBtn = new Button(
+                UcmdbI18nManager.getText(I18N_CANCEL),
+                e -> close()
+        );
+        cancelBtn.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+
+        HorizontalLayout footerLayout = new HorizontalLayout(cancelBtn, saveBtn);
+        footerLayout.addClassName("copy-config-footer");
+
+        // --- MAIN LAYOUT ---
+        VerticalLayout mainLayout = new VerticalLayout(
+                headerTitle,
+                body,
+                footerLayout
+        );
+        mainLayout.addClassName("copy-config-main");
+
+        add(mainLayout);
+    }
+}

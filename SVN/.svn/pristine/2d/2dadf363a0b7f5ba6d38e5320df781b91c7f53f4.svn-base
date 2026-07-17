@@ -1,0 +1,18 @@
+package com.nettom.ace.ucmdb.domain.service.history;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.model.history.AssetChangeLog;
+import com.nettom.ace.ucmdb.domain.repository.history.AssetChangeLogRepository;
+import com.nettom.ace.ucmdb.domain.service.UcmdbGenericEntityService;
+
+@Service
+public class AssetChangeLogService extends UcmdbGenericEntityService<AssetChangeLog, String, AssetChangeLogRepository>{
+	
+	public List<AssetChangeLog> findByIsDecomissionedAndVersionId(int isDecomissioned, String versionId){
+		return getRepository().findByIsDecomissionedAndVersionid(isDecomissioned, versionId);
+	}
+	        
+}

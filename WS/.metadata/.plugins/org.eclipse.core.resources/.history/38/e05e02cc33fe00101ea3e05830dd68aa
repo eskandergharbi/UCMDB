@@ -1,0 +1,98 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.domain.model.network.Odf;
+import com.nettom.ace.ucmdb.domain.model.odf.OdfPort;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.dependency.CssImport;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+@CssImport("./styles/shared-styles.css")
+public class FiberDistributionFrameMatrixView extends VerticalLayout {
+
+    public FiberDistributionFrameMatrixView(String odfId) {
+        addClassName("odf-matrix-grid");
+        setSizeFull();
+        setSpacing(false);
+        setPadding(false);
+
+        initView(odfId);
+    }
+
+    private void initView(String odfId) {
+        // 1. Récupération de l'ODF pour obtenir la versionId nécessaire au service
+        Odf odf = UcmdbServiceProvider.getInstance().getOdfService().loadById(odfId);
+        if (odf == null) return;
+
+        // 2. Récupération de tous les ports via votre OdfPortService (JPA optimisé)
+        List<OdfPort> ports = UcmdbServiceProvider.getInstance()
+                .getOdfPortService().findByNodeId(odfId, odf.getVersionId());
+
+        // 3. Groupage par ligne (RowIndex)
+        Map<Integer, List<OdfPort>> portsByRow = ports.stream()
+                .collect(Collectors.groupingBy(OdfPort::getRowIndex));
+
+        // 4. Construction de la grille visuelle
+        portsByRow.keySet().stream().sorted().forEach(rowIndex -> {
+            HorizontalLayout rowLayout = new HorizontalLayout();
+            rowLayout.addClassName("matrix-row");
+
+            List<OdfPort> rowPorts = portsByRow.get(rowIndex).stream()
+                    .sorted(Comparator.comparingInt(OdfPort::getColumnIndex))
+                    .collect(Collectors.toList());
+
+            for (OdfPort port : rowPorts) {
+                rowLayout.add(createPortComponent(port));
+            }
+            add(rowLayout);
+        });
+    }
+
+    private Div createPortComponent(OdfPort port) {
+        Div slot = new Div();
+        slot.addClassName("odf-port-slot");
+
+        Div circles = new Div();
+        circles.addClassName("circles-container");
+
+        // Cercle BACK (B)
+        Span back = new Span("B");
+        back.addClassName("port-circle");
+        back.addClassName("circle-back");
+        // Logique de couleur : on vérifie si une fibre est connectée au dos
+        if (port.getBackEndPortName() != null && !port.getBackEndPortName().isEmpty()) {
+            back.getStyle().set("background-color", "#FF00FF"); // Magenta (Exemple Swing)
+        }
+
+        // Cercle FRONT (F)
+        Span front = new Span("F");
+        front.addClassName("port-circle");
+        front.addClassName("circle-front");
+        // Logique de couleur : on vérifie si une fibre est connectée devant
+        if (port.getFrontEndPortName() != null && !port.getFrontEndPortName().isEmpty()) {
+            front.getStyle().set("background-color", "#00FFFF"); // Cyan (Exemple Swing)
+        }
+
+        circles.add(back, front);
+        
+        // Label du port (Clé rowIndex-columnIndex)
+        Span label = new Span(port.getKey());
+        label.addClassName("port-label");
+
+        slot.add(circles, label);
+        
+        // Tooltip natif pour afficher les détails au survol
+        slot.getElement().setAttribute("title", "Port: " + port.getPortName() + 
+            "\nBack: " + (port.getBackEndPortName() != null ? port.getBackEndPortName() : "None") +
+            "\nFront: " + (port.getFrontEndPortName() != null ? port.getFrontEndPortName() : "None"));
+            
+        return slot;
+    }
+}

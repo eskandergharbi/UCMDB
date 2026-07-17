@@ -1,0 +1,2 @@
+CREATE OR REPLACE VIEW ucmdb_equipment_vw AS
+    SELECT * from EQUIPMENTTYPE;

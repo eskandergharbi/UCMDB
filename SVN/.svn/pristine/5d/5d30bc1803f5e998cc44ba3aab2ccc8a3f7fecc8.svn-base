@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.gsm.Bsc;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvBsc;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvBsc;
+import com.nettom.ace.ucmdb.domain.service.view.InvBscService;
+
+@Service
+public class BscLayerService extends EmbededLatLngGeometryFeatureService<InvBsc> {
+
+	public static final String BSC_LAYERID = "BSC";
+	
+	static final QInvBsc qfeature = QInvBsc.invBsc;
+	
+	public BscLayerService(InvBscService invBscService, GeoLayerService layerService) {
+		super(
+				BSC_LAYERID,
+				new GeoEntityType(Bsc.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invBscService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

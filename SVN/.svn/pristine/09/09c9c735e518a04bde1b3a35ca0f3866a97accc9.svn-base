@@ -1,0 +1,7 @@
+.ip-field-light {
+    background-color: green;
+}
+
+.ip-field-dark {
+    background-color: red;
+}

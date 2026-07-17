@@ -1,0 +1,110 @@
+package com.nettom.ace.ucmdb.domain.model.history;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.history.model.ChangeType;
+
+@Component
+public class HistoryReferenceCache {
+
+	public enum HistoryReferenceCacheOption {
+		CACHE_ASSET_ONLY,
+		CACHE_ASSET_AND_HISTORY
+	};
+	
+	private HistoryReferenceCacheOption cacheOption = HistoryReferenceCacheOption.CACHE_ASSET_AND_HISTORY;
+	
+	private Map<String, HistoryReferencePerVersionCache> mapPerVersion = new HashMap<String, HistoryReferencePerVersionCache>();
+	
+	public HistoryReferencePerVersionCache getPerVersion(String versionId) {
+		HistoryReferencePerVersionCache perVersion = mapPerVersion.get(versionId);
+		if(perVersion == null) {
+			perVersion = new HistoryReferencePerVersionCache(versionId);
+			mapPerVersion.put(versionId, perVersion);
+		}
+		return perVersion;
+	}
+	
+	private boolean optionExclude(ChangeLog changeLog) {
+		if(cacheOption == HistoryReferenceCacheOption.CACHE_ASSET_ONLY) {
+			if(false == changeLog instanceof AssetChangeLog) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	private HistoryReference getHistoryReference(ChangeLog changeLog) {
+		String versionid = changeLog.getVersionid();
+		String elementid = changeLog.getElementid();
+		HistoryReferencePerVersionCache perVersion = getPerVersion(versionid);
+		return perVersion.getByElementId(elementid);
+	}
+	
+	public HistoryReference considerSave(ChangeLog changeLog) {
+		if(noNeedToSave(changeLog))
+			return null;
+		return loadAndParseToHistoryReference(changeLog);
+	}
+	
+
+	private boolean noNeedToSave(ChangeLog changeLog) {
+		if(optionExclude(changeLog))
+			return true;
+		HistoryReference hr = getHistoryReference(changeLog);
+		return hr != null;
+	}
+
+	public HistoryReference considerUpdate(ChangeLog changeLog) {
+		if(optionExclude(changeLog))
+			return null;
+		String versionid = changeLog.getVersionid();
+		HistoryReferencePerVersionCache perVersion = getPerVersion(versionid);
+		
+		return perVersion.considerUpdate(changeLog);
+	}
+
+	private HistoryReference loadAndParseToHistoryReference(ChangeLog changeLog) {
+		String versionid = changeLog.getVersionid();
+		String elementid = changeLog.getElementid();
+		String elementtype = changeLog.getElementtype();
+		int isDecomissioned = ChangeType.Deletion.toString().equals(changeLog.getChangetype()) ? 1 : 0 ;
+		String serialNumber = null;
+		String rfid = null;
+		String tag = null;
+		if(changeLog instanceof AssetChangeLog) {
+			AssetChangeLog assetChangeLog = (AssetChangeLog) changeLog;
+			serialNumber = assetChangeLog.getSerialNumber();
+			rfid = assetChangeLog.getRfid();
+			tag = assetChangeLog.getTag();
+			isDecomissioned = assetChangeLog.getIsDecomissioned();
+		}
+		HistoryReference hr = new HistoryReference(versionid, elementid, elementtype, serialNumber, rfid, tag, isDecomissioned);
+		considerLoad(hr);
+		return hr;
+	}
+
+	public void considerLoad(HistoryReference historyReference) {
+		String versionId = historyReference.getVersionid();
+		HistoryReferencePerVersionCache perVersion = getPerVersion(versionId);
+		perVersion.considerLoad(historyReference);
+	}
+	
+	public void load(List<HistoryReference> historyReferences) {
+		if(historyReferences != null) {
+			for(HistoryReference historyReference : historyReferences) {
+				considerLoad(historyReference);
+			}
+		}
+	}
+	
+	public void removeDecommissioned(String versionId) {
+		HistoryReferencePerVersionCache perVersion = getPerVersion(versionId);
+		perVersion.removeDecommissioned();
+	}
+}

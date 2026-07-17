@@ -1,0 +1,10 @@
+package com.nettom.ace.ucmdb.domain.repository.version;
+
+import org.springframework.stereotype.Repository;
+
+import com.nettom.ace.ucmdb.domain.model.network.gsm.Mfs;
+
+@Repository
+public interface MfsRepository extends NetworkElementRepository<Mfs, String> {
+
+}

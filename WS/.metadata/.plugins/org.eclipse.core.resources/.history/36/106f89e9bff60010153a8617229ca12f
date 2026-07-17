@@ -1,0 +1,123 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.repository.view.InvOdfRepository;
+import com.nettom.ace.ucmdb.domain.service.NetworkElementService;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+
+@Service
+public class InvOdfService
+        extends NetworkElementService<InvFiberDistributionFrame, String, InvOdfRepository> {
+
+    @Override
+    public void delete(InvFiberDistributionFrame invFiberDistributionFrame) {
+        try {
+            UcmdbServiceProvider.getInstance()
+                    .getOdfService()
+                    .deleteOdf(invFiberDistributionFrame);
+        } catch (UcmdbException e) {
+            getLogger().error(e.getMessage(), e);
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // COPY CONFIGURATION (ancien NEP => nouveau backend)
+    // ─────────────────────────────────────────────────────────────
+    @Transactional
+    public void copyConfiguration(
+            InvFiberDistributionFrame source,
+            List<InvFiberDistributionFrame> targets
+    ) {
+
+        // 1️⃣ VALIDATION SOURCE
+        if (source == null) {
+            throw new UcmdbException("Source ODF is null");
+        }
+
+        if (source.getCabinets() == null || source.getCabinets().isEmpty()) {
+            throw new UcmdbException("Source ODF has no cabinets");
+        }
+
+        // 2️⃣ POUR CHAQUE CIBLE
+        for (InvFiberDistributionFrame target : targets) {
+
+            // Validation target
+            if (target.getCabinets() != null && !target.getCabinets().isEmpty()) {
+                throw new UcmdbException(
+                        "Target ODF " + target.getName() + " is already configured");
+            }
+
+            // 3️⃣ COPIE CABINETS
+            for (InvOdfCabinet srcCabinet : source.getCabinets()) {
+
+                InvOdfCabinet newCabinet = cloneCabinet(srcCabinet, target);
+                target.addCabinet(newCabinet);
+            }
+
+            // 4️⃣ SAVE
+            repository.save(target);
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // CLONE CABINET
+    // ─────────────────────────────────────────────────────────────
+    private InvOdfCabinet cloneCabinet(
+            InvMdfCabinet sourceCabinet,
+            InvFiberDistributionFrame targetOdf
+    ) {
+
+        InvOdfCabinet cabinet = new InvOdfCabinet();
+        cabinet.setName(sourceCabinet.getName());
+        cabinet.setRowSize(sourceCabinet.getRowSize());
+        cabinet.setColumnSize(sourceCabinet.getColumnSize());
+        cabinet.setOdf(targetOdf);
+
+        // Magazines
+        for (InvOdfMagazine srcMagazine : sourceCabinet.getMagazines()) {
+            InvOdfMagazine newMagazine =
+                    cloneMagazine(srcMagazine, cabinet);
+            cabinet.addMagazine(newMagazine);
+        }
+
+        return cabinet;
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // CLONE MAGAZINE + PORTS
+    // ─────────────────────────────────────────────────────────────
+    private InvOdfMagazine cloneMagazine(
+            InvOdfMagazine sourceMagazine,
+            InvOdfCabinet targetCabinet
+    ) {
+
+        InvOdfMagazine magazine = new InvOdfMagazine();
+        magazine.setName(sourceMagazine.getName());
+        magazine.setRowSize(sourceMagazine.getRowSize());
+        magazine.setColumnSize(sourceMagazine.getColumnSize());
+        magazine.setStartRowIndex(sourceMagazine.getStartRowIndex());
+        magazine.setStartColumnIndex(sourceMagazine.getStartColumnIndex());
+        magazine.setPortType(sourceMagazine.getPortType());
+        magazine.setCabinet(targetCabinet);
+
+        // Ports (recréation comme dans l’ancien NEP)
+        for (int r = magazine.getStartRowIndex();
+             r < magazine.getStartRowIndex() + magazine.getRowSize(); r++) {
+
+            for (int c = magazine.getStartColumnIndex();
+                 c < magazine.getStartColumnIndex() + magazine.getColumnSize(); c++) {
+
+                InvOdfPort port = new InvOdfPort();
+                port.setRowIndex(r);
+                port.setColumnIndex(c);
+                port.setMagazine(magazine);
+                magazine.addPort(port);
+            }
+        }
+
+        return magazine;
+    }
+}

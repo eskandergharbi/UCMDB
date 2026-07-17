@@ -1,0 +1,163 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType;
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.service.view.InvOdfService;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.common.NotificationManager;
+import com.nettom.ace.ucmdb.ui.csvimport.containers.FiberDistributionFrameCsvImportContainer;
+import com.nettom.ace.ucmdb.ui.explorer.GenericEntityCrudView;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbUIUtils;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.StringPath;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.router.QueryParameters;
+import com.vaadin.flow.component.grid.contextmenu.GridContextMenu;
+import com.vaadin.flow.component.grid.contextmenu.GridMenuItem;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+public class FiberDistributionFrameView extends GenericEntityCrudView<InvFiberDistributionFrame, String> {
+
+	private static final long serialVersionUID = 4768709426267622938L;
+
+	protected static final String WORK_DATE = getTranslation("ucmdb.view.copper-distribution-frame.work.date.report");
+	protected static final String INSERT_DATE = getTranslation("ucmdb.view.nodeb.insert.date.report");
+	protected static final String CHANGE_DATE = getTranslation("ucmdb.view.nodeb.change.date.report");
+	protected static final String PROVISIONED_DATE = getTranslation("ucmdb.view.nodeb.provisioned.date.report");
+	public static final String NEW_ODF = getTranslation("ucmdb.page.tab.create.new-odf");
+
+	private InvOdfService invOdfService;
+
+	public FiberDistributionFrameView(InvOdfService service) {
+		super(QInvFiberDistributionFrame.invFiberDistributionFrame, service, PossibleNodeType.FIBER_DISTRIBUTION_FRAME,
+				UcmdbServices.getInstance().getFiberDistributionFrameLayerService());
+		this.invOdfService = service;
+
+		StringPath versionId = QInvFiberDistributionFrame.invFiberDistributionFrame.versionId;
+		Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+		Predicate p = filters.addFilter(versionId, versionId.eq(selectedVersion.getIdVersion()));
+		dataProvider.setFilter(p);
+		exportItem(UcmdbActionConst.EXPORT_FIBER_DISTRIBUTION_FRAME);
+	}
+	
+	@Override
+	protected void setupGrid() {
+	    addActionsColumn((element) -> {
+	        UcmdbUIUtils.navigateToEditForm(element.getObjectId(), AppRouteConstant.INV_FIBER_DISTRIBUTION_FRAME);
+	    }, (element) -> {
+	        delete(element);
+	    });
+
+	    super.setupGrid();
+
+	    addLocaleDateColumn(InvFiberDistributionFrame::getInsertdate, "workDate", WORK_DATE,
+	                        UcmdbConstant.MM_DD_YYYY_HH_MM_SS, QInvFiberDistributionFrame.invFiberDistributionFrame.workDate);
+	    addLocaleDateColumn(InvFiberDistributionFrame::getInsertdate, "insertdate", INSERT_DATE,
+	                        UcmdbConstant.MM_DD_YYYY_HH_MM_SS, QInvFiberDistributionFrame.invFiberDistributionFrame.insertdate);
+	    addLocaleDateColumn(InvFiberDistributionFrame::getChangedate, "changedate", CHANGE_DATE,
+	                        UcmdbConstant.MM_DD_YYYY_HH_MM_SS, QInvFiberDistributionFrame.invFiberDistributionFrame.changedate);
+	    addLocaleDateColumn(InvFiberDistributionFrame::getProvisionedDate, "provisionedDate", PROVISIONED_DATE,
+	                        UcmdbConstant.MM_DD_YYYY_HH_MM_SS,
+	                        QInvFiberDistributionFrame.invFiberDistributionFrame.provisionedDate);
+
+	    // ────────────────────────────────────────────────────────────────
+	    // AJOUT : Menu contextuel "Copy Configuration"
+	    // ────────────────────────────────────────────────────────────────
+	    GridContextMenu<InvFiberDistributionFrame> contextMenu = getGrid().addContextMenu();
+
+	    GridMenuItem<InvFiberDistributionFrame> copyItem = contextMenu.addItem("Copy Configuration", event -> {
+	        Set<InvFiberDistributionFrame> selected = getGrid().getSelectedItems();
+
+	        if (selected.size() != 1) {
+	            Notification.show("Sélectionnez exactement une seule source",
+	                              4000, Notification.Position.MIDDLE)
+	                    .addThemeVariants(NotificationVariant.LUMO_ERROR);
+	            return;
+	        }
+
+	        InvFiberDistributionFrame source = selected.iterator().next();
+	        openCopyConfigurationDialog(source);
+	    });
+
+	    contextMenu.addGridContextMenuOpenedListener(e -> {
+	        boolean hasAccess = SecurityUtils.isAccessGranted("copy_fiber_distribution_frame");
+	        copyItem.setEnabled(hasAccess && getGrid().getSelectedItems().size() == 1);
+	    });
+	}
+	private void openCopyConfigurationDialog(InvFiberDistributionFrame source) {
+	    // Récupère les FDF vides (ceux sans configuration = sans magazines)
+	    List<InvFiberDistributionFrame> emptyTargets = invOdfService.findAllEmptyFiberDistributionFrames(
+	        source.getVersionId(), source.getObjectId()
+	    );
+
+	    if (emptyTargets.isEmpty()) {
+	        Notification.show("Aucune cible vide disponible pour copier la configuration",
+	                          5000, Notification.Position.MIDDLE)
+	                .addThemeVariants(NotificationVariant.LUMO_CONTRAST);
+	        return;
+	    }
+
+	    // Ouvre le dialogue
+	    CopyFiberDistributionFrameDialog dialog = new CopyFiberDistributionFrameDialog(source, emptyTargets);
+	    dialog.addOpenedChangeListener(e -> {
+	        if (!e.isOpened() && dialog.isCopySuccess()) {
+	            getDataProvider().refreshAll();
+	            NotificationManager.autoCloseableSuccessNotification("Configuration copiée avec succès", 3000);
+	        }
+	    });
+	    dialog.open();
+	}
+	@Override
+	protected void addButtons() {
+		Button newBtn = new Button(NEW_ODF);
+		newBtn.setId("ADD_ODF");
+
+		if (!SecurityUtils.isAccessGranted(UcmdbActionConst.CREATE_FIBER_DISTRIBUTION_FRAME))
+			newBtn.setEnabled(false);
+		else
+			newBtn.setEnabled(true);
+
+		newBtn.addClickListener(element -> {
+
+			Map<String, List<String>> parameters = new HashMap();
+			parameters.put("create", Arrays.asList("true"));
+			QueryParameters param = new QueryParameters(parameters);
+			UI.getCurrent().navigate(AppRouteConstant.INV_FIBER_DISTRIBUTION_FRAME_GENERAL, param);
+		});
+		
+		addImportCsvButton(FiberDistributionFrameCsvImportContainer.class);
+		addToolbarButton(newBtn);
+		super.addButtons();
+	}
+
+	private void delete(InvFiberDistributionFrame invFiberDistributionFrame) {
+		try {
+			this.invOdfService.delete((InvFiberDistributionFrame) invFiberDistributionFrame);
+			NotificationManager.autoCloseableSuccessNotification(DELETE_SUCCESS, 3000);
+			getDataProvider().refreshAll();
+		} catch (Exception e) {
+			NotificationManager.showErrorNotification("Error", e);
+		}
+	}
+
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.FIBER_DISTRIBUTION_FRAME_SHOW_REPORT);
+	}
+}

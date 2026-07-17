@@ -1,0 +1,49 @@
+-- Composite indexes for (VERSIONID, SITEID) in MySQL / InnoDB
+
+CREATE INDEX `ADM_VER_SITE_IX`                 ON `ADM`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `ATMSWITCH_VER_SITE_IX`           ON `ATMSWITCH`           (`VERSIONID`, `SITEID`);
+CREATE INDEX `BSC_VER_SITE_IX`                 ON `BSC`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `BTS_VER_SITE_IX`                 ON `BTS`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `COREELEMENT_VER_SITE_IX`         ON `COREELEMENT`         (`VERSIONID`, `SITEID`);
+CREATE INDEX `DXX_VER_SITE_IX`                 ON `DXX`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `ENODEB_VER_SITE_IX`              ON `ENODEB`              (`VERSIONID`, `SITEID`);
+CREATE INDEX `ETHERNETSWITCH_VER_SITE_IX`      ON `ETHERNETSWITCH`      (`VERSIONID`, `SITEID`);
+
+CREATE INDEX `GGSN_VER_SITE_IX`                ON `GGSN`                (`VERSIONID`, `SITEID`);
+CREATE INDEX `GNODEB_VER_SITE_IX`              ON `GNODEB`              (`VERSIONID`, `SITEID`);
+CREATE INDEX `HLR_VER_SITE_IX`                 ON `HLR`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `HSS_VER_SITE_IX`                 ON `HSS`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `IDU_VER_SITE_IX`                 ON `IDU`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `IPCLK_VER_SITE_IX`               ON `IPCLK`               (`VERSIONID`, `SITEID`);
+
+CREATE INDEX `MDF_VER_SITE_IX`                 ON `MDF`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `MISCTRAFFIC_VER_SITE_IX`         ON `MISCTRAFFIC`         (`VERSIONID`, `SITEID`);
+CREATE INDEX `MDU_VER_SITE_IX`                 ON `MDU`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `MFS_VER_SITE_IX`                 ON `MFS`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `MGW_VER_SITE_IX`                 ON `MGW`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `MME_VER_SITE_IX`                 ON `MME`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `MSC_VER_SITE_IX`                 ON `MSC`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `MSS_VER_SITE_IX`                 ON `MSS`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `MULTITECHNOLOGYACCESS_VER_SITE_IX` ON `MULTITECHNOLOGYACCESS` (`VERSIONID`, `SITEID`);
+CREATE INDEX `NODEB_VER_SITE_IX`               ON `NODEB`               (`VERSIONID`, `SITEID`);
+
+CREATE INDEX `ODF_VER_SITE_IX`                 ON `ODF`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `ONT_VER_SITE_IX`                 ON `ONT`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `OPTICAL_SPLITTER_VER_SITE_IX`    ON `OPTICAL_SPLITTER`    (`VERSIONID`, `SITEID`);
+CREATE INDEX `PGW_VER_SITE_IX`                 ON `PGW`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `RanBsNode_VER_SITE_IX`           ON `RanBsNode`           (`VERSIONID`, `SITEID`);
+CREATE INDEX `RNC_VER_SITE_IX`                 ON `RNC`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `ROUTER_VER_SITE_IX`              ON `ROUTER`              (`VERSIONID`, `SITEID`);
+
+CREATE INDEX `SGSN_VER_SITE_IX`                ON `SGSN`                (`VERSIONID`, `SITEID`);
+CREATE INDEX `SGW_VER_SITE_IX`                 ON `SGW`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `SITE_VER_SITE_IX`                ON `SITE`                (`VERSIONID`, `SITEID`);
+CREATE INDEX `SMARTEXTENSION_VER_SITE_IX`      ON `SMARTEXTENSION`      (`VERSIONID`, `SITEID`);
+CREATE INDEX `SRANCONTROLLER_VER_SITE_IX`      ON `SRANCONTROLLER`      (`VERSIONID`, `SITEID`);
+CREATE INDEX `TRAU_VER_SITE_IX`                ON `TRAU`                (`VERSIONID`, `SITEID`);
+CREATE INDEX `WDM_VER_SITE_IX`                 ON `WDM`                 (`VERSIONID`, `SITEID`);
+CREATE INDEX `XDSL_BOX_VER_SITE_IX`            ON `XDSL_BOX`            (`VERSIONID`, `SITEID`);
+CREATE INDEX `XDSL_SPLITTER_VER_SITE_IX`       ON `XDSL_SPLITTER`       (`VERSIONID`, `SITEID`);
+
+CREATE INDEX `LX_VER_1_IX` ON `LEVELXLINK` (`VERSIONID`, `SITE1ID`);
+CREATE INDEX `LX_VER_2_IX` ON `LEVELXLINK` (`VERSIONID`, `SITE2ID`);

@@ -1,0 +1,75 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import java.util.List;
+
+import org.locationtech.jts.geom.Envelope;
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.geometries.EntityGeometryProvider;
+import com.nettom.ace.gis.spi.geometries.MultiLineStringFromSpatialGeometryProvider;
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.AbstractEntityFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.common.GeoQuery;
+import com.nettom.ace.gis.support.geojson.Feature;
+import com.nettom.ace.gis.support.geojson.querydsl.PropertiesExpression;
+import com.nettom.ace.ucmdb.domain.model.dwdm.CoaxCable;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QCoaxCable;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QCoaxCableToOspPathwayMapping;
+import com.nettom.ace.ucmdb.domain.model.dwdm.QOspPathway;
+import com.nettom.ace.ucmdb.domain.service.dwdm.CoaxCableService;
+import com.nettom.ace.ucmdb.domain.service.dwdm.OspPathwayService;
+import com.querydsl.core.types.Predicate;
+
+@Service
+public class CoaxCableLayerService extends AbstractEntityFeatureService<CoaxCable>{
+	
+	public static final String COAXCABLE_LAYERID = "CoaxCable";
+	final EntityGeometryProvider entityGeometryProvider;
+	
+	public CoaxCableLayerService(CoaxCableService coaxCableService, 
+			OspPathwayService ospPathwayService, 
+			GeoLayerService featureLayerService) {
+		super(
+				COAXCABLE_LAYERID, 
+				new GeoEntityType(CoaxCable.class),
+				QCoaxCable.coaxCable.id, 
+				coaxCableService, 
+				featureLayerService, 
+				QCoaxCable.coaxCable.name,
+				QCoaxCable.coaxCable.versionId);
+		
+		QCoaxCableToOspPathwayMapping mappingExp = QCoaxCableToOspPathwayMapping.coaxCableToOspPathwayMapping;
+		QCoaxCable cableExp = QCoaxCable.coaxCable;
+		QOspPathway ospExp = QOspPathway.ospPathway;
+		
+		this.entityGeometryProvider = new MultiLineStringFromSpatialGeometryProvider(
+				getGeoEntityType(),
+				cableExp.id, 
+				coaxCableService, 
+				
+				ospExp, 
+				ospExp.id, 
+				QOspPathway.ospPathway.geometry,
+				ospPathwayService,
+				
+				mappingExp, 
+				mappingExp.coaxCable, 
+				mappingExp.ospPathway, 
+				mappingExp.index);
+	}
+	
+	
+	@Override
+	public List<Feature> fetchGeometries(GeoQuery geoQuery, Predicate filter, PropertiesExpression propertiesExp) {
+		return entityGeometryProvider.fetchGeometries(geoQuery, filter, propertiesExp);
+	}
+	
+	
+	@Override
+	public Envelope fetchBounds(Predicate filter) {
+		return entityGeometryProvider.fetchBounds(filter);
+	}
+		
+
+}

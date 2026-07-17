@@ -1,0 +1,73 @@
+package com.nettom.ace.ucmdb.domain.service.view;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import javax.transaction.Transactional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.exception.UcmdbException;
+import com.nettom.ace.ucmdb.domain.model.network.Mdf;
+import com.nettom.ace.ucmdb.domain.model.network.mdf.MdfCabinet;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvCopperDistributionFrame;
+import com.nettom.ace.ucmdb.domain.repository.view.InvCopperDistributionFrameRepository;
+import com.nettom.ace.ucmdb.domain.service.NetworkElementService;
+import com.nettom.ace.ucmdb.domain.service.network.MdfCabinetService;
+import com.nettom.ace.ucmdb.domain.service.network.MdfService;
+
+@Service
+public class InvCopperDistributionFrameService
+		extends NetworkElementService<InvCopperDistributionFrame, String, InvCopperDistributionFrameRepository> {
+	
+	@Autowired
+	private MdfService mdfService;
+	@Autowired
+	private MdfCabinetService mdfCabinetService;
+	@Override
+	public void delete(InvCopperDistributionFrame invCopperDistributionFrame) {
+		try {
+			mdfService.deleteMdf(invCopperDistributionFrame);
+		}catch (UcmdbException msg) {
+			getLogger().error(msg.getMessage());
+		}
+	}
+	// Méthode ajoutée
+    public List<InvCopperDistributionFrame> findAllByVersion(String versionId) {
+        if (versionId == null || versionId.trim().isEmpty()) {
+            return Collections.emptyList();
+        }
+        return getRepository().findAllByVersionId(versionId);
+    }
+    @Transactional
+    public void copyConfiguration(InvCopperDistributionFrame src, Set<InvCopperDistributionFrame> targets) throws UcmdbException {
+        // Validate source exists
+        Mdf sourceMdf = mdfService.findByObjectId(src.getObjectId());
+        if (sourceMdf == null) {
+            throw new UcmdbException("Source MDF no longer exists");
+        }
+        
+		// Check source has cabinets
+        List<MdfCabinet> sourceCabinets = mdfCabinetService.findByMdfId(sourceMdf.getId());
+        if (sourceCabinets == null || sourceCabinets.isEmpty()) {
+            throw new UcmdbException("Source MDF has no cabinets to copy");
+        }
+        
+        // Validate targets
+        for (InvCopperDistributionFrame target : targets) {
+            Mdf targetMdf = mdfService.findByObjectId(target.getObjectId());
+            if (targetMdf == null) {
+                throw new UcmdbException("Target MDF '" + target.getName() + "' does not exist");
+            }
+            
+            List<MdfCabinet> existingCabinets = mdfCabinetService.findByMdfId(targetMdf.getId());
+            if (existingCabinets != null && !existingCabinets.isEmpty()) {
+                throw new UcmdbException("Target MDF '" + target.getName() + "' already has cabinets");
+            }
+        }
+  
+    }
+}

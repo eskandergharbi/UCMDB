@@ -1,0 +1,34 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.gsm.Trau;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvTrau;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvTrau;
+import com.nettom.ace.ucmdb.domain.service.view.InvTrauService;
+
+@Service
+public class TrauLayerService extends EmbededLatLngGeometryFeatureService<InvTrau> {
+
+	public static final String TRAU_LAYERID = "TRAU";
+	
+	static final QInvTrau qfeature = QInvTrau.invTrau;
+	
+	public TrauLayerService(InvTrauService invTrauService, GeoLayerService layerService) {
+		super(
+				TRAU_LAYERID,
+				new GeoEntityType(Trau.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invTrauService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+	}
+
+}

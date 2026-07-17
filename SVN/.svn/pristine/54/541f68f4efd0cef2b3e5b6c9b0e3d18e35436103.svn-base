@@ -1,0 +1,267 @@
+package com.nettom.ace.ucmdb.ui.form;
+
+import com.nettom.ace.ucmdb.domain.model.UserTypes.AdminStatus;
+import com.nettom.ace.ucmdb.domain.model.UserTypes.InterfaceState;
+import com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType;
+import com.nettom.ace.ucmdb.domain.model.view.logical.InvLogicalInterface;
+import com.nettom.ace.ucmdb.domain.service.view.InvLogicalInterfaceService;
+import com.nettom.ace.ucmdb.ui.UcmdbConstantUtils;
+import com.nettom.ace.ucmdb.ui.common.CommonEditForm;
+import com.nettom.ace.ucmdb.ui.common.IPv6AddressField;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.NumberField;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.binder.ValidationResult;
+
+public class DeviceManagementForm extends CommonEditForm<InvLogicalInterface> {
+
+	private static final long serialVersionUID = 1L;
+
+	private TextField idField, nameField, vlanField, descriptionField, gatewayV6Field, lineStateField;
+	private NumberField actualDemandField, prefixField;
+	private IpAddressField ipField, subnetMaskField, gatewayField;
+	private IPv6AddressField ipV6Field, linkLocalField, linkLocalAddressPrefixField;
+	private ComboBox<AdminStatus> adminStatusCombo;
+	private ComboBox<InterfaceState> interfaceStateCombo;
+	private H3 title = new H3();
+	private HorizontalLayout layoutTitle = new HorizontalLayout();
+
+	private static final String NAME = getTranslation("ucmdb.device.ip.mamagement.name");
+	private static final String IP_ADDRESS = getTranslation("ucmdb.device.ip.mamagement.ip.address");
+	private static final String SUBNET_MASK = getTranslation("ucmdb.device.ip.mamagement.subnet.mask");
+	private static final String GATEWAY = getTranslation("ucmdb.device.ip.mamagement.gateway");
+	private static final String VLAN = getTranslation("ucmdb.device.ip.mamagement.vlan");
+	private static final String DESCRIPTION = getTranslation("ucmdb.device.ip.mamagement.description");
+	private static final String ACTUAL_DEMAND = getTranslation("ucmdb.device.ip.mamagement.actual.demand");
+	private static final String IP_V6_ADDRESS = getTranslation("ucmdb.device.ip.mamagement.ipv6.address");
+	private static final String PREFIX = getTranslation("ucmdb.device.ip.mamagement.prefix");
+	private static final String GATEWAY_V6 = getTranslation("ucmdb.device.ip.mamagement.gateway.v6");
+	private static final String LINK_LOCAL = getTranslation("ucmdb.device.ip.mamagement.link.local");
+	private static final String ROUTE_DOMAIN = getTranslation("ucmdb.device.ip.mamagement.route.domain");
+	private static final String LINK_LOCAL_PREFIX = getTranslation("ucmdb.device.ip.mamagement.linklocal.prefix");
+	private static final String LINE_STATE = getTranslation("ucmdb.device.ip.mamagement.line.state");
+	private static final String ADMIN_STATUS = getTranslation("ucmdb.device.ip.mamagement.admin.status");
+	private static final String NEW_DEVICE_IP_MANAGEMENT = getTranslation("ucmdb.device.ip.new.device.ip.mamagement");
+	private static final String EDIT_DEVICE_IP_MANAGEMENT = getTranslation("ucmdb.device.ip.edit.device.ip.mamagement");
+	private static final String VALIDATE_VLAN_SET_TRUNK = getTranslation("ucmdb.error.validate.vlanSetTrunk");
+	
+	public DeviceManagementForm(InvLogicalInterfaceService service, String elementId, PossibleNodeType nodeType) {
+		layoutTitle.setDefaultVerticalComponentAlignment(Alignment.CENTER);
+		layoutTitle.add(title);
+
+		idField = new TextField();
+
+		nameField = new TextField(NAME);
+		nameField.setWidthFull();
+
+		ipField = new IpAddressField(IP_ADDRESS);
+		ipField.setShowPrefix(false);
+		ipField.setWidthFull();
+
+		subnetMaskField = new IpAddressField(SUBNET_MASK);
+		subnetMaskField.setShowPrefix(false);
+		subnetMaskField.setWidthFull();
+
+		gatewayField = new IpAddressField(GATEWAY);
+		gatewayField.setShowPrefix(false);
+		gatewayField.setWidthFull();
+
+		vlanField = new TextField(VLAN);
+		vlanField.setWidthFull();
+
+		descriptionField = new TextField(DESCRIPTION);
+		descriptionField.setWidthFull();
+
+		actualDemandField = new NumberField(ACTUAL_DEMAND);
+		actualDemandField.setWidthFull();
+
+		linkLocalField = new IPv6AddressField(LINK_LOCAL);
+		linkLocalField.setWidthFull();
+
+		ipV6Field = new IPv6AddressField(IP_V6_ADDRESS);
+		ipV6Field.setWidthFull();
+
+		prefixField = new NumberField(PREFIX);
+		prefixField.setWidthFull();
+
+		linkLocalAddressPrefixField = new IPv6AddressField(ROUTE_DOMAIN);
+		linkLocalAddressPrefixField.setWidthFull();
+
+		gatewayV6Field = new TextField(GATEWAY_V6);
+		gatewayV6Field.setWidthFull();
+
+		adminStatusCombo = new ComboBox<AdminStatus>(LINK_LOCAL_PREFIX);
+		adminStatusCombo.setItems(AdminStatus.SHUTDOWN, AdminStatus.NOSHUTDOWN);
+		adminStatusCombo.setWidthFull();
+
+		interfaceStateCombo = new ComboBox<InterfaceState>(ADMIN_STATUS);
+		interfaceStateCombo.setItems(InterfaceState.UP, InterfaceState.DOWN, InterfaceState.DOWNDISABLED,
+				InterfaceState.DOWNNOTCONNECTED, InterfaceState.DOWNMONITORING, InterfaceState.DOWNERRDISABLED,
+				InterfaceState.DOWNFAULTY);
+		interfaceStateCombo.setWidthFull();
+
+		lineStateField = new TextField(LINE_STATE);
+		lineStateField.setEnabled(false);
+		lineStateField.setWidthFull();
+
+		binder.forField(idField).bind(InvLogicalInterface::getId, (invLogicalInterface, value) -> {
+			if (!"".equals(value.trim()))
+				invLogicalInterface.setId(value.trim());
+		});
+
+		binder.forField(nameField).withValidator((value, context) -> {
+			try {
+				service.validateName(idField.getValue(), value, getSelectedVersionId());
+				return ValidationResult.ok();
+			} catch (Exception ex) {
+				return ValidationResult.error(ex.getMessage());
+			}
+		}).bind(InvLogicalInterface::getInterfaceName, InvLogicalInterface::setInterfaceName);
+
+		binder.forField(ipField).withValidator((value, context) -> {
+			try {
+				if (value != null && !value.equals("0.0.0.0") && !value.trim().equals(""))
+					return ValidationResult.ok();
+				else if (value != null && value.equals("127.0.0.1"))
+					return ValidationResult.error(getTranslation("ucmdb.exception.ip.couldnt.beused"));
+				else
+					return ValidationResult.error(getTranslation("ucmdb.error.ipAddress.shouldBeFilled"));
+			} catch (Exception ex) {
+				return ValidationResult.error(getTranslation("ucmdb.error.ipAddress.shouldBeFilled"));
+			}
+		}).bind(InvLogicalInterface::getIpAddress, InvLogicalInterface::setIpAddress);
+
+		binder.forField(subnetMaskField).withValidator((value, context) -> {
+			try {
+				if (value != null && !value.equals("0.0.0.0") && !value.trim().equals(""))
+					return ValidationResult.ok();
+				else if (value != null && value.equals("255.255.255.255"))
+					return ValidationResult.error(getTranslation("ucmdbexception.subnetmask.available"));
+				else
+					return ValidationResult.error(getTranslation("ucmdb.error.mask.shouldBeFilled"));
+			} catch (Exception ex) {
+				return ValidationResult.error(getTranslation("ucmdb.error.mask.shouldBeFilled"));
+			}
+		}).bind(InvLogicalInterface::getMask, InvLogicalInterface::setMask);
+
+		binder.forField(gatewayField).withValidator((value, context) -> {
+			try {
+				if (value != null && !value.equals("0.0.0.0") && !value.trim().equals(""))
+					return ValidationResult.ok();
+				else
+					return ValidationResult.error(getTranslation("ucmdb.error.gateway.shouldBeFilled"));
+			} catch (Exception ex) {
+				return ValidationResult.error(getTranslation("ucmdb.error.gateway.shouldBeFilled"));
+			}
+		}).bind(InvLogicalInterface::getGateway, InvLogicalInterface::setGateway);
+
+		binder.forField(vlanField).withValidator((value, context) -> {
+			try {
+				UcmdbServiceProvider.getInstance().getLogicalInterfaceService()
+						.validateVlanIdsSetTrunk(idField.getValue());
+				return ValidationResult.ok();
+			} catch (Exception ex) {
+				return ValidationResult.error(VALIDATE_VLAN_SET_TRUNK);
+			}
+		}).bind(InvLogicalInterface::getVlanSetTrunk, InvLogicalInterface::setVlanSetTrunk);
+
+		binder.forField(descriptionField).bind(InvLogicalInterface::getDescription,
+				InvLogicalInterface::setDescription);
+
+		binder.forField(actualDemandField).bind(invLogicalInterface -> {
+			if (invLogicalInterface.getActualDemandsMbps() != null)
+				return Double.parseDouble(invLogicalInterface.getActualDemandsMbps().toString() + "f");
+			return null;
+		}, (invLogicalInterface, value) -> {
+			if (value != null)
+				invLogicalInterface.setActualDemandsMbps(value.floatValue());
+		});
+
+		binder.forField(ipV6Field).withValidator((value, context) -> {
+			try {
+				if (value != null && !value.equals("0000:0000:0000:0000:0000:0000:0000:0000")
+						&& !value.trim().equals("")) {
+					return ValidationResult.ok();
+				} else {
+					return ValidationResult.error(getTranslation("ucmdb.error.ipAddress.v6.shouldBeFilled"));
+				}
+			} catch (Exception ex) {
+				return ValidationResult.error(getTranslation("ucmdb.error.ipAddress.v6.shouldBeFilled"));
+			}
+		}).bind(InvLogicalInterface::getIpAddressV6, InvLogicalInterface::setIpAddressV6);
+
+		binder.forField(prefixField).withValidator((value, context) -> {
+			try {
+				if (value != null && (value > 0 || value < 128))
+					return ValidationResult.ok();
+				else if (value < 0 || value > 128)
+					return ValidationResult.error(getTranslation("ucmdb.exception.prefix.shouldBeBetween"));
+				else
+					return ValidationResult.error(getTranslation("ucmdb.exception.prefix.shouldBeFilled"));
+			} catch (Exception ex) {
+				return ValidationResult.error(getTranslation("ucmdb.exception.prefix.shouldBeFilled"));
+			}
+		}).bind(invLogicalInterface -> {
+			if (invLogicalInterface.getPrefix() != null)
+				return invLogicalInterface.getPrefix().doubleValue();
+			return 0.0;
+		}, (invLogicalInterface, value) -> {
+			invLogicalInterface.setPrefix(value.floatValue());
+		});
+
+		binder.forField(gatewayV6Field).bind(InvLogicalInterface::getGatewayV6, InvLogicalInterface::setGatewayV6);
+
+		binder.forField(linkLocalField).withValidator((value, context) -> {
+			try {
+				if (value != null && !value.equals("0000:0000:0000:0000:0000:0000:0000:0000")
+						&& !value.trim().equals("")) {
+					return ValidationResult.ok();
+				} else {
+					return ValidationResult.error(getTranslation("ucmdb.error.ipAddress.v6.shouldBeFilled"));
+				}
+			} catch (Exception ex) {
+				return ValidationResult.error(getTranslation("ucmdb.error.ipAddress.v6.shouldBeFilled"));
+			}
+		}).bind(InvLogicalInterface::getLinkLocalAddress, InvLogicalInterface::setLinkLocalAddress);
+
+		binder.forField(linkLocalAddressPrefixField).bind(InvLogicalInterface::getRouteDomain,
+				InvLogicalInterface::setRouteDomain);
+
+		binder.forField(adminStatusCombo).bind(invLogicalInterface -> {
+			if (invLogicalInterface.getAdminStatus() != null)
+				return AdminStatus.fromString(invLogicalInterface.getAdminStatus());
+			return AdminStatus.NOSHUTDOWN;
+		}, (invLogicalInterface, value) -> {
+			invLogicalInterface.setAdminStatus(value.toString());
+		});
+
+		binder.forField(interfaceStateCombo).bind(InvLogicalInterface::getNodeState, InvLogicalInterface::setNodeState);
+
+		binder.forField(lineStateField).bind(InvLogicalInterface::getId, InvLogicalInterface::setId);
+	}
+
+	public void setItem(InvLogicalInterface item, String nodeId) {
+		this.removeAll();
+
+		if (item.getId() == null)
+			title.setText(NEW_DEVICE_IP_MANAGEMENT);
+		else
+			title.setText(EDIT_DEVICE_IP_MANAGEMENT);
+
+		this.add(layoutTitle, 2);
+		this.add(nameField, ipField, subnetMaskField, gatewayField, vlanField, descriptionField, actualDemandField,
+				ipV6Field, prefixField, gatewayV6Field, linkLocalField, linkLocalAddressPrefixField, adminStatusCombo,
+				interfaceStateCombo, lineStateField);
+
+		item.setVersionId(UcmdbConstantUtils.getSelectedVersionId());
+//		item.setNodeId(nodeId);
+	}
+
+	public InvLogicalInterface getItem(InvLogicalInterface item, String elementId) {
+		return item;
+	}
+}

@@ -1,0 +1,6 @@
+CREATE OR REPLACE VIEW UCMDB_EQUIPMENT_MODELS_VW AS SELECT DISTINCT
+    em.*
+    
+    
+FROM
+    EquipmentModel em;

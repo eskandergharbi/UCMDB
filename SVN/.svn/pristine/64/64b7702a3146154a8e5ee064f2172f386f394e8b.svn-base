@@ -1,0 +1,11 @@
+package com.nettom.ace.ucmdb.domain.service;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.ucmdb.domain.model.history.ChangeLog;
+import com.nettom.ace.ucmdb.domain.repository.ChangeLogRepository;
+
+@Service
+public class ChangeLogService extends UcmdbGenericEntityService<ChangeLog, String, ChangeLogRepository> {
+
+}

@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.RanBsNode;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.InvRanBsNode;
+import com.nettom.ace.ucmdb.domain.model.view.network.gsm.QInvRanBsNode;
+import com.nettom.ace.ucmdb.domain.service.view.InvRanBsNodeService;
+
+@Service
+public class RanBsLayerService extends EmbededLatLngGeometryFeatureService<InvRanBsNode> {
+
+	public static final String RANBS_LAYERID = "RANBS";
+	
+	static final QInvRanBsNode qfeature = QInvRanBsNode.invRanBsNode;
+	
+	public RanBsLayerService(InvRanBsNodeService invRanBsNodeService, GeoLayerService layerService) {
+		super(
+				RANBS_LAYERID,
+				new GeoEntityType(RanBsNode.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invRanBsNodeService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

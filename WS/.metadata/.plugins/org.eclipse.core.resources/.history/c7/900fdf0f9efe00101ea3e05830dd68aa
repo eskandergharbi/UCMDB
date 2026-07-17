@@ -1,0 +1,86 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import com.nettom.ace.ucmdb.domain.model.network.Odf;
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.odf.OdfPort;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbDataProvider;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+public class FiberDistributionFrameMatrixView extends VerticalLayout {
+
+    public FiberDistributionFrameMatrixView(String nodeObjectId) {
+        addClassName("odf-matrix-view-container");
+        setSizeFull();
+        setPadding(false);
+        setSpacing(false);
+
+        if (nodeObjectId != null && !nodeObjectId.isEmpty()) {
+            initView(nodeObjectId);
+        }
+    }
+
+    private void initView(String nodeObjectId) {
+        Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+        String versionId = (selectedVersion != null) ? selectedVersion.getIdVersion() : null;
+
+        // 1. Récupérer le nodeId réel de l'entité (NPT_ID)
+        Odf odf = UcmdbServiceProvider.getInstance().getOdfService().findByObjectIdAndVersionId(nodeObjectId, versionId);
+        if (odf == null) return;
+
+        String realNodeId = odf.getID_NPT();
+        int maxCols =  UcmdbServices.getInstance()
+                .getUcmdbDataProvider().getMaxColumnsForOdf(realNodeId, versionId);
+
+        // 2. Création de la Grid Lazy-Loaded
+        Grid<Integer> grid = new Grid<>();
+        grid.setHeightFull();
+        grid.setDataProvider( UcmdbServices.getInstance()
+                .getUcmdbDataProvider().fetchOdfMatrixDataProvider(versionId, realNodeId));
+
+        // Colonne Row Index
+        grid.addColumn(rowIndex -> "Ligne " + rowIndex)
+            .setHeader("Row").setFrozen(true).setWidth("100px").setFlexGrow(0);
+
+        // Colonnes dynamiques
+        for (int colIdx = 1; colIdx <= maxCols; colIdx++) {
+            final int currentCol = colIdx;
+            grid.addComponentColumn(rowIndex -> {
+                OdfPort port = UcmdbServiceProvider.getInstance().getOdfPortService()
+                        .getOdfPortByKey(realNodeId, rowIndex + "-" + currentCol, versionId);
+                return (port != null) ? createPortComponent(port) : new Div();
+            }).setHeader(String.valueOf(colIdx)).setTextAlign(ColumnTextAlign.CENTER).setAutoWidth(true);
+        }
+
+        add(grid);
+    }
+
+    private Div createPortComponent(OdfPort port) {
+        Div slot = new Div();
+        slot.addClassName("odf-port-slot");
+        
+        Div circles = new Div();
+        circles.addClassName("circles-container");
+
+        Span back = new Span("B");
+        back.addClassNames("port-circle", "circle-back");
+        if (port.getBackEndPortName() != null) back.addClassName("connected-back");
+
+        Span front = new Span("F");
+        front.addClassNames("port-circle", "circle-front");
+        if (port.getFrontEndPortName() != null) front.addClassName("connected-front");
+
+        circles.add(back, front);
+        slot.add(circles, new Span(port.getKey()));
+        slot.getElement().setAttribute("title", "Port: " + port.getKey());
+            
+        return slot;
+    }
+}

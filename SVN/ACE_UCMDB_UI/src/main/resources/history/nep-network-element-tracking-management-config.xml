@@ -1,0 +1,1683 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrackingManagement
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	calculator="com.nettom.ace.ucmdb.config.history.FieldCalculator"
+	xsi:noNamespaceSchemaLocation="nep-network-element-tracking-management-config.xsd">
+
+	<History elementType="Site" elementId="#id"
+		businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Site"
+		elementName="#name" elementStatus="getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="name" accessor="name" />
+		<Field name="longitude" accessor="longitude" />
+		<Field name="latitude" accessor="latitude" />
+		<Field name="address" accessor="address" />
+		<Field name="onAirDate" accessor="onAirDate" />
+		<Field name="hubSite" accessor="hubSite" />
+		<Field name="sitePriority" accessor="sitePriority" />
+		<Field name="managedBy" accessor="managedBy" />
+		<Field name="siteCategory" accessor="siteCategory" />
+		<Field name="provisionedDate" accessor="provisionedDate" />
+		<Field name="zoneId" calculated="getZone" />
+		<Field name="parentHubSiteID" calculated="getParentHubSite" />
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="subnetStatus" calculated="getSubNetStatusName" />
+	</History>
+	<History elementType="GSMCell" elementId="#id"
+		businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.gsm.GsmCell"
+		elementName="#name" elementStatus="(null)" versionId="%getVersionId">
+		<Field name="elementName" accessor="name" />
+		<Field name="CGI" calculated="getCGI" />
+		<Field name="ParentsiteID" calculated="getParentsiteID" />
+		<Field name="FrequencyBand1" calculated="getFrequencyBand1" />
+		<Field name="FrequencyBand2" calculated="getFrequencyBand2" />
+		<Field name="nbTrxs_carriers" calculated="getNbTrxs_carriers" />
+		<Field name="bcch_sc" calculated="getBcch_sc" />
+		<Field name="bsic_sac" calculated="getBsic_sac" />
+		<Field name="routingArea" calculated="getRoutingArea" />
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="subnetStatus" calculated="getSubNetStatusName" />
+		<Field name="provisionedDate" accessor="provisionedDate" />
+	</History>
+	<History elementType="UMTSCell" elementId="#id"
+		businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.threeg.ThreeGCell"
+		elementName="#name" elementStatus="(null)" versionId="%getVersionId">
+		<Field name="elementName" accessor="name" />
+		<Field name="CGI" calculated="getCGI" />
+		<Field name="ParentsiteID" calculated="getParentsiteID" /> 
+		<Field name="FrequencyBand1" calculated="getFrequencyBand1" />
+		<Field name="nbTrxs_carriers" calculated="getNbTrxs_carriers" />
+		<Field name="bcch_sc" calculated="getBcch_sc" />
+		<Field name="bsic_sac" calculated="getBsic_sac" />
+		<Field name="routingArea" calculated="getRoutingArea" />
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="subnetStatus" calculated="getSubNetStatusName" />
+		<Field name="provisionedDate" accessor="provisionedDate" />
+		<Alternates>
+			<History elementType="Site" elementId="%getSiteId"
+				businessId="%getSiteObjectId" elementName="%getSiteName"
+				elementStatus="(null)">
+				<Field name="nbUmtsCells" calculated="getNbUmtsCells" />
+				<Procedure>
+					<Record type="Modification" attribute="${field}"
+						oldValue="${oldval}" newValue="${newval}" />
+				</Procedure>
+			</History>
+		</Alternates>
+	</History>
+
+	<History elementType="LTECell" elementId="#id"
+		businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.fourg.LteCell"
+		elementName="#name" elementStatus="(null)" versionId="%getVersionId">
+		<Field name="elementName" accessor="name" />
+		<Field name="CGI" calculated="getCGI" />
+		<Field name="ParentsiteID" calculated="getParentsiteID" />
+		<Field name="FrequencyBand1" calculated="getFrequencyBand1" />
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="subnetStatus" calculated="getSubNetStatusName" />
+		<Field name="provisionedDate" accessor="provisionedDate" />
+	</History>
+	
+	<History elementType="IPData" elementId="#id"
+		businessId="#nodeId"
+		class="com.nettom.ace.ucmdb.domain.model.ipaddress.IPData"
+	     versionId="%getVersionId">
+		<Field name="networkInterfaceName" accessor="networkInterfaceName" />
+		<Field name="ipAddress" accessor="ipAddress" />
+		<Field name="mask" accessor="mask" />
+		<Field name="ipStatus" accessor="ipStatus" />
+		<Field name="description" accessor="description" />
+		<Field name="requester" accessor="requester" />
+		<Field name="site" calculated="getSite" />
+		<Field name="zoneId" calculated="getZone" />
+	</History>
+	
+	<History elementType="IPDataV6" elementId="#id"
+		businessId="#nodeId"
+		class="com.nettom.ace.ucmdb.domain.model.ipaddress.IPDataV6"
+		elementStatus="(null)" versionId="%getVersionId">
+		<Field name="networkInterfaceName" accessor="networkInterfaceName" />
+		<Field name="ipAddress" accessor="ipAddress" />
+		<Field name="mask" accessor="prefix" />
+		<Field name="ipStatus" accessor="ipStatus" />
+		<Field name="description" accessor="description" />
+		<Field name="requester" accessor="requester" />
+		<Field name="site" calculated="getSite" />
+		<Field name="zoneId" calculated="getZone" />
+	</History>
+	
+	<History elementType="UMTSCell" elementId="#id"
+		businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.threeg.ThreeGCarrier"
+		elementName="#name" elementStatus="(null)" versionId="%getVersionId">
+		<Field name="nbTrxs_carriers" calculated="getNbTrxs_carriers" />
+		<Procedure>
+			<Record type="Modification" attribute="${field}"
+				oldValue="${oldval}" newValue="${val}" />
+		</Procedure>
+	</History>
+
+	<History elementType="GSMCell" elementId="#gsmcell"
+		businessId="%gsmcellObjectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.gsm.Trx"
+		elementName="#name" elementStatus="(null)" versionId="%getVersionId">
+		<Field name="nbTrxs_carriers" calculated="getNbTrxs_carriers" />
+		<Field name="bcch_sc" calculated="getBcch_sc" />
+		<Procedure>
+			<Record type="Modification" attribute="${field}"
+				oldValue="${oldval}" newValue="${newval}" />
+		</Procedure>
+	</History>
+	<History elementType="#elementType" elementId="#elementId"
+		elementTypeCategory="%getAdditionalInfoElementTypeCategory"
+		businessId="%getAdditionalInfoElementObjectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.ElementAdditionalInfo"
+		elementName="%getElementNameByAdditionalInfo" elementStatus="(null)"
+		condition="%isConsiderable" versionId="%getVersionId">
+		<Field name="value" accessor="value" />
+		<Procedure>
+			<Creation>
+				<Record type="Modification"
+					attribute="${&quot;@&quot; + ent.getAttribute()}" oldValue=""
+					newValue="${val}" />
+			</Creation>
+			<Modification>
+				<Record type="Modification"
+					attribute="${&quot;@&quot; + ent.getAttribute()}"
+					oldValue="${oldval}" newValue="${newval}" />
+			</Modification>
+			<Deletion>
+				<Record type="Modification"
+					attribute="${&quot;@&quot; + ent.getAttribute()}" oldValue="${val}"
+					newValue="" />
+			</Deletion>
+		</Procedure>
+	</History>
+
+	<History elementType="%getLogicalInterfaceElementType" elementId="#nodeId"
+		businessId="%getLogicalInterfaceObjectId"
+		class="com.nettom.ace.ucmdb.domain.model.nodeinterfaces.LogicalInterface"
+		elementName="%getLogicalInterfaceElementName" elementStatus="(null)"
+		condition="%isConsiderable" versionId="%getVersionId">
+		<Field name="loopBackIp" calculated="getLoopBackIpData" />
+	</History>
+	
+	<History elementType="%getVirtualInterfaceElementType"
+		elementId="#nodeId" businessId="%getVirtualInterfaceObjectId"
+		class="com.nettom.ace.ucmdb.domain.model.nodeinterfaces.VirtualInterface"
+		elementName="%getVirtualInterfaceElementName" elementStatus="(null)"
+		condition="%isConsiderable" versionId="%getVersionId">
+		<Field name="netStatus" calculated="getNetStatusName" /> <!-- to be rmeoved -->
+
+		<Field name="managementIp" calculated="getManagementIpData" />
+	</History>
+
+	<History elementType="TrLink" elementId="#id"
+		businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.TransmissionLink"
+		elementName="#name" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="name" accessor="name" />
+		<Field name="objectId" accessor="objectId" />
+		<Field name="site1" calculated="getTrLinkSite1" />
+		<Field name="site2" calculated="getTrLinkSite2" />
+		<Field name="node1" calculated="getTrLinkNode1" />
+		<Field name="node2" calculated="getTrLinkNode2" />
+		<Field name="board1" calculated="getTrLinkBoard1" />
+		<Field name="board2" calculated="getTrLinkBoard2" />
+		<Field name="port1" calculated="getTrLinkPort1" />
+		<Field name="port2" calculated="getTrLinkPort2" />
+		<Field name="requester" accessor="requester" />
+		<Field name="routingMetric" accessor="routingMetric" />
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="capacity" accessor="capacity" />
+		<Field name="maxE1Capacity" accessor="e1Capacity" />
+		<Field name="type" accessor="type.name" />
+		<Field name="txConfigured" calculated="isTrLinkConfigured" />
+		<Field name="mwConfigured" calculated="isPathMwConfigured" />
+		<Field name="pathType" calculated="getPathMwType" />
+		<Field name="configuration" calculated="getPathMwConfiguration" />
+		<Field name="equipment1" calculated="getPathMwEquipment1" />
+		<Field name="equipment2" calculated="getPathMwEquipment2" />
+		<Field name="chanplan" calculated="getPathMwChanplan" />
+		<Field name="channel" calculated="getPathMwChannel" />
+		<Field name="parity" calculated="getPathMwParity" />
+		<Field name="polarization" calculated="getPathMwPolarization" />
+		<Field name="antennaType1" calculated="getPathMwAntenna1" />
+		<Field name="antennaType2" calculated="getPathMwAntenna2" />
+		<Field name="antennaHeight1" calculated="getPathMwAntennaHeight1" />
+		<Field name="antennaHeight2" calculated="getPathMwAntennaHeight2" />
+		<Field name="transmitPower1" calculated="getPathMwPower1" />
+		<Field name="transmitPower2" calculated="getPathMwPower2" />
+	</History>
+
+	<History elementType="QINQ_P2P_VLAN" elementId="#id"
+		businessId="%getBusinessId" class="com.nettom.ace.ucmdb.domain.model.vlan.QinQP2PIllVlan"
+		elementName="(null)" elementStatus="(null)" versionId="%getVersionId" >
+		<Field name="serviceType" calculated="getServiceVlanServiceType" />
+		<Field name="customerName" calculated="getCustomerCustomerName" />
+		<Field name="accountNumber" calculated="getServiceAccountAccountNumber" />
+		<Field name="bwName" calculated="getServiceBandwidthBwName" />
+		<Field name="innerVlan" accessor="innerVlan" />
+		<Field name="serviceBandwidthStatus" accessor="serviceBandwidthStatus" />
+		<Field name="exchange" accessor="exchange" />
+		<Field name="remark" accessor="remark" />
+		<Field name="activationStatus" accessor="activationStatus" />
+		<Field name="connectionType" accessor="connectionType" />
+		<Field name="netStatus" calculated="getNetStatusName" />		
+		<Field name="createdDate" accessor="createdDate" />
+		<Field name="insertdate" accessor="insertdate"/>
+		<Field name="insertBy" accessor="insertBy"/>
+		<Field name="changedate" accessor="changedate"/>
+		<Field name="changedby" accessor="changedby"/>
+	</History>	
+	
+	<History elementType="QINQ_MPLS_VLAN" elementId="#id"
+		businessId="%getBusinessId" class="com.nettom.ace.ucmdb.domain.model.vlan.QinQMplsVlan"
+		elementName="(null)" elementStatus="%getNetStatusName" versionId="%getVersionId" >
+		<Field name="customerVlan" calculated="getCustomerVlanServiceVlan" />
+		<Field name="customerName" calculated="getCustomerName" />
+		<Field name="siteName" calculated="getSiteName" />
+		<Field name="siteComment" accessor="siteComment" />
+		<Field name="serviceAccountNumber" calculated="getServiceAccountAccountNumber" />
+		<Field name="bwName" calculated="getBandwidthBwName" />
+		<Field name="innerVlan" accessor="innerVlan" />
+		<Field name="bandwidthStatus" accessor="bandwidthStatus" />
+		<Field name="exchange" accessor="exchange" />
+		<Field name="remark" accessor="remark" />
+		<Field name="vlanStatus" accessor="vlanStatus" />
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="connectionType" accessor="connectionType" />
+		<Field name="vlanCreateDate" accessor="vlanCreateDate" />
+		<Field name="insertdate" accessor="insertdate"/>
+		<Field name="insertBy" accessor="insertBy"/>
+		<Field name="changedate" accessor="changedate"/>
+		<Field name="changedby" accessor="changedby"/>
+	</History>
+	<History elementType="MPLS_DETAILS" elementId="#id" businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.network.mpls.MplsDetails" elementName="(null)"
+		elementStatus=" %getNetStatusName" versionId="%getVersionId" >
+		<Field name="customer" calculated="getCustomerName" />
+		<Field name="slaCustomer" calculated="getCustomerHasSla" />
+		<Field name="ceRouter" calculated="getCeRouterName" />
+		<Field name="modelType" calculated="getCeRouterModel" />
+		<Field name="siteName" calculated="getSiteName" />
+		<Field name="zoneName" calculated="getZoneName" />
+		<Field name="serviceAccountNumber" calculated="getServiceAccountAccountNumber" />
+		<Field name="typeOfMaintenance" accessor="typeOfMaintenance" />
+		<Field name="serviceDeliveryWoNo" accessor="serviceDeliveryWoNo" />
+		<Field name="connectivityType" accessor="connectivityType" />
+		<Field name="cePhysicalLocation" accessor="cePhysicalLocation" />
+		<Field name="topologyType" accessor="topologyType" />
+		<Field name="subContractorConnectivityType" accessor="subContractorConnectivityType" />
+		<Field name="customerMail" calculated="getCustomerEmail" />
+		<Field name="ceLoopBackIp" accessor="ceLoopBackIp" />
+		<Field name="ceWanIp1" accessor="ceWanIp1" />
+		<Field name="ceWanIp2" accessor="ceWanIp2" />
+		<Field name="ceLanIp" accessor="ceLanIp" />
+		<Field name="ceEnable" accessor="ceEnable" />
+		<Field name="ceInterfaceSpeed" accessor="ceInterfaceSpeed" />
+		<Field name="ceInterfaceSpeedUnit" accessor="ceInterfaceSpeedUnit" />
+		<Field name="monitored" calculated="getMonitored" />
+		<Field name="deviceSerialNo" calculated="getDeviceSerialNo" />
+		<Field name="snmpRead" calculated="getSnmpRead" />
+		<Field name="snmpWrite" calculated="getSnmpWrite" />
+		<Field name="snmpVersion" calculated="getSnmpVersion" />
+		<Field name="iosVersion" calculated="getIOSVersion" />
+		<Field name="accessDeviceType" accessor="accessDeviceType" />
+		<Field name="accessDeviceName" calculated="getAccessDeviceName" />
+		<Field name="accessPortType" accessor="accessPortType" />
+		<Field name="accessPortNo" accessor="accessPortNo" />
+		<Field name="manageIp" accessor="manageIp" />
+		<Field name="peTerminatedDeviceName" calculated="getPeTerminatedDeviceName" />
+		<Field name="peRouter" calculated="getPeRouterName" />
+		<Field name="peInterfaceName" accessor="interfaceName" />
+		<Field name="peInterfaceDesc" accessor="peInterfaceDesc" />
+		<Field name="peIpAddress" accessor="peIpAddress" />
+		<Field name="customerSiteContact" calculated="getCustomerSiteContact" />
+		<Field name="customerContactNo" calculated="getCustomerContactNO" />
+		<Field name="customerSiteContact1" calculated="getCustomerSiteContact1" />
+		<Field name="customerContactNo1" calculated="getCustomerContactNO1" />
+		<Field name="customerSiteContact2" calculated="getCustomerSiteContact2" />
+		<Field name="customerContactNo2" calculated="getCustomerContactNO2" />
+		<Field name="vrfName" accessor="vrfName" />
+		<Field name="rdIdVpn" accessor="rdIdVpn" />
+		<Field name="vlanId" accessor="vlanId" />
+		<Field name="hqFlag" accessor="hqFlag" />
+		<Field name="routingProtocoltype" accessor="routingProtocoltype" />
+		<Field name="ceConfiguration" accessor="ceConfiguration" />
+		<Field name="peConfiguration" accessor="peConfiguration" />
+		<Field name="notes" accessor="notes" />
+		<Field name="status" calculated="getNetStatusName" />
+	</History>	
+
+
+	<History elementType="%getCustomerNeRelationElementType"
+		elementId="#neId" businessId="%getCustomerNeRelationElementObjectId"
+		class="com.nettom.ace.ucmdb.domain.model.common.customer.CustomerNERelation"
+		elementName="%getCustomerNeRelationElementName" elementStatus="(null)"
+		condition="%isConsiderable" versionId="%getVersionId">
+		<Field name="customerName" calculated="getCustomerNERelationCustomerName" />
+	</History>
+
+	<History elementType="%getConfiguredRingNeRelationElementType" elementId="#neId"
+		businessId="%getConfiguredRingNeRelationElementObjectId" class="com.nettom.ace.ucmdb.domain.model.common.configuredring.ConfiguredRingNeRelation"
+		elementName="%getConfiguredRingNeRelationElementName" elementStatus="(null)"
+		condition="%isConsiderable" versionId="%getVersionId" >
+		<Field name="configuredRingName" accessor="getConfiguredRingName" />
+	</History>
+ 
+	<History elementType="%getServiceAccountNeRelationElementType" elementId="#neId"
+		businessId="%getServiceAccountNeRelationElementObjectId" class="com.nettom.ace.ucmdb.domain.model.common.serviceaccount.ServiceAccountNeRelation"
+		elementName="%getServiceAccountNeRelationElementName" elementStatus="(null)"
+		condition="%isConsiderable" versionId="%getVersionId" >
+		<Field name="serviceAccountNumber" calculated="getServiceAccountAccountNumber" />
+		<Field name="serviceAccountNumberBandwidth" calculated="getServiceAccountBandwidth" />
+	</History>
+		
+	<History elementType="%getSlaNeRelationElementType" elementId="#neId"
+		businessId="%getSlaNeRelationElementObjectId" class="com.nettom.ace.ucmdb.domain.model.common.sla.SlaNERelation"
+		elementName="%getSlaNeRelationElementName" elementStatus="(null)"
+		condition="%isConsiderable" versionId="%getVersionId" >
+		<Field name="slaCategory" calculated="getSlaConfigurationCategory" />
+	</History>
+ 
+	<History elementType="HqCeRelation" elementId="#id"
+		businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.common.hq.ce.HqCeRelation"
+		elementName="(null)" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="ceWanIp" accessor="ceWanIp" />
+		<Field name="interfaceName" accessor="interfaceName" />
+		<Field name="probeId" accessor="probeId" />
+		<Field name="hqName" calculated="getHqName" />
+		<Field name="ceName" calculated="getCeName" />
+		<Field name="hqID" calculated="getHqID" />
+		<Field name="ceID" calculated="getCeID" />
+		<Field name="hqVendor" calculated="getHqVendor" />
+		<Field name="ceVendor" calculated="getCeVendor" />
+		 <Field name="hqLoopBackIp" calculated="getHqLoopBackIp" />
+		<Field name="ceLoopBaclIp" calculated="getCeLoopBackIp" />
+		<Field name="monitored" calculated="getMonitored" />
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="insertdate" accessor="insertdate" />
+		<Field name="insertBy" accessor="insertBy" />
+		<Field name="changedate" accessor="changedate" />
+		<Field name="changedby" accessor="changedby" />
+		
+	</History>
+
+	<History elementType="Tunnel" elementId="#identifier"
+		businessId="#identifier"
+		class="com.nettom.ace.ucmdb.domain.model.logicalCircuit.ELineLogicalCircuit"
+		elementName="#name" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="name" accessor="name" />
+		<Field name="id" accessor="identifier" />
+		<Field name="description" accessor="description" />
+		<Field name="inInterface" calculated="getTunnelStartNodeInInterfaceCaption" />
+		<Field name="outInterface" calculated="getTunnelEndNodeOutInterfaceCaption" /> 
+		<Field name="inCVlan" accessor="inCVlan" />
+		<Field name="inSVlan" accessor="inSVlan" />
+		<Field name="outCVlan" accessor="outCVlan" />
+		<Field name="outSVlan" accessor="outSVlan" />
+		<Field name="siteComment" accessor="siteComment" />
+		<Field name="startNode" calculated="getTunnelStartNode"/> 
+		<Field name="EndNode" calculated="getTunnelEndNode"/>
+		<Field name="serviceType" calculated="getTunnelServiceTypeId"/>
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="insertdate" accessor="insertdate" />
+		<Field name="insertBy" accessor="insertBy" />
+		<Field name="changedate" accessor="changedate" />
+		<Field name="changedby" accessor="changedby" />
+	</History>
+
+	<History elementType="Configured_RING" elementId="#name"
+		businessId="#name"
+		class="com.nettom.ace.ucmdb.domain.model.network.ConfiguredRing"
+		elementName="#name" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="ringId" accessor="objectId" />
+		<Field name="ringName" accessor="name" />
+		<Field name="ringTechnology" accessor="ringTechnology" />
+		<Field name="namedCapacity" accessor="namedCapacity" />
+		<Field name="realCapacity" accessor="realCapacity" />
+		<Field name="description" accessor="description" />
+		<Field name="nbOfNes" calculated="getConfiguredRingNumberOfNes"/>
+		<Field name="netStatus" calculated="getNetStatusName" />
+		<Field name="insertdate" accessor="insertdate" />
+		<Field name="insertBy" accessor="insertBy" />
+		<Field name="changedate" accessor="changedate" />
+		<Field name="changedby" accessor="changedby" />
+	</History>
+
+	<History elementType="Subscriber" elementId="#subscribreNumber"
+		businessId="#subscribreNumber"
+		class="com.nettom.ace.ucmdb.domain.model.common.subscriber.Subscriber"
+		elementName="#subscribreNumber" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="subscriberNumber" accessor="subscribreNumber" />
+		<Field name="fullName" accessor="fullName" />
+		<Field name="contractNumber" accessor="contractNumber" />
+		<Field name="firstContactNumber" accessor="firstContactNumber" />
+		<Field name="secondContactNumber" accessor="secondContactNumber" />
+		<Field name="address" accessor="address" />
+		<Field name="appointmentDate" accessor="appointementDate" />
+		<Field name="activationDate" accessor="completionDate" />
+		<Field name="discontinueDate" accessor="discontinueDate" />
+		<Field name="serviceType" calculated="getServiceType" />
+		<Field name="serviceCategory" calculated="getClassOfService" />
+		<Field name="serviceTechnology" accessor="serviceTechnology" />
+		<Field name="serviceProfile" calculated="getServiceProfile" />
+		<Field name="serviceProfile2" calculated="getServiceProfile2" />
+		<Field name="rate" calculated="getServiceProfileRate" />
+		<Field name="subscriberType" accessor="subscriberType" />
+		<Field name="cpeType" accessor="cpeType" />
+		<Field name="cpeSerialNumber" accessor="cpeSerialNumber" />
+		<Field name="operationalStatus" accessor="operationalStatus" />
+		<Field name="serviceProfileDescription"
+			accessor="serviceProfileDescription" />
+		<Field name="customerCategory" accessor="customerCategory" />
+		<Field name="customerId" accessor="customerId" />
+		<Field name="customerGroup" accessor="customerGroup" />
+		<Field name="accountNo" accessor="accountNo" />
+		<Field name="status" accessor="netStatus.name" />
+		<Field name="connectivityStatus" accessor="status" />
+		<Field name="preconnectTag" accessor="preconnectTag" />
+	</History>
+
+	<History elementType="Device" elementId="#id" businessId="#id"
+		class="com.nettom.ace.ucmdb.domain.model.common.subscriber.NepDevice"
+		elementName="#id" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="serialNumber" accessor="serialNumber" />
+		<Field name="deviceType" accessor="deviceType" />
+		<Field name="itemCode" accessor="itemCode" />
+		<Field name="vendor" accessor="vendor" />
+		<Field name="login" accessor="login" />
+		<Field name="installed" accessor="installed" />
+		<Field name="status" accessor="status" />
+		<Field name="activatedBy" accessor="activatedBy" />
+		<Field name="activationDate" accessor="activationDate" />
+		<Field name="changeReason" accessor="changeReason" />
+		<Field name="port" accessor="port" />
+	</History>
+
+	<History elementType="Exchange" elementId="#code"
+		businessId="#code"
+		class="com.nettom.ace.ucmdb.domain.model.network.Exchange"
+		elementName="#name" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+
+		<Field name="name" accessor="name" />
+		<Field name="code" accessor="code" />
+		<Field name="siteName" calculated="getSiteName" />
+		<Field name="siteID" calculated="getSiteObjectId" />
+		<Field name="status" calculated="getNetStatusName" />
+		<Field name="area" accessor="area" />
+		<Field name="type" accessor="type" />
+		<Field name="system" accessor="system" />
+		<Field name="capacity" accessor="capacity" />
+		<Field name="msan" accessor="msan" />
+		<Field name="section" accessor="division" />
+		<Field name="workArea" accessor="workArea" />
+		<Field name="note1" accessor="note1" />
+		<Field name="note2" accessor="note2" />
+		<Field name="note3" accessor="note3" />
+		<Field name="note4" accessor="note4" />
+		<Field name="note5" accessor="note5" />
+		<Field name="networkOrder" accessor="networkOrder" />
+		<Field name="singleOrder" accessor="singleOrder" />
+		<Field name="motherExchange" accessor="motherExchange" />
+		<Field name="location" accessor="exchangeLocation" />
+		<Field name="region" accessor="region" />
+		<Field name="longitude" calculated="getSiteLongitude" /> 
+		<Field name="latitude" accessor="getSiteLatitude"/> 
+		<!-- <Field name="governorate" calculated="getExchangeGovernorate" />
+		<Field name="wilayat" calculated="getExchangeWilayat" /> -->
+		<Field name="city" calculated="getExchangeCity" />
+		<Field name="installationDate" accessor="installationDate" />
+	</History>
+
+	<History elementType="NEP_KQI" elementId="#name"
+		businessId="#name"
+		class="com.nettom.ace.ucmdb.domain.model.common.kpi.NepKqi"
+		elementName="#name" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="openTicket" accessor="openTicket" />
+		<Field name="changedate" accessor="changedate" />
+		<Field name="changedby" accessor="changedby" />
+	</History>
+
+	<History elementType="NEP_KQI_TICKET" elementId="#ticketId"
+		businessId="#ticketId"
+		class="com.nettom.ace.ucmdb.domain.model.common.kpi.NepKqiTroubleTicket"
+		elementName="#ticketId" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="uttStatus" accessor="uttStatus" />
+		<Field name="description" accessor="description" />
+		<Field name="attachment" accessor="attachment" />
+		<Field name="changedate" accessor="changedate" />
+		<Field name="changedby" accessor="changedby" />
+	</History>
+
+	<History elementType="Dot1QVlan" elementId="#id"
+		businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.vlan.Dot1QVlan"
+		elementName="(null)" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="customerVlan" accessor="customerVlan" />
+		<Field name="exchange" accessor="exchange" />
+		<Field name="serviceType" calculated="getServiceType" />
+		<Field name="customerName" calculated="getCustomerName" />
+		<Field name="bandwidthName" calculated="getBandwidthName" /> 
+		<Field name="serviceAccountName" calculated="getServiceAccountName" /> 
+		<Field name="activationStatus" calculated="getActivationStatus" />
+		<Field name="connectionType" accessor="connectionType" />
+		<Field name="vlanCreatedDate" accessor="vlanCreatedDate" />
+	</History>
+
+	
+		<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="BTS" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.gsm.Bts"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="nodeType" calculated="getRanType" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="operator" calculated="getOperatorName" />
+		<Field name="parentBSC" calculated="getParentBsc" />
+		<Field name="oamIp" calculated="getOamIp" />
+		<Field name="maxNbTrx" accessor="maxNbTrx" />
+		<Field name="maxNbCells" accessor="maxNbCells" />
+		<Field name="maxNbTrx4eachCell" accessor="maxNbTrx4eachCell" />
+		<Field name="maxNbAssignedPdchDownlink"
+			accessor="maxNbAssignedPdchDownlink" />
+		<Field name="maxNbAssignedPdch4eachCellDownlink"
+			accessor="maxNbAssignedPdch4eachCellDownlink" />
+		<Field name="maxNbAssignedPdchUplink"
+			accessor="maxNbAssignedPdchUplink" />
+		<Field name="maxNbAssignedPdchPerCellUplink"
+			accessor="maxNbAssignedPdchPerCellUplink" />
+		<Field name="maxNbErlangs" accessor="maxNbErlangs" />
+		<Field name="maxNbErlangs4eachCell"
+			accessor="maxNbErlangs4eachCell" />
+		<Field name="MaxGprsDLTrput" accessor="MaxGprsDLTrput" />
+		<Field name="MaxGprsDLTrput4eachCell"
+			accessor="MaxGprsDLTrput4eachCell" />
+		<Field name="maxULThroughput" accessor="maxULThroughput" />
+		<Field name="maxULThroughput4eachCell"
+			accessor="maxULThroughput4eachCell" />
+		<Field name="maxNbOutgoingPorts" accessor="maxNbOutgoingPorts" />
+		<Field name="lapdBandwidthKbps" accessor="nbPcmChanPerTrx" />
+		<Field name="omlBandwidthKbps" accessor="nbPcmChan4Bts" />
+		<Field name="dynamicAbisSupp" accessor="dynamicAbisSupported" />
+	</Asset>
+		
+	
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="BSC" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.gsm.Bsc"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="operator" calculated="getOperatorName" />
+		<Field name="oamIp" calculated="getOamIp" />
+		<Field name="maxNbOfPcuCards" accessor="maxNbPcuCards" />
+		<Field name="maxNbOfBtss" accessor="maxNbBts" />
+		<Field name="maxNbOfTrxs" accessor="maxNbTrxs" />
+		<Field name="maxNbOfCells" accessor="maxNbCells" />
+		<Field name="maxNbOfErlangs" accessor="maxNbErlangs" />
+		<Field name="maxNbOfLadp16KbpsChanls"
+			accessor="maxNbLapbd16KpbsChannels" />
+		<Field name="maxNbOfE1Interfaces" accessor="maxNbE1" />
+		<Field name="maxNbOfStmInterfaces" accessor="maxNbStm" />
+		<Field name="maxNbOfEthernetInterfaces" accessor="maxNbEth" />
+		<Field name="maxNbOfPsUsersSupported"
+			accessor="maxNbPsUsersSupp" />
+		<Field name="maxNbOfCsUsersSupported"
+			accessor="maxNbCsUsersSupp" />
+		<Field name="maxDownlinkThrgKbps" accessor="maxThroughput" />
+		<Field name="maxUpLinkThrgKbps" accessor="maxUplinkThroughput" />
+		<Field name="maxNbOfAbisPorts" accessor="maxNbAbisPorts" />
+		<Field name="maxNbOfAterCsPorts" accessor="maxNbAterCsPorts" />
+		<Field name="maxNbOfGbPorts" accessor="maxNbAterPsGbPorts" />
+		<Field name="gbPsTrafficAggSupp" accessor="gbPsTrafficAggSupp" />
+	</Asset>
+	 
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="NodeB" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.threeg.NodeB"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="nodeType" calculated="getRanType" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		 <Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="operator" calculated="getOperatorName" /> 
+		<Field name="parentRnc" calculated="getParentRnc" />
+		<Field name="oamIp" calculated="getOamIp" />
+		<Field name="maxNbOfCells" accessor="maxNbCells" />
+		<Field name="maxNbOfErlangs" accessor="maxNbErlangs" />
+		<Field name="maxNbOfPsUsersSupported"
+			accessor="maxNbPsUsersSupp" />
+		<Field name="maxNbOfCsUsersSupported"
+			accessor="maxNbCsUsersSupp" />
+		<Field name="maxCsDlThroughputKbps" accessor="maxCsDLTrput" />
+		<Field name="maxCsUlThroughputKbps" accessor="maxCsULTrput" />
+		<Field name="maxPsDlThroughputKbps" accessor="maxPsDLTrput" />
+		<Field name="maxPsUlThroughputKbps" accessor="maxPsULTrput" />
+		<Field name="maxDlThroughputKbps" accessor="maxDLTrput" />
+		<Field name="maxUlThroughputKbps" accessor="maxULTrput" />
+		<Field name="availableChannelElementsInDownLink"
+			accessor="maxAvailableChannelDownlink" />
+		<Field name="availableChannelElementsInUpLink"
+			accessor="maxAvailableChannelUplink" />
+		<Field name="availableCEsPerCellInDownLink"
+			accessor="availableCesPerCellinDownLink" />
+		<Field name="availableCEsPerCellInUpLink"
+			accessor="availableCesPerCellinUpLink" />
+		<Field name="maxTransmitPowerPerCell"
+			accessor="maxTransmitPowerPerCell" />
+		<Field name="maxRtwpPerCell" accessor="maxRtwpPerCell" />
+		<Field name="maxTransmitPower" accessor="maxTransmitPower" />
+
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="SRAN_Controllor" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.threeg.SRanController"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="RNC" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.threeg.Rnc"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="operator" calculated="getOperatorName" />
+		<Field name="oamIp" calculated="getOamIp" />
+		<Field name="maxNbNodeb" accessor="maxNbNodeb" />
+		<Field name="maxNbCells" accessor="maxNbCells" />
+		<Field name="maxNbErlangs" accessor="maxNbErlangs" />
+		<Field name="maxNbSimUser" accessor="maxNbSimUser" />
+		<Field name="maxCsDLTrput" accessor="maxCsDLTrput" />
+		<Field name="maxCsULTrput" accessor="maxCsULTrput" />
+		<Field name="maxPsDLTrput" accessor="maxPsDLTrput" />
+		<Field name="maxPsULTrput" accessor="maxPsULTrput" />
+		<Field name="maxDLTrput" accessor="maxDLTrput" />
+		<Field name="maxULTrput" accessor="maxULTrput" />
+		<Field name="availableChannelElementsDownlink"
+			accessor="availableChannelElementsDownlink" />
+		<Field name="availableChannelElementsUplink"
+			accessor="availableChannelElementsUplink" />
+		<Field name="maxIubPerLicense" accessor="maxIubPerLicense" />
+		<Field name="maxIubTrputPerES" accessor="maxIubTrputPerES" />
+		<Field name="maxIubTrputPerMS" accessor="maxIubTrputPerMS" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="eNodeB" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.fourg.ENodeB"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="nodeType" calculated="getRanType" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		 <Field name="operator" calculated="getOperatorName" /> 
+		<Field name="oamIp" calculated="getOamIp" />
+		<Field name="maxNbOfCells" accessor="maxNbOfCells" />
+		<Field name="maxNbOutgoingsPorts" accessor="maxNbOutgoingsPorts" />
+		<Field name="maxNbOfUsersSupp" accessor="maxNbOfUsersSupp" />
+		<Field name="uplinkPeakThroughput"
+			accessor="uplinkPeakThroughput" />
+		<Field name="downlinkPeakThroughput"
+			accessor="downlinkPeakThroughput" />
+		<Field name="maxPowerInDownlink" accessor="maxPowerInDownlink" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="eNodeB" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.fiveg.GNodeB"
+		elementName="#name" elementStatus="%getNetStatusNam" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId" manufacturerName="%getTelNodeManufacturerName">
+	
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" accessor="getTypeName" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="operator" calculated="getOperatorName" />
+	
+	</Asset>
+
+	
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="SRanBS" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.RanBsNode"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="oamIp" calculated="getOamIp" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="IDU" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Idu"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementTypeCategory" calculated="getTypeTypeCategory" />
+		<Field name="satteliteCategory" calculated="getSatelliteCategory" />
+		<Field name="farEndSite" calculated="getFarEndSite" />
+		<Field name="docketNo" accessor="docketNo" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="ADM" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Adm"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Router" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.threeg.Router"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="WDM" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Wdm"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentNameaccessor=" calculated="getSiteName"/>
+		<Field name="elementModel" calculated="getTypeName" />	
+			<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="EthernetSwitch" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.threeg.EthernetSwitch"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName"/>
+		<Field name="elementModel" calculated="getTypeName"/>
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="AtmSwitch" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.threeg.AtmSwitch"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MGW" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Mgw"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="softwareVersion" accessor="softwareVersion" />
+		<Field name="oamIp" calculated="getOamIp" /> 
+		<Field name="maxNbErlangs" accessor="maxNbErlangs" />
+		<Field name="mgwBhca" accessor="mgwBhca" />
+		<Field name="simCallsMgw" accessor="simCallsMgw" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MSS" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Mss"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+
+		<Field name="softwareVersion" accessor="softwareVersion" />
+		<Field name="countryCode" accessor="countryCode" />
+		<Field name="networkCode" accessor="networkCode" />
+		<Field name="iPrefix" accessor="iPrefix" />
+		<Field name="nPrefix" accessor="nPrefix" />
+		<Field name="mssRange" accessor="mssRange" />
+		<Field name="subscribers" accessor="subscribers" />
+
+		<Field name="oamIp" calculated="getOamIp" /> 
+		<Field name="maxErlangs" accessor="maxErlangs" />
+		<Field name="maxSubscribers" accessor="maxSubscribers" />
+		<Field name="maxBscs" accessor="maxBscs" />
+		<Field name="maxRncs" accessor="maxRncs" />
+		<Field name="maxLinksSignalingBoard"
+			accessor="maxLinksSignalingBoard" />
+		<Field name="maxSignalingCards" accessor="maxSignalingCards" />
+		<Field name="maxInterfaceCards" accessor="maxInterfaceCards" />
+		<Field name="maxE1PerBoard" accessor="maxE1PerBoard" />
+		<Field name="maxStmPerBoard" accessor="maxStmPerBoard" />
+		<Field name="maxSignalLinksPerBoard"
+			accessor="maxSignalLinksPerBoard" />
+		<Field name="maxPagingCap" accessor="maxPagingCap" />
+		<Field name="mssBhca" accessor="mssBhca" />
+		<Field name="max2GErlangs" accessor="max2GErlangs" />
+		<Field name="max2GCells" accessor="max2GCells" />
+		<Field name="max2GSubscribers" accessor="max2GSubscribers" />
+		<Field name="maxBcchSdcch" accessor="maxBcchSdcch" />
+		<Field name="maxTrxs" accessor="maxTrxs" />
+		<Field name="max2GErlangs4EachLocArea"
+			accessor="max2GErlangs4EachLocArea" />
+		<Field name="max2GCells4EachLocArea"
+			accessor="max2GCells4EachLocArea" />
+		<Field name="max2GSubscribers4EachLocArea"
+			accessor="max2GSubscribers4EachLocArea" />
+		<Field name="maxBcchSdcch4EachLocArea"
+			accessor="maxBcchSdcch4EachLocArea" />
+		<Field name="maxTrxs4EachLocArea" accessor="maxTrxs4EachLocArea" />
+		<Field name="max3GErlangs" accessor="max3GErlangs" />
+		<Field name="max3GCells" accessor="max3GCells" />
+		<Field name="max3GSubscribers" accessor="max3GSubscribers" />
+		<Field name="max3GErlangs4EachLocArea"
+			accessor="max3GErlangs4EachLocArea" />
+		<Field name="max3GCells4EachLocArea"
+			accessor="max3GCells4EachLocArea" />
+		<Field name="max3GSubscribers4EachLocArea"
+			accessor="max3GSubscribers4EachLocArea" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="HSS" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Hss"
+		elementName="#name" elementStatus="#netStatus.name" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSitebjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="oamIp" calculated="getOamIp" />
+		<Field name="maxNbSubscribers" accessor="maxNbSubscribers" />
+	</Asset>
+
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MSC" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Msc"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="GGSN" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Ggsn"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="oamIp" calculated="getOamIp" />
+		<Field name="maxNbThroughput" accessor="maxNbThroughput" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="HLR" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Hlr"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<!--<Field name="oamIp" calculated="getOamIp" /> -->
+		<Field name="maxNbSubscribers" accessor="maxNbSubscribers" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MFS" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.gsm.Mfs"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName"/>
+		<Field name="elementModel" calculated="getTypeName"/>
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="CoreElement" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.CoreElement"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		 <Field name="elementModel" calculated="getTypeName" /> 
+		 <Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="elementTypeCategory" calculated="getTypeTypeCategory" /> 
+		<Field name="oamIp" calculated="getOamIp" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Ipclk" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Ipclk"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName"/>
+		<Field name="elementModel" calculated="getTypeName"/>
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName"/>
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MME" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.fourg.MME"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="operator" calculated="getOperatorName" /> 
+		<Field name="oamIp" calculated="getOamIp" /> 
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="SGW" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.fourg.SGW"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="operator" calculated="getOperatorName" />
+		 <Field name="oamip" 	calculated="getOamIp" /> 
+		<Field name="maxNbThroughput" accessor="maxNbThroughput" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MultiTechnologyAccess" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.MultiTechnologyAccess"
+		elementName="#name" elementStatus="$getNetStatusName" siteId="#site" siteName="%getSiteName" siteObjectId="%getSiteObjectId" versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />		
+		<Field name="elementTypeCategory" calculated="getTypeTypeCategory" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="exchangeCode" accessor="exchangeCode" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="SGSN" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Sgsn"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+
+		<!-- <Field name="oamIp" calculated="getOamIp" /> -->
+		<Field name="maxThroughput" accessor="maxThroughput" />
+		<Field name="maxNbOfBscs" accessor="maxNbOfBscs" />
+		<Field name="maxNbOfRncs" accessor="maxNbOfRncs" />
+		<Field name="maxAttachedSubscribers"
+			accessor="maxAttachedSubscribers" />
+		<Field name="maxPagCapacity" accessor="maxPagCapacity" />
+		<Field name="maxNb2gCells" accessor="maxNb2gCells" />
+		<Field name="maxNbTrxs" accessor="maxNbTrxs" />
+		<Field name="maxNb2gPsSubscribers"
+			accessor="maxNb2gPsSubscribers" />
+		<Field name="maxNb2gThroughput" accessor="maxNb2gThroughput" />
+		<Field name="maxNbBcchSdcch" accessor="maxNbBcchSdcch" />
+		<Field name="maxNbAssignedPdch" accessor="maxNbAssignedPdch" />
+		<Field name="maxNbCells4each2GRA" accessor="maxNbCells4each2GRA" />
+		<Field name="maxNbTrx4eachRA" accessor="maxNbTrx4eachRA" />
+		<Field name="maxNbPsSubscribers4each2GRA"
+			accessor="maxNbPsSubscribers4each2GRA" />
+		<Field name="maxTrputKbps4each2GRA"
+			accessor="maxTrputKbps4each2GRA" />
+		<Field name="maxNbBcchSdcch4eachRA"
+			accessor="maxNbBcchSdcch4eachRA" />
+		<Field name="maxNbAssignedPdch4eachRA"
+			accessor="maxNbAssignedPdch4eachRA" />
+		<Field name="maxNb3gCells" accessor="maxNb3gCells" />
+		<Field name="maxNb3gPsSubscribers"
+			accessor="maxNb3gPsSubscribers" />
+		<Field name="maxNb3gThroughput" accessor="maxNb3gThroughput" />
+		<Field name="maxNbCells4each3GRA" accessor="maxNbCells4each3GRA" />
+		<Field name="maxNbPsSubscribers4each3GRA"
+			accessor="maxNbPsSubscribers4each3GRA" />
+		<Field name="maxTrputKbps4each3GRA"
+			accessor="maxTrputKbps4each3GRA" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="ONT" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.ONT"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName"/>
+		<Field name="elementModel" calculated="getTypeName"/>
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="exchangeCode" accessor="exchangeCode" />
+	</Asset>
+	
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Pgw" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Pgw" 
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId" versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName"/>
+		<Field name="elementModel" calculated="getTypeName"/>
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="exchangeCode" accessor="exchangeCode" />
+	</Asset>
+	
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Trau" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.gsm.Trau"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field 
+			name="elementModel" calculated="getTypeName" /> 
+			<Field name="elementVendor" calculated="getTelNodeManufacturerName" 
+			/> 
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Dxx" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.gsm.Dxx"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		
+		 <Field 
+			name="elementModel" calculated="getTypeName" /> 
+			<Field name="elementVendor" calculated="getTelNodeManufacturerName" 
+			/> 
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MDU" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.MDU" elementName="#name"
+		elementStatus="%getNetStatusName" siteId="#site" siteName="%getSiteName" siteObjectId="%getSitebjectId" versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" />
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+		<Field name="exchangeCode" accessor="exchangeCode" />
+	</Asset>
+ 
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="GsmDfd" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.gsm.GsmDfd"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+	
+	<!--
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Odf" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Odf"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementTypeCategory" calculated="getTypeTypeCategory" /> 
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" /> 
+		<Field name="maxPortsCount" calculated="getODFMaxPortCount" />  
+		
+		<Field name="code" accessor="code" />
+		<Field name="exchangeCode" accessor="exchangeCode" />
+		<Field name="odfParentName" calculated="getODFParentName" />
+		<Field name="odfParentType" accessor="parentType" />
+	</Asset>
+	  -->
+	
+	<!-- 
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MDF" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Mdf"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementTypeCategory" calculated="getTypeTypeCategory" /> 
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" /> 
+		<Field name="maxPortsCount" calculated="getMDFMaxPortCount" />
+		<Field name="code" accessor="code" />
+		<Field name="exchangeCode" accessor="exchangeCode" />
+		<Field name="mdfParentName" calculated="getMDFParentName" />
+		<Field name="mdfParentType" accessor="parentType" />
+	</Asset>
+	 -->
+
+	<History elementType="OspConnection" elementId="#id"
+		businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.dwdm.OspConnection"
+		elementName="%getBusinessId" elementStatus="%getNetStatusName"
+		versionId="%getVersionId">
+		<Field name="info" accessor="info" />
+		<!-- <Field name="mainStatus"  accessor="netStatus.name" /> -->
+		<Field name="secondaryStatus" accessor="getSubNetStatusName" />
+	</History>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="SmartExtension" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.SmartExtension"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName"/>
+		<Field name="elementModel" calculated="getTypeName"/>
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName"/>
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="FoCable" elementId="#id" businessId="#name"
+		class="com.nettom.ace.ucmdb.domain.model.dwdm.FoCable"
+		elementName="#name" elementStatus="%getNetStatusName" siteId=""
+		siteName="" siteObjectId="" versionId="%getVersionId">
+		<Field name="parentName" calculated="getParentName" />
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementVendor" calculated="getFoCableManufacturerName" /> 
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="CopperCable" elementId="#id" businessId="#name"
+		class="com.nettom.ace.ucmdb.domain.model.dwdm.CopperCable"
+		elementName="#name" elementStatus="%getNetStatusName" siteId=""
+		siteName="" siteObjectId="" versionId="%getVersionId">
+		<Field name="parentName" calculated="getParentName" />
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementVendor" calculated="getCopperCableManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MASK" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.dwdm.Mask"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" accessor="getTypeName" /> 
+		<Field name="elementVendor" calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<!-- <Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber" elementType="SpliceModule" 
+		elementId="#id" businessId="#objectId" class="com.nettom.ace.ucmdb.domain.model.dwdm.SpliceModule" 
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#siteId" siteName="%getParentSiteName" 
+		siteObjectId="%getParentSiteObjectId" versionId="%getVersionId"> <Field name="parentName" 
+		calculated="getParentSiteName" /> <Field name="elementModel" accessor="type.name" 
+		/> <Field name="elementVendor" calculated="getTelNodeManufacturerName" /> 
+		<Field name="elementName" accessor="name" /> <Field name="elementStatus" 
+		calculated="getNetStatusName" /> </Asset> -->
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="MiscTraffic" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.MiscTraffic"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" accessor="model" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Optical_Splitter" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.OpticalSplitter"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+	<Field name="elementModel" calculated="getTypeName" />
+	<Field name="elementVendor"
+		calculated="getTelNodeManufacturerName" /> 
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="XDSLSplitter" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.XDSLSplitter"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		 
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Combiner" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Combiner"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementVendor" calculated="getCombinerManufacturerName" /> 
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Splitter" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Splitter"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getTypeName" />
+		 <Field name="elementVendor" calculated="getSplitterManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="TMA" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Tma"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" accessor="getSiteName" /> 
+		<Field name="elementModel" accessor="getTypeName" /> 
+		<Field name="elementVendor" calculated="getTmaManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="TMB" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Tmb"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" accessor="getSiteName" /> 
+		<Field name="elementModel" accessor="getTypeName" /> 
+		<Field name="elementVendor" calculated="getTmbManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Jumper" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Jumper"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementVendor" calculated="getJumperManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Feeder" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Feeder"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" accessor="getSiteName" /> 
+		<Field name="elementModel" accessor="getTypeName" /> 
+		<Field name="elementVendor" calculated="getFeederManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Repeater" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.Repeater"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getTypeName" /> 
+		<Field name="elementVendor" calculated="getRepeaterManufacturerName" /> 
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="AntennaSupport" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.AntennaSupport"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" /> 
+		<Field name="elementModel" calculated="getAntennaSupportTypeName" /> 
+		<Field name="elementVendor" calculated="getAntennaSupportManufacturerName" /> -->
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="AntennaArm" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.AntennaArm"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentSiteName" calculated="getSiteName" />
+		<Field name="parentName" calculated="getAntennaArmParent" /> 
+		<Field name="elementModel" calculated="getAntennaArmTypeName" />
+		<Field name="elementVendor" calculated="getAntennaArmManufacturerName" /> 
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="RadioAntenna" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.RadioAntenna"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getRadioAntennaParent" /> 
+		<Field name="elementModel" calculated="getRadioAntennaTypeName" /> 
+		<Field name="elementVendor" calculated="getRadioAntennaManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Cabinet" elementId="#id" businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.nodeinterfaces.NodeCabinet"
+		elementName="#cabinetType.cabinetTypeCode" elementStatus="(null)"
+		siteId="%getCabinetParentSiteId" siteName="%getCabinetParentSiteName"
+		siteObjectId="%getCabinetParentSiteObjectId" versionId="%getVersionId">
+		<Field name="parentSiteName"
+			calculated="getCabinetParentSiteName" />
+		<!-- <Field name="parentName" calculated="getParentNodeName" /> <Field 
+			name="parentNodeType" calculated="getParentNodeType" /> <Field name="elementModel" 
+			accessor="cabinetType.cabinetTypeCode" /> <Field name="elementVendor" calculated="getCabinetManufacturerName" 
+			/> <Field name="elementName" accessor="cabinetType.cabinetTypeCode" /> -->
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Shelf" elementId="#id" businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.nodeinterfaces.NodeShelf"
+		elementName="#shelfType.shelfTypeCode" elementStatus="(null)"
+		siteId="%getShelfParentSiteId" siteName="%getShelfParentSiteName"
+		siteObjectId="%getShelfParentSiteObjectId" versionId="%getVersionId">
+		<Field name="parentName" calculated="getCabinetTypeCode" /> 
+		<Field name="elementModel" calculated="getShelfTypeCode" /> 
+		<Field name="elementVendor" calculated="getShelfManufacturerName" /> 
+		<Field name="parentSiteName" calculated="getShelfParentSiteName" />
+		<Field name="parentNodeName" calculated="getParentNodeName" />
+		<Field name="parentNodeType" calculated="getParentNodeType" /> 
+		<!-- <Field name="elementName" accessor="shelfType.shelfTypeCode" /> -->
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Cabinet" elementId="#id" businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.nodeinterfaces.NodeCabinet" elementName="#cabinetType.cabinetTypeCode"
+		elementStatus="(null)" siteId="%getCabinetParentSiteId" siteName="%getCabinetParentSiteName" siteObjectId="%getCabinetParentSiteObjectId" versionId="%getVersionId"
+		installationDate="#installationDate" initialCost="#initialCost" depreciation="#depreciation" salvageValue="#salePrice" poNumber="#poNumber" usefulLifeMonths="#usefulLifeYears"
+		vendorName="#vendorName" vendorNumber="#vendorNumber" manufacturerName="#manufacturerName" manufacturingDate="#manufacturingDate" nepAssetId ="#nepAssetId" oracleAssetId ="#itemCode" capitalizationDate="#capitalizationDate">
+		<Field name="parentSiteName" calculated="getCabinetParentSiteName" />
+		<Field name="parentName" calculated="getParentNodeName" />
+		<Field name="parentNodeType" calculated="getParentNodeType" />
+		<Field name="elementModel" accessor="getCabinetTypeCode" />
+		<Field name="elementVendor" calculated="getCabinetVendorName" />
+		<Field name="installationDate" accessor="installationDate" />
+		<Field name="initialCost" accessor="initialCost" />
+		<Field name="depreciation" accessor="depreciation" />
+		<Field name="salvageValue" accessor="salePrice" />
+		<Field name="poNumber" accessor="poNumber" />
+		<Field name="usefulLifeMonths" accessor="usefulLifeYears" />
+		<Field name="changedby" accessor="changedby" />
+		<Field name="vendorName" accessor="vendorName" />
+		<Field name="vendorNumber" accessor="vendorNumber" />
+		<Field name="elementVendorDate" accessor="manufacturingDate" />
+		<Field name="nepAssetId" accessor="nepAssetId" />
+		<Field name="oracleAssetId" accessor="itemCode" />
+		<Field name="capitalizationDate" accessor="capitalizationDate" />
+	</Asset>
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Board" elementId="#id" businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.nodeinterfaces.NodeBoard"
+		elementName="#boardTypeCode.boardTypeCode" elementStatus="(null)"
+		siteId="%getBoardParentSiteId" siteName="%getBoardParentSiteName"
+		siteObjectId="%getBoardParentSiteObjectId" versionId="%getVersionId">
+		<Field name="parentName" calculated="getParentShelfName" />
+		<Field name="elementModel" calculated="getBoardTypeCode" /> 
+		<Field name="elementVendor" calculated="getBoardManufacturerName" /> 
+		<Field name="slotHolder" calculated="getSlot" /> 
+		<Field name="parentSiteName" calculated="getBoardParentSiteName" /> 
+		<Field name="parentNodeName" calculated="getParentNodeName" /> 
+		<Field name="parentNodeType" calculated="getParentNodeType" /> 
+		<!-- <Field name="elementName" accessor="boardTypeCode.boardTypeCode" /> -->
+		<!-- <Alternates> <History elementType="TransmissionLink" elementId="#id" 
+			businessId="#caption" elementName="#caption" elementStatus="(null)"> <Field 
+			name="protectionBoard" calculated="getProtectionPorts" /> <Procedure> <Record 
+			type="Modification" attribute="${field}" oldValue="${oldval}" newValue="${newval}" 
+			/> </Procedure> </History> </Alternates> -->
+	</Asset>
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Transceiver" elementId="#id" businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.nodeinterfaces.NodeInterface"
+		elementName="%getPortInterfaceName"
+		elementStatus="#nodeInterfaceStatus.name" siteId="%getParentSiteId"
+		siteName="%getParentSiteName" siteObjectId="%getParentSiteObjectId"
+		condition="%isSfpdescription" versionId="%getVersionId">
+		<Field name="parentName" calculated="getParentBoardName" />
+		<Field name="parentNodeName" calculated="getParentNodeName" /> 
+		<Field name="parentNodeType" calculated="getParentNodeType" />
+		<Field name="elementModel" accessor="interfaceType" />
+		<Field name="portHolder" accessor="interfaceIndex" />
+		<Field name="sfpdescription" accessor="sfpdescription" />
+		<Field name="elementName" calculated="getPortInterfaceName" /> 
+		<Field name="elementStatus" calculated="getNodeInterfaceStatusName" />
+	</Asset>
+
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="Transceiver" elementId="#id" businessId="%getBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.nodeinterfaces.NodeInterface"
+		elementName="%getPortInterfaceName"
+		elementStatus="#nodeInterfaceStatus.name" siteId="%getParentSiteId"
+		siteName="%getParentSiteName" siteObjectId="%getParentSiteObjectId"
+		condition="%sfpdescriptionIsRemoved" versionId="%getVersionId">
+		<!-- <Field name="parentName" calculated="getParentBoardName" /> <Field 
+			name="parentNodeName" calculated="getParentNodeName" /> <Field name="parentNodeType" 
+			calculated="getParentNodeType" /> -->
+		<Field name="elementModel" accessor="interfaceType" />
+		<Field name="portHolder" accessor="interfaceIndex" />
+		<Field name="sfpdescription" accessor="sfpdescription" />
+		<!--<Field name="elementName" calculated="getPortInterfaceName" /> <Field 
+			name="elementStatus" accessor="nodeInterfaceStatus.name" /> -->
+		<Procedure>
+			<Creation>
+			</Creation>
+			<Modification>
+				<Record type="Deletion" attribute="${field}"
+					oldValue="${oldval}" newValue="${newval}" />
+			</Modification>
+			<Deletion>
+			</Deletion>
+		</Procedure>
+	</Asset>
+
+
+	<Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="PassiveElement"
+		elementTypeCategory="%getPassiveNodeCategory" elementId="#id"
+		businessId="#name"
+		class="com.nettom.ace.ucmdb.domain.model.network.passiveelement.PassiveNode"
+		elementName="#name" elementStatus="#getPassiveElementStatusName"
+		siteId="#site.id" siteName="%getSiteName"
+		siteObjectId="%getSiteObjectId" versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName" />
+		<Field name="elementModel" calculated="getCatalogName" />
+		<Field name="elementVendor" calculated="getPassiveNodeManufacturerName" /> 
+		<Field name="category" calculated="getPassiveNodeCategory" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getPassiveElementStatusName" />
+	</Asset>
+
+
+	<History elementType="PassiveElement" elementId="#id"
+		elementTypeCategory="%getPassiveElementAttributeTypeCategory"
+		businessId="%getPassiveElementAttributeBusinessId"
+		class="com.nettom.ace.ucmdb.domain.model.network.passiveelement.PassiveElementAttributeTypeValue"
+		elementName="%getPassiveElementAttributeElementName"
+		elementStatus="(null)" condition="%isConsiderable"
+		versionId="%getVersionId">
+		<Field name="value" calculated="getPassiveElementAttributeValue" />
+		<Procedure>
+			<Creation>
+				<Record type="Modification"
+					attribute="${&quot;@&quot; + ent.getAttributeName()}" oldValue=""
+					newValue="${val}" />
+			</Creation>
+			<Modification>
+				<Record type="Modification"
+					attribute="${&quot;@&quot; + ent.getAttributeName()}"
+					oldValue="${oldval}" newValue="${newval}" />
+			</Modification>
+			<Deletion>
+				<Record type="Modification"
+					attribute="${&quot;@&quot; + ent.getAttributeName()}"
+					oldValue="${val}" newValue="" />
+			</Deletion>
+		</Procedure>
+	</History>
+
+	<Asset elementType="#elementType" elementId="#elementId"
+		rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementTypeCategory="%getAdditionalInfoElementTypeCategory"
+		businessId="%getAdditionalInfoElementObjectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.ElementAdditionalInfo"
+		elementName="%getElementNameByAdditionalInfo"
+		elementStatus="%getElementStatusFromAdditionalInfo"
+		condition="%isAssetConsiderable" siteId="%getSiteIdFromAdditionalInfo"
+		siteName="%getSiteNameFromAdditionalInfo"
+		siteObjectId="%getSiteObjectIdFromAdditionalInfo"
+		versionId="%getVersionId">
+		<Field name="value" accessor="value" />
+		<Procedure>
+			<Creation>
+				<Record type="Modification" attribute="${ent.getAttribute()}"
+					oldValue="" newValue="${val}" />
+			</Creation>
+			<Modification>
+				<Record type="Modification" attribute="${ent.getAttribute()}"
+					oldValue="${oldval}" newValue="${newval}" />
+			</Modification>
+			<Deletion>
+				<Record type="Modification" attribute="${ent.getAttribute()}"
+					oldValue="${val}" newValue="" />
+			</Deletion>
+		</Procedure>
+	</Asset>
+	
+	<!-- <Asset rfid="%getRfid" tag="%getTag" serialNb="%getSerialNumber"
+		elementType="XDSLBox" elementId="#id" businessId="#objectId"
+		class="com.nettom.ace.ucmdb.domain.model.network.XDSLBox"
+		elementName="#name" elementStatus="%getNetStatusName" siteId="#site"
+		siteName="%getSiteName" siteObjectId="%getSiteObjectId"
+		versionId="%getVersionId">
+		<Field name="parentName" calculated="getSiteName"/>
+		<Field name="elementModel" calculated="getTypeName"/>
+		<Field name="elementVendor"
+			calculated="getTelNodeManufacturerName" />
+		<Field name="elementName" accessor="name" />
+		<Field name="elementStatus" calculated="getNetStatusName" />
+	</Asset> -->
+
+</TrackingManagement>
+

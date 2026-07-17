@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.ONT;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvOnt;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvOnt;
+import com.nettom.ace.ucmdb.domain.service.view.InvOntService;
+
+@Service
+public class OntLayerService extends EmbededLatLngGeometryFeatureService<InvOnt> {
+
+	public static final String ONT_LAYERID = "ONT";
+	
+	static final QInvOnt qfeature = QInvOnt.invOnt;
+	
+	public OntLayerService(InvOntService invOntService, GeoLayerService layerService) {
+		super(
+				ONT_LAYERID,
+				new GeoEntityType(ONT.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invOntService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

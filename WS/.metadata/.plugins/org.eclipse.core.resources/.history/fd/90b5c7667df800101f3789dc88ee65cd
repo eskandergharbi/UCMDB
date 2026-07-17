@@ -1,0 +1,162 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType;
+import com.nettom.ace.ucmdb.domain.model.network.Mdf;
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.service.network.MdfService;
+import com.nettom.ace.ucmdb.domain.service.view.InvOdfService;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.common.NotificationManager;
+import com.nettom.ace.ucmdb.ui.csvimport.containers.FiberDistributionFrameCsvImportContainer;
+import com.nettom.ace.ucmdb.ui.explorer.GenericEntityCrudView;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbDataProvider;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbUIUtils;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.StringPath;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.data.provider.DataProvider;
+import com.vaadin.flow.data.provider.Query;
+import com.vaadin.flow.router.QueryParameters;
+
+public class FiberDistributionFrameView extends GenericEntityCrudView<InvFiberDistributionFrame, String> {
+
+	private static final long serialVersionUID = 4768709426267622938L;
+
+	protected static final String WORK_DATE = getTranslation("ucmdb.view.copper-distribution-frame.work.date.report");
+	protected static final String INSERT_DATE = getTranslation("ucmdb.view.nodeb.insert.date.report");
+	protected static final String CHANGE_DATE = getTranslation("ucmdb.view.nodeb.change.date.report");
+	protected static final String PROVISIONED_DATE = getTranslation("ucmdb.view.nodeb.provisioned.date.report");
+	public static final String NEW_ODF = getTranslation("ucmdb.page.tab.create.new-odf");
+
+	private final InvOdfService invOdfService;
+	private final MdfService mdfService;
+
+	@Autowired
+	private UcmdbDataProvider ucmdbDataProvider;
+
+	public FiberDistributionFrameView(InvOdfService service) {
+		super(QInvFiberDistributionFrame.invFiberDistributionFrame, service, PossibleNodeType.FIBER_DISTRIBUTION_FRAME,
+				UcmdbServices.getInstance().getFiberDistributionFrameLayerService());
+		this.invOdfService = service;
+		this.mdfService = new MdfService();
+		System.out.println("physicalConfigurationPermission = " + physicalConfigurationPermission);
+
+
+		StringPath versionId = QInvFiberDistributionFrame.invFiberDistributionFrame.versionId;
+		Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+		
+		if (selectedVersion != null) {
+			Predicate p = filters.addFilter(versionId, versionId.eq(selectedVersion.getIdVersion()));
+			dataProvider.setFilter(p);
+		}
+		exportItem(UcmdbActionConst.EXPORT_FIBER_DISTRIBUTION_FRAME);
+	}
+
+	@Override
+	protected void setupGrid() {
+	
+
+		addLocaleDateColumn(InvFiberDistributionFrame::getInsertdate, "insertdate", INSERT_DATE,
+				UcmdbConstant.MM_DD_YYYY_HH_MM_SS, QInvFiberDistributionFrame.invFiberDistributionFrame.insertdate);
+	}
+
+	@Override
+	protected List<Button> getAdditionalActions(InvFiberDistributionFrame entity) {
+
+	    Button copyBtn = new Button(VaadinIcon.COPY.create());
+	    copyBtn.addThemeVariants(
+	            ButtonVariant.LUMO_TERTIARY,
+	            ButtonVariant.LUMO_SMALL
+	    );
+	    copyBtn.getElement().setAttribute("title", "Copy configuration");
+
+	    // ---- Permission handling ----
+	    if (physicalConfigurationPermission != null) {
+	        copyBtn.setEnabled(
+	                SecurityUtils.isAccessGranted(physicalConfigurationPermission)
+	        );
+	    } else {
+	        // safety fallback
+	        copyBtn.setEnabled(true);
+	    }
+
+	    copyBtn.addClickListener(e -> openCopyConfigurationPopup(entity));
+
+	    return Arrays.asList(copyBtn);
+	}
+	private void openCopyConfigurationPopup(InvFiberDistributionFrame source) {
+		DataProvider<InvFiberDistributionFrame, String> dp = ucmdbDataProvider.getPossibleOdfCopyTargetsDataProvider(source);
+		List<InvFiberDistributionFrame> possibleTargets = dp.fetch(new Query<>())
+				.filter(target -> mdfService.hasNoCabinetsConfigured(target.getId(), target.getVersionId()))
+				.sorted(Comparator.comparing(InvFiberDistributionFrame::getName, String.CASE_INSENSITIVE_ORDER))
+				.collect(Collectors.toList());
+
+		if (possibleTargets.isEmpty()) {
+			Notification.show("Aucune cible disponible", 3000, Notification.Position.MIDDLE);
+			return;
+		}
+
+		CopyConfigurationDialog dialog = new CopyConfigurationDialog(source, possibleTargets, (src, selected) -> {
+			try {
+				List<Mdf> targetMdfs = selected.stream()
+						.map(view -> mdfService.findByObjectId(view.getObjectId()))
+						.filter(Objects::nonNull)
+						.collect(Collectors.toList());
+
+				mdfService.copyMdfCabinetAndMagazineCfg(src.getId(), targetMdfs, src.getVersionId());
+				Notification.show("Succès!");
+				getDataProvider().refreshAll();
+			} catch (Exception ex) {
+				Notification.show("Erreur: " + ex.getMessage());
+			}
+		});
+		dialog.open();
+	}
+
+	@Override
+	protected void addButtons() {
+		Button newBtn = new Button(NEW_ODF);
+		newBtn.setEnabled(SecurityUtils.isAccessGranted(UcmdbActionConst.CREATE_FIBER_DISTRIBUTION_FRAME));
+		newBtn.addClickListener(element -> {
+			Map<String, List<String>> parameters = new HashMap<>();
+			parameters.put("create", Arrays.asList("true"));
+			UI.getCurrent().navigate(AppRouteConstant.INV_FIBER_DISTRIBUTION_FRAME_GENERAL, new QueryParameters(parameters));
+		});
+		addImportCsvButton(FiberDistributionFrameCsvImportContainer.class);
+		addToolbarButton(newBtn);
+		super.addButtons();
+	}
+
+	private void delete(InvFiberDistributionFrame invFiberDistributionFrame) {
+		try {
+			this.invOdfService.delete(invFiberDistributionFrame);
+			NotificationManager.autoCloseableSuccessNotification(DELETE_SUCCESS, 3000);
+			getDataProvider().refreshAll();
+		} catch (Exception e) {
+			NotificationManager.showErrorNotification("Error", e);
+		}
+	}
+
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.FIBER_DISTRIBUTION_FRAME_SHOW_REPORT);
+	}
+}

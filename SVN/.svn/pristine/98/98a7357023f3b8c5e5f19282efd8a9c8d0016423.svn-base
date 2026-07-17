@@ -1,0 +1,35 @@
+package com.nettom.ace.ucmdb.ui.gis.layers;
+
+import org.springframework.stereotype.Service;
+
+import com.nettom.ace.gis.spi.layer.GeoLayerService;
+import com.nettom.ace.gis.spi.service.EmbededLatLngGeometryFeatureService;
+import com.nettom.ace.gis.spi.support.GeoEntityType;
+import com.nettom.ace.gis.support.geojson.querydsl.LatLngGeometryExpression;
+import com.nettom.ace.ucmdb.domain.model.network.SmartExtension;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvSmartExtension;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvSmartExtension;
+import com.nettom.ace.ucmdb.domain.service.view.InvSmartExtensionService;
+
+@Service
+public class SmartExtensionLayerService extends EmbededLatLngGeometryFeatureService<InvSmartExtension> {
+
+	public static final String SmartExtension_LAYERID = "SmartExtension";
+	
+	static final QInvSmartExtension qfeature = QInvSmartExtension.invSmartExtension;
+	
+	public SmartExtensionLayerService(InvSmartExtensionService invSmartExtensionService, GeoLayerService layerService) {
+		super(
+				SmartExtension_LAYERID,
+				new GeoEntityType(SmartExtension.class),
+				qfeature.id,
+				LatLngGeometryExpression.point(qfeature.siteLat, qfeature.siteLong),
+				invSmartExtensionService, 
+				layerService, 
+				qfeature.name,
+				qfeature.versionId
+			);
+		
+	}
+
+}

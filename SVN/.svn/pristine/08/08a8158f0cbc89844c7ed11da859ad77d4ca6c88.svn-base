@@ -1,0 +1,20 @@
+package com.nettom.ace.ucmdb.ui.history;
+
+import com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType;
+import com.nettom.ace.ucmdb.ui.views.container.bts.BtsDetailsView;
+import com.vaadin.flow.router.Route;
+
+@Route(value = "bts_page/history", layout = BtsDetailsView.class)
+public class BtsHistoryContainer extends HistoryContainer {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	@Override
+	protected String getElemenType() {
+		return PossibleNodeType.BTS.name();
+	}
+
+}

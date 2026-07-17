@@ -1,0 +1,122 @@
+package com.nettom.ace.ucmdb.config.history;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Map;
+
+import com.nettom.ace.history.utils.ExpressionParser;
+import com.nettom.ace.history.utils.ExpressionsEvaluator;
+import com.nettom.ace.ucmdb.domain.model.network.ElementAdditionalInfo;
+import com.nettom.ace.ucmdb.domain.model.network.ElementAdditionalInfo.ElementType;
+import com.nettom.ace.ucmdb.domain.model.network.gsm.Trx;
+import com.nettom.ace.ucmdb.domain.model.network.threeg.ThreeGCarrier;
+import com.nettom.ace.ucmdb.utils.UcmdbServiceProvider;
+
+public class ExpressionsEvaluatorImpl implements ExpressionsEvaluator {
+
+	public Object evaluate(String expression, Map<String, Object> variables) {
+		
+		if (expression == null || variables == null) {
+			return ExpressionParser.NULL_VALUE;
+		}
+		if (expression.equals("${ent.getAttribute()}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof ElementAdditionalInfo) {
+				return ((ElementAdditionalInfo) ent).getAttribute();
+			}
+
+		} else if (expression.equals("${\"@\" + ent.getAttribute()}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof ElementAdditionalInfo) {
+				return "@" + ((ElementAdditionalInfo) ent).getAttribute();
+			}
+
+		} else if (expression.equals("${ent.getCell().getId()}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof ThreeGCarrier) {
+				return ((ThreeGCarrier) ent).getCell();
+			}
+		} else if (expression.equals("${ent.getCell().getObjectId()}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof ThreeGCarrier) {
+				return ((ThreeGCarrier) ent).getCell();
+			}
+		} else if (expression.equals("${ent.getElementId()}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof ElementAdditionalInfo) {
+				return ((ElementAdditionalInfo) ent).getElementId();
+			}
+		} else if (expression.equals(
+				"${ent.getElementType().toString().equals(\"Site\")?NepServices.getVersionService().getSite(ent.getElementId()).getObjectId():ent.getElementType().toString().equals(\"GSMCell\")?NepServices.getVersionService().getGsmCell(ent.getElementId()).getObjectId():ent.getElementType().toString().equals(\"UMTSCell\")?NepServices.getVersionService().getThreegCell(ent.getElementId()).getObjectId():ent.getElementType().toString().equals(\"LTECell\")?NepServices.getVersionService().getLteCell(ent.getElementId()).getObjectId():null}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof ElementAdditionalInfo) {
+				ElementAdditionalInfo info = (ElementAdditionalInfo) ent;
+				if (info.getElementType() == ElementType.Site) {
+					return UcmdbServiceProvider.getInstance().getSiteService()
+							.findByVersionIdAndElementId(info.getVersionId(), info.getElementId()).getObjectId();
+				} else if (info.getElementType() == ElementType.GSMCell) {
+					return UcmdbServiceProvider.getInstance().getGsmCellService()
+							.loadById(info.getElementId()).getObjectId();
+				}
+				/*
+				 * else if(info.getElementType() == ElementType.UMTSCell) { return
+				 * UcmdbServiceProvider.getInstance().getGsmCellService().
+				 * findByVersionIdAndElementId(info.getVersionId(),
+				 * info.getElementId()).getObjectId(); } else if(info.getElementType() ==
+				 * ElementType.LTECell) { return
+				 * UcmdbServiceProvider.getInstance().gelet.findByVersionIdAndElementId(info.
+				 * getVersionId(), info.getElementId()).getObjectId(); }
+				 */
+				return null;
+			}
+		} else if (expression.equals(
+				"${ent.getElementType().toString().equals(\"Site\")||((ent.getElementType().toString().equals(\"GSMCell\")||ent.getElementType().toString().equals(\"UMTSCell\")||ent.getElementType().toString().equals(\"LTECell\"))&&(ent.getAttribute().equals(\"Coverage type\")||ent.getAttribute().equals(\"Display name\")||ent.getAttribute().equals(\"Requested coverage\")||ent.getAttribute().equals(\"Cell range\")||ent.getAttribute().equals(\"Notes\")||ent.getAttribute().equals(\"OMC name\")||ent.getAttribute().equals(\"Morphology\")||ent.getAttribute().equals(\"Cell type\")))}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof ElementAdditionalInfo) {
+				ElementAdditionalInfo info = (ElementAdditionalInfo) ent;
+				return info.getElementType() == ElementType.Site || ((info.getElementType() == ElementType.GSMCell
+						|| info.getElementType() == ElementType.UMTSCell
+						|| info.getElementType() == ElementType.LTECell)
+						&& (info.getAttribute().equals("Coverage type") || info.getAttribute().equals("Display name")
+								|| info.getAttribute().equals("Requested coverage")
+								|| info.getAttribute().equals("Cell range") || info.getAttribute().equals("Notes")
+								|| info.getAttribute().equals("OMC name") || info.getAttribute().equals("Morphology")
+								|| info.getAttribute().equals("Cell type")));
+			}
+		} else if (expression.equals("${ent.getElementType().toString()}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof ElementAdditionalInfo) {
+				return ((ElementAdditionalInfo) ent).getElementType().toString();
+			}
+		} else if (expression.equals("${ent.getGsmcell().getId()}")) {
+			Object ent = variables.get("ent");
+			if (ent instanceof Trx) {
+				return ((Trx) ent).getGsmcell();
+			}
+		} else
+
+		if (expression.equals("${newval.toString()}")) {
+			if (variables.get("newval") instanceof Date) {
+				SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+				return formatter.format(variables.get("newval"));
+			}
+			return variables.get("newval").toString();
+
+		} else if (expression.equals("${oldval.toString()}")) {
+			if (variables.get("oldval") instanceof Date) {
+				SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+				return formatter.format(variables.get("oldval"));
+			}
+			return variables.get("oldval").toString();
+		} else if (expression.equals("${val.toString()}")) {
+			if (variables.get("val") instanceof Date) {
+				SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+				return formatter.format(variables.get("val"));
+			}
+			return variables.get("val").toString();
+		}
+
+		return ExpressionParser.NULL_VALUE;
+	}
+
+}

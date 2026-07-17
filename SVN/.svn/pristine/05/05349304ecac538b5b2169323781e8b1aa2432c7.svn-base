@@ -1,0 +1,36 @@
+package com.nettom.ace.ucmdb.ui.views.container.adm;
+
+import com.nettom.ace.gis.ui.googlemap.vaadin.views.map.GMapOverlay;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvAdm;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.views.container.ContentContainer;
+import com.nettom.ace.ucmdb.ui.views.networkelement.AdmEditComponent;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.QueryParameters;
+import com.vaadin.flow.router.Route;
+
+@Route(value = AppRouteConstant.ADM_GENERAL, layout = InvAdmDetailsView.class)
+public class InvAdmEditContainer extends ContentContainer<InvAdm>{
+
+	private static final long serialVersionUID = 1L;
+
+	protected GMapOverlay googleMapOverlay;
+	
+	public InvAdmEditContainer(GMapOverlay googleMapOverlay) {
+		this.googleMapOverlay=googleMapOverlay;
+
+	}
+	
+	@Override
+	public void beforeEnter(BeforeEnterEvent event) {
+		super.beforeEnter(event);
+ 		setContent(new AdmEditComponent(elementObjectId, googleMapOverlay, queryParameters));
+	}
+
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.EDIT_ADM);
+	}
+}

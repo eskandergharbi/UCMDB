@@ -1,0 +1,11 @@
+{
+  "compatibilityMode": false,
+  "productionMode": false,
+  "npmFolder": "C:\\Repos\\UCMDB\\SVN\\ACE_UCMDB_UI",
+  "generatedFolder": "C:\\Repos\\UCMDB\\SVN\\ACE_UCMDB_UI\\target\\frontend",
+  "frontendFolder": "C:\\Repos\\UCMDB\\SVN\\ACE_UCMDB_UI\\frontend",
+  "pnpm.enable": false,
+  "require.home.node": false,
+  "node.version": "v14.21.3",
+  "node.download.root": "https://nodejs.org/dist/"
+}

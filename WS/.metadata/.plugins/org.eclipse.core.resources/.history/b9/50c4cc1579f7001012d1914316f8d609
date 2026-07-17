@@ -1,0 +1,224 @@
+package com.nettom.ace.ucmdb.ui.explorer.views;
+ 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import com.nettom.ace.ucmdb.domain.model.UserTypes.PossibleNodeType;
+import com.nettom.ace.ucmdb.domain.model.network.Version;
+import com.nettom.ace.ucmdb.domain.model.view.network.InvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.model.view.network.QInvFiberDistributionFrame;
+import com.nettom.ace.ucmdb.domain.service.network.MdfService;
+import com.nettom.ace.ucmdb.domain.service.view.InvOdfService;
+import com.nettom.ace.ucmdb.ui.UcmdbActionConst;
+import com.nettom.ace.ucmdb.ui.common.NotificationManager;
+import com.nettom.ace.ucmdb.ui.csvimport.containers.FiberDistributionFrameCsvImportContainer;
+import com.nettom.ace.ucmdb.ui.explorer.GenericEntityCrudView;
+import com.nettom.ace.ucmdb.ui.menu.AppRouteConstant;
+import com.nettom.ace.ucmdb.ui.security.SecurityUtils;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbConstant;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbServices;
+import com.nettom.ace.ucmdb.ui.utils.UcmdbUIUtils;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.StringPath;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.router.QueryParameters;
+ 
+public class FiberDistributionFrameView extends GenericEntityCrudView<InvFiberDistributionFrame, String> {
+ 
+	private static final long serialVersionUID = 4768709426267622938L;
+ 
+	protected static final String WORK_DATE = getTranslation("ucmdb.view.copper-distribution-frame.work.date.report");
+	protected static final String INSERT_DATE = getTranslation("ucmdb.view.nodeb.insert.date.report");
+	protected static final String CHANGE_DATE = getTranslation("ucmdb.view.nodeb.change.date.report");
+	protected static final String PROVISIONED_DATE = getTranslation("ucmdb.view.nodeb.provisioned.date.report");
+	public static final String NEW_ODF = getTranslation("ucmdb.page.tab.create.new-odf");
+ 
+	private final InvOdfService invOdfService;
+	private  final MdfService mdfService;
+ 
+	public FiberDistributionFrameView(InvOdfService service) {
+		super(QInvFiberDistributionFrame.invFiberDistributionFrame, service, PossibleNodeType.FIBER_DISTRIBUTION_FRAME,
+				UcmdbServices.getInstance().getFiberDistributionFrameLayerService());
+		this.invOdfService = service;
+		this.mdfService = new MdfService();
+ 
+		StringPath versionId = QInvFiberDistributionFrame.invFiberDistributionFrame.versionId;
+		Version selectedVersion = (Version) UI.getCurrent().getSession().getAttribute(UcmdbConstant.NETWORK_VERSION);
+		Predicate p = filters.addFilter(versionId, versionId.eq(selectedVersion.getIdVersion()));
+		dataProvider.setFilter(p);
+		exportItem(UcmdbActionConst.EXPORT_FIBER_DISTRIBUTION_FRAME);
+	}
+	@Override
+	protected void setupGrid() {
+		addActionsColumn((element) -> {
+//			UI.getCurrent().navigate("inv/fiber-distribution-frame/" + element.getObjectId() + "/general");
+			UcmdbUIUtils.navigateToEditForm(element.getObjectId(), AppRouteConstant.INV_FIBER_DISTRIBUTION_FRAME);
+		}, (element) -> {
+			delete(element);
+		});
+		// NOUVELLE COLONNE : Bouton "Copy Configuration"
+		getGrid().addComponentColumn(element -> {
+            Button copyBtn = new Button( VaadinIcon.COPY.create());
+            copyBtn.addThemeVariants(
+                ButtonVariant.LUMO_TERTIARY,
+                ButtonVariant.LUMO_SMALL
+            );
+            copyBtn.getElement().setAttribute("title", "Copier la configuration physique");
+            copyBtn.addClickListener(click -> openCopyConfigurationPopup(element));
+            return copyBtn;
+        })
+        .setHeader("Copier")
+        .setFlexGrow(0)
+        .setWidth("80px")
+        .setTextAlign(ColumnTextAlign.CENTER);
+		super.setupGrid();
+ 
+		addLocaleDateColumn(InvFiberDistributionFrame::getInsertdate, "workDate", WORK_DATE,
+				UcmdbConstant.MM_DD_YYYY_HH_MM_SS, QInvFiberDistributionFrame.invFiberDistributionFrame.workDate);
+		addLocaleDateColumn(InvFiberDistributionFrame::getInsertdate, "insertdate", INSERT_DATE,
+				UcmdbConstant.MM_DD_YYYY_HH_MM_SS, QInvFiberDistributionFrame.invFiberDistributionFrame.insertdate);
+		addLocaleDateColumn(InvFiberDistributionFrame::getChangedate, "changedate", CHANGE_DATE,
+				UcmdbConstant.MM_DD_YYYY_HH_MM_SS, QInvFiberDistributionFrame.invFiberDistributionFrame.changedate);
+		addLocaleDateColumn(InvFiberDistributionFrame::getProvisionedDate, "provisionedDate", PROVISIONED_DATE,
+				UcmdbConstant.MM_DD_YYYY_HH_MM_SS,
+				QInvFiberDistributionFrame.invFiberDistributionFrame.provisionedDate);
+	}
+ 
+private void openCopyConfigurationPopup(InvFiberDistributionFrame source) {
+    List<InvFiberDistributionFrame> possibleTargets = mdfService.getPossibleCopyTargets(source);
+
+    if (possibleTargets.isEmpty()) {
+        Notification.show("No available targets (all already have physical configuration)",
+                         4000, Notification.Position.MIDDLE);
+        return;
+    }
+
+    // Création de la popup séparée
+    CopyConfigurationDialog dialog = new CopyConfigurationDialog(
+        source,
+        possibleTargets,
+        (src, selectedTargets) -> {
+            try {
+                // Appel backend
+                copyConfiguration(src, selectedTargets);
+                Notification.show("Configuration copied successfully to " + selectedTargets.size() + " items",
+                                 4000, Notification.Position.MIDDLE);
+                getDataProvider().refreshAll();
+            } catch (Exception ex) {
+                Notification.show("Error during copy: " + ex.getMessage(),
+                                 5000, Notification.Position.MIDDLE);
+            }
+        }
+    );
+
+    dialog.open();
+}	
+@Override
+	protected void addButtons() {
+		Button newBtn = new Button(NEW_ODF);
+		newBtn.setId("ADD_ODF");
+ 
+		if (!SecurityUtils.isAccessGranted(UcmdbActionConst.CREATE_FIBER_DISTRIBUTION_FRAME))
+			newBtn.setEnabled(false);
+		else
+			newBtn.setEnabled(true);
+ 
+		newBtn.addClickListener(element -> {
+ 
+			Map<String, List<String>> parameters = new HashMap();
+			parameters.put("create", Arrays.asList("true"));
+			QueryParameters param = new QueryParameters(parameters);
+			UI.getCurrent().navigate(AppRouteConstant.INV_FIBER_DISTRIBUTION_FRAME_GENERAL, param);
+		});
+		addImportCsvButton(FiberDistributionFrameCsvImportContainer.class);
+		addToolbarButton(newBtn);
+		super.addButtons();
+	}
+ 
+	private void delete(InvFiberDistributionFrame invFiberDistributionFrame) {
+		try {
+			this.invOdfService.delete((InvFiberDistributionFrame) invFiberDistributionFrame);
+			NotificationManager.autoCloseableSuccessNotification(DELETE_SUCCESS, 3000);
+			getDataProvider().refreshAll();
+		} catch (Exception e) {
+			NotificationManager.showErrorNotification("Error", e);
+		}
+	}
+ 
+	@Override
+	protected boolean canActivate() {
+		return SecurityUtils.isAccessGranted(UcmdbActionConst.FIBER_DISTRIBUTION_FRAME_SHOW_REPORT);
+	}
+	/**
+	 * Reproduit le filtrage initial de l’ancien MdfConfigurationCopyPanel :
+	 * - exclut la source
+	 * - ne garde que les éléments sans configuration physique (0 cabinets)
+	 * - trie alphabétique par nom
+	 */
+private List<InvFiberDistributionFrame> getPossibleCopyTargets(InvFiberDistributionFrame source) {
+    // Récupère toutes les vues de la même version
+    // → Utilise ton service de vue existant (InvOdfService)
+    List<InvFiberDistributionFrame> allInVersion = invOdfService.findAllByVersion(source.getVersionId());
+
+    if (allInVersion == null || allInVersion.isEmpty()) {
+        return Collections.emptyList();
+    }
+
+    List<InvFiberDistributionFrame> candidates = new ArrayList<>();
+
+    for (InvFiberDistributionFrame target : allInVersion) {
+        // Exclure la source
+        if (target.getId().equals(source.getId())) {
+            continue;
+        }
+
+        // Vérifier qu'il n'y a pas de cabinets configurés
+        if (mdfService.hasNoCabinetsConfigured(target.getId(), target.getVersionId())) {
+            candidates.add(target);
+        }
+    }
+
+    // Tri alphabétique par nom (comme l’ancien code)
+    candidates.sort(Comparator.comparing(
+        InvFiberDistributionFrame::getName,
+        String.CASE_INSENSITIVE_ORDER
+    ));
+
+    return candidates;
+}	
+private void copyConfiguration(InvFiberDistributionFrame sourceView, Set<InvFiberDistributionFrame> targetViews) {
+    // Conversion source
+    Mdf sourceMdf = mdfService.findByObjectId(sourceView.getObjectId());
+    if (sourceMdf == null) {
+        throw new UcmdbException("Source ODF/MDF not found: " + sourceView.getObjectId());
+    }
+
+    // Conversion des cibles
+    List<Mdf> targetMdfs = targetViews.stream()
+        .map(view -> mdfService.findByObjectId(view.getObjectId()))
+        .filter(Objects::nonNull)
+        .collect(Collectors.toList());
+
+    if (targetMdfs.isEmpty()) {
+        throw new UcmdbException("No valid target MDFs found");
+    }
+
+    // Appel au backend existant
+    mdfService.copyMdfCabinetAndMagazineCfg(
+        sourceMdf.getId(),      // ou sourceMdf.getID_NPT() si c'est le champ utilisé
+        targetMdfs,
+        sourceMdf.getVersionId()
+    );
+}
+}

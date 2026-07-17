@@ -1,0 +1,13 @@
+ucmdb.view.router.report=ROUTEUR
+ucmdb.view.mta.report=AMT  
+#Accès multi-technologies
+ucmdb.view.NetworkElement.report=ÉLÉMENT DE RÉSEAU
+
+ucmdb.view.TransmissionElement.report= ÉLÉMENT DE TRANSMISSION
+ucmdb.view.TransmissionLinks.report= LIAISONS DE TRANSMISSION
+ucmdb.view.tr.report= RAPPORT DES LIAISONS DE TRANSMISSION
+ucmdb.view.tr.report= RAPPORT SUR LES LIENS DE TRANSMISSION PAR TRAFIC
+ucmdb.view.Internal-Links.report= LIENS INTERNES
+ucmdb.view.e1status.report= E1 STATUS
+ucmdb.view.vcstatus.report= VC STATUS
+ucmdb.view.vpn.report=VPN

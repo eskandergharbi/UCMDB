@@ -1,0 +1,439 @@
+{
+"dataLayers":[
+	
+	{
+		"layerId" : "BTS",
+		"label" : "Bts",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/btsMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "NODEB",
+		"label" : "NodeB",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/nodebMap.GIF",
+			"zIndex":100
+		}
+	}, 
+	{
+		"layerId" : "ENODEB",
+		"label" : "EnodeB",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/enb.gif",
+			"zIndex":100
+		}
+	}, 
+	{
+		"layerId" : "RANBS",
+		"label" : "RanBs",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/ran-bs.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "BSC",
+		"label" : "Bsc",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/bscMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "RNC",
+		"label" : "Rnc",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/RNCMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "SRANCONTROLLER",
+		"label" : "SRan Controller",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "icons/dot-8x8.gif",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "IDU",
+		"label" : "Idu",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/idu.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "ROUTER",
+		"label" : "Router",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/router.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "EthernetSwitch",
+		"label" : "Ethernet Switch",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/router.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "ADM",
+		"label" : "Adm",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/dxxMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "DXX",
+		"label" : "DXX",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/dxxMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "SmartExtension",
+		"label" : "Smart Extension",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/dxxMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "AtmSwitch",
+		"label" : "Atm Switch",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/atmSwitchMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "OpticalSplitter",
+		"label" : "Optical Splitter",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/opticalSplitter_Icon.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "ONT",
+		"label" : "ONT",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/mdu_ont_Icon.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "XdslSplitter",
+		"label" : "xDSL Splitter",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/GGSNmap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "XdslBox",
+		"label" : "xDSL Box",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/GGSNmap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "FiberDistributionFrame",
+		"label" : "FiberDistributionFrame",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/dxxMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "MSC",
+		"label" : "MSC",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/mscMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "TRAU",
+		"label" : "TRAU",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/TrauMap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "MFS",
+		"label" : "MFS",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/MFSmap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "SGSN",
+		"label" : "SGSN",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/SGSNmap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "GGSN",
+		"label" : "GGSN",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/GGSNmap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "IT_Misc",
+		"label" : "IT/Misc",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/miscellaneous.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "WDM",
+		"label" : "Wdm",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/wdmsmall.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "MSS",
+		"label" : "MSS",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/hlr.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "MGW",
+		"label" : "MGW",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/mgw.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "MTA",
+		"label" : "MTA",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/multiTechnologyAccess_Icon.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "MDU",
+		"label" : "MDU",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/mdu_ont_Icon.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "MME",
+		"label" : "MME",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/mme.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "SGW",
+		"label" : "SGW",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/sgw.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "HLR",
+		"label" : "HLR",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/hlr.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "HSS",
+		"label" : "HSS",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/hlr.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "PGW",
+		"label" : "PGW",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/GGSNmap.GIF",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "CoreElement",
+		"label" : "Core Element",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/coreElement.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "IPCLK",
+		"label" : "Clock",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/hlr.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "CopperDistributionFrame",
+		"label" : "CopperDistributionFrame",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/mdf.png",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "GNODEB",
+		"label" : "GNodeB",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "images/enb.gif",
+			"zIndex":100
+		}
+	},
+	{
+		"layerId" : "SITE",
+		"label" : "Site",
+		"properties" : {
+			"geometry":"Point",
+			"icon" : "icons/map-pin-solid-full.svg",
+			"zIndex":10
+		}
+	},
+		{
+		"layerId" : "TransmissionLink",
+		"label" : "Transmission Link",
+		"properties" : {
+			"icon" : "icons/vector-layer.svg",		
+			"geometry":"LineString",
+			"strokeColor": "black",
+			"strokeWeight": 1,
+			"zIndex":100
+		}
+	}, 
+	{
+		"layerId" : "OspPathway",
+		"label" : "OspPathway",
+		"properties" : {
+			"geometry":"LineString",
+			"strokeColor": "purple",
+			"strokeWeight": 1,
+			"zIndex":100,
+			"icon":"icons/vector-layer.svg"
+			
+		}
+	},
+	{
+		"layerId" : "FoCable",
+		"label" : "Fiber Cable",
+		"properties" : {
+			"geometry":"MultiLineString",
+			"strokeColor": "#000000",
+			"strokeWeight": 1,
+			"zIndex":100,
+			"icon":"icons/vector-layer.svg"
+			
+		}
+	},
+	{
+		"layerId" : "CoaxCable",
+		"label" : "Coax Cable",
+		"properties" : {
+			"geometry":"MultiLineString",
+			"strokeColor": "#000000",
+			"strokeWeight": 1,
+			"zIndex":100,
+			"icon":"icons/vector-layer.svg"
+			
+		}
+	},
+	{
+		"layerId" : "CopperCable",
+		"label" : "Copper Cable",
+		"properties" : {
+			"geometry":"MultiLineString",
+			"strokeColor": "#000000",
+			"strokeWeight": 1,
+			"zIndex":100,
+			"icon":"icons/vector-layer.svg"
+			
+		}
+	},
+	{
+		"layerId" : "Zone",
+		"label" : "Zone",
+		"properties" : {
+			"geometry":"Polygon",
+			"strokeColor":"blue",
+			"strokeWeight":1,
+			"fillColor":"blue",
+			"fillOpacity":0.1,
+			"zIndex":0,
+			"icon":"icons/vector-layer.svg"
+		}
+	}
+	
+	
+
+]}
